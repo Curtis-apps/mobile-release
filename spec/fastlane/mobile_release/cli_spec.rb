@@ -95,6 +95,16 @@ RSpec.describe Fastlane::MobileRelease::CLI do
     expect(env).to include("ASC_KEY_ID" => "set", "ASC_ISSUER_ID" => "ASC_ISSUER_ID-from-keychain")
   end
 
+  it "checks the store listing" do
+    cli("listing", "check", "--app", "example")
+
+    expect(out.string).to eq("store/example: OK for the App Store and Google Play\n")
+  end
+
+  it "rejects an unknown listing subcommand" do
+    expect { cli("listing", "push", "--app", "example") }.to raise_error(OptionParser::InvalidArgument, /takes check/)
+  end
+
   describe "prepare" do
     it "bumps the version and opens a release pull request" do
       Dir.mktmpdir do |dir|

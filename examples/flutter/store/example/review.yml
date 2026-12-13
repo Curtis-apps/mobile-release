@@ -1,0 +1,9 @@
+# App Review contact and notes. The demo password is read from the environment variable named
+# here at upload time; it never lives in the repository.
+first_name: Alex
+last_name: Doe
+phone_number: "+1 555 0100"
+email_address: review@example.com
+demo_user: review@example.com
+demo_password_env: APP_REVIEW_DEMO_PASSWORD
+notes: The app needs a hardware controller; the demo account shows a simulated one.
