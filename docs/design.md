@@ -75,11 +75,20 @@ Secrets come from the environment, never from this file: `ASC_KEY_ID`, `ASC_ISSU
 
 ## Signing
 
-- **iOS:** `xcodebuild -exportArchive -allowProvisioningUpdates` authenticated with an App Store
-  Connect API key, automatic signing. No `.p12` or profiles in secrets, no per-run keychain, no
-  yearly profile rotation. To be confirmed by the REL-0 spike (`spike/ios-export.sh`) on a machine
-  with no Xcode account and no local distribution certificate, including that entitlements survive.
-  Fallback: one distribution certificate in secrets plus automatic profiles.
+- **iOS:** archive signed with the App Store Connect API key, then export with the same key:
+  `xcodebuild archive` and `xcodebuild -exportArchive`, both with `-allowProvisioningUpdates` and
+  the `-authenticationKey*` flags, automatic signing. Apple manages the development and
+  distribution certificates and creates the profiles: no `.p12` or profiles in secrets, no per-run
+  keychain, no yearly profile rotation.
+  **Confirmed by the REL-0 spike** on a GitHub-hosted Mac with no identities and no Apple account:
+  - an archive signed with the key exports for the App Store with push and Sign in with Apple
+    entitlements kept (`aps-environment` becomes `production`), signed by a cloud-managed
+    Apple Distribution certificate;
+  - an archive built without signing (`--no-codesign`) exports but loses every entitlement, so it
+    is not used;
+  - Apple's provisioning API timed out once in three runs: archive and export retry on that.
+  Consequence for adapters: `flutter build xcarchive` cannot pass the key, so the Flutter adapter
+  runs `flutter build ios --config-only` and then `xcodebuild archive` itself.
 - **Android:** upload keystore from secrets in the job's temp directory; Play App Signing holds the
   app key; debug-signed bundles are refused.
 - **Keys across organisations:** a team key reaches every app of the team. A repository in another
