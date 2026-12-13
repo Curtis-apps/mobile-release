@@ -92,6 +92,21 @@ RSpec.describe Fastlane::MobileRelease::ScreenshotCapture do
       .to raise_error(Fastlane::MobileRelease::BuildError, /no available simulator named 'iPhone 99'/)
   end
 
+  it "hands each locale to the entrypoint driver instead of Maestro when configured" do
+    data = YAML.safe_load_file(config.path)
+    data["screenshots"]["driver"] = "entrypoint"
+    entrypoint = instance_double(Fastlane::MobileRelease::EntrypointDriver, capture: ["/out/01.png"])
+    shell, calls = fake_shell
+
+    capture = described_class.new(Fastlane::MobileRelease::Config.new(data), adapter: adapter, shell: shell,
+                                                                             entrypoint: entrypoint)
+    capture.capture(app_name: "example", platforms: ["ios"], out: "/out")
+
+    expect(entrypoint).to have_received(:capture).with(platform: "ios", device: "SIM-1", app_id: "com.example.app",
+                                                       folder: "/out/ios/en-US")
+    expect(calls.map(&:first)).not_to include("maestro")
+  end
+
   it "says when the flows took no screenshot" do
     shell, = fake_shell(shots: [])
 

@@ -10,10 +10,13 @@ module Fastlane
     # (fixed demo data), installs it on an iOS simulator and an Android emulator, and runs the
     # app's Maestro flows once per locale.
     #
+    # With screenshots.driver: entrypoint (Flutter), EntrypointDriver replaces Maestro.
+    #
     # Flows take relative names (`takeScreenshot: 01_home`): Maestro only writes inside its own
     # output folder. Raw images land in <out>/<platform>/<locale>/<name>.png.
     class ScreenshotCapture
-      def initialize(config, adapter:, shell: Shell.new, root: Dir.pwd)
+      def initialize(config, adapter:, shell: Shell.new, root: Dir.pwd, entrypoint: nil)
+        @entrypoint = entrypoint || EntrypointDriver.new(shell: shell)
         @config = config
         @adapter = adapter
         @shell = shell
@@ -40,6 +43,10 @@ module Fastlane
       def capture_locale(platform, device, app, locale, folder)
         app_id = platform == "ios" ? app.ios.bundle_id : app.android.package
         platform == "ios" ? ios_locale(device, locale) : android_locale(device, app_id, locale)
+        if @settings.driver == "entrypoint"
+          return @entrypoint.capture(platform: platform, device: device, app_id: app_id, folder: folder)
+        end
+
         Dir.mktmpdir("maestro") do |output|
           run!(["maestro", "--device", device, "test", File.join(@root, @settings.flows), "--test-output-dir", output,
                 "-e", "APP_ID=#{app_id}", "-e", "LOCALE=#{locale}"])

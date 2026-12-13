@@ -141,7 +141,32 @@ request, so it is reviewed with the version bump. With `ANTHROPIC_API_KEY`, Clau
 or `MOBILE_RELEASE_NOTES_MODEL`) rewrites the changes for users within 500 characters; without it,
 or if Claude's text does not fit, the draft is the plain list.
 
-## 9. Promote
+## 9. Store screenshots
+
+Screenshots are captured from the running app, composed with a caption per locale, reviewed in the
+release pull request and uploaded when they change. The agent skill in
+[`skills/store-assets`](../skills/store-assets/SKILL.md) walks through planning and captions.
+
+1. Add a `screenshots` environment with fixed demo data, and the `screenshots` section of
+   `release.yml` (simulator name, emulator serial, accent colour).
+2. One Maestro flow per screenshot in `maestro/store/` (see
+   [`examples/flutter/maestro/store`](../examples/flutter/maestro/store)), ending in
+   `takeScreenshot: NN_name` (a relative name).
+   Flutter apps can use `driver: entrypoint` instead, with an entry point like
+   [`examples/flutter/lib/main_screenshots.dart`](../examples/flutter/lib/main_screenshots.dart)
+   set as the screenshots environment's `target`.
+3. Captions in `store/<app>/<locale>/screenshots.yml`.
+
+```bash
+bundle exec mobile-release screenshots all --app example       # capture and compose
+bundle exec mobile-release prepare --app example --bump minor --screenshots   # with a gallery in the PR
+bundle exec mobile-release screenshots upload --app example --platform all
+```
+
+Capture needs a Mac with Xcode for iOS and a running Android emulator; composing needs Chrome or
+Chromium (`CHROME_PATH`). Uploads use the stores' checksum sync, so unchanged images are skipped.
+
+## 10. Promote
 
 ```bash
 bundle exec mobile-release promote --platform android --app example --rollout 0.1
