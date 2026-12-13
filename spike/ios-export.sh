@@ -65,17 +65,28 @@ else
   codesign -d --entitlements :- "$app_in_archive" 2>/dev/null | plutil -convert xml1 -o "$work/archive.plist" -
 fi
 codesign -d --entitlements :- "$app_in_ipa" 2>/dev/null | plutil -convert xml1 -o "$work/ipa.plist" -
-for key_name in $(plutil -convert json -o - "$work/archive.plist" | ruby -rjson -e 'puts JSON.parse(STDIN.read).keys'); do
-  case "$key_name" in
-    application-identifier|com.apple.developer.team-identifier|get-task-allow) continue ;;
-  esac
-  if plutil -extract "$key_name" raw -o /dev/null "$work/ipa.plist" 2>/dev/null ||
-     plutil -extract "$key_name" xml1 -o /dev/null "$work/ipa.plist" 2>/dev/null; then
-    echo "  kept    $key_name"
-  else
-    echo "  LOST    $key_name"; lost=1
-  fi
-done
+# Compare in Ruby: plutil key paths split on dots, and most entitlement keys
+# (com.apple.developer.*) contain dots.
+ignored="application-identifier com.apple.developer.team-identifier get-task-allow"
+# shellcheck disable=SC2016 # Ruby code, not shell expansions
+if ! ruby -rjson -e '
+  expected = JSON.parse(`plutil -convert json -o - #{ARGV[0]}`)
+  actual = JSON.parse(`plutil -convert json -o - #{ARGV[1]}`)
+  ignored = ARGV[2].split
+  lost = []
+  expected.each do |key, value|
+    next if ignored.include?(key)
+    if actual.key?(key)
+      puts "  kept    #{key}#{actual[key] == value ? "" : " (value differs: #{actual[key].inspect})"}"
+    else
+      puts "  LOST    #{key}"
+      lost << key
+    end
+  end
+  exit(lost.empty? ? 0 : 1)
+' "$work/archive.plist" "$work/ipa.plist" "$ignored"; then
+  lost=1
+fi
 echo "  aps-environment: $(plutil -extract aps-environment raw -o - "$work/ipa.plist" 2>/dev/null || echo n/a)"
 
 echo "== Signing identity of the exported app"
