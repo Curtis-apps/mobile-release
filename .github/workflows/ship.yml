@@ -63,6 +63,8 @@ on:
       FIREBASE_SERVICE_ACCOUNT:
       FIREBASE_APP_ID_IOS:
       FIREBASE_APP_ID_ANDROID:
+      BUILD_SECRETS:
+        description: Anything the app's hooks.before_build needs (for example a JSON of config files)
     outputs:
       build-number:
         value: ${{ jobs.build-number.outputs.number }}
@@ -114,6 +116,7 @@ jobs:
     env:
       FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
       FIREBASE_APP_ID_IOS: ${{ secrets.FIREBASE_APP_ID_IOS }}
+      BUILD_SECRETS: ${{ secrets.BUILD_SECRETS }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -149,6 +152,7 @@ jobs:
     env:
       FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
       FIREBASE_APP_ID_ANDROID: ${{ secrets.FIREBASE_APP_ID_ANDROID }}
+      BUILD_SECRETS: ${{ secrets.BUILD_SECRETS }}
     steps:
       - uses: actions/checkout@v4
         with:

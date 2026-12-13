@@ -126,6 +126,18 @@ RSpec.describe Fastlane::MobileRelease::Adapters::Flutter do
   describe "the fastlane action" do
     let(:config_path) { File.expand_path("../../../../examples/flutter/release.yml", __dir__) }
 
+    it "runs the before_build hook first" do
+      adapter = instance_double(described_class, build_android: "/tmp/app.aab")
+      hooks = instance_double(Fastlane::MobileRelease::Hooks, before_build: nil)
+
+      Fastlane::Actions::MobileReleaseBuildAction.run(
+        { platform: "android", app: "example", environment: "production", format: "aab", build_number: 7,
+          config_path: config_path }, adapter: adapter, hooks: hooks
+      )
+
+      expect(hooks).to have_received(:before_build).with(hash_including(platform: "android"))
+    end
+
     it "uses the computed build number and records the artifact" do
       adapter = instance_double(described_class, build_android: "/tmp/app.aab")
       Fastlane::Actions.lane_context[Fastlane::Actions::SharedValues::MOBILE_RELEASE_BUILD_NUMBER] = 2052

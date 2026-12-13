@@ -46,7 +46,7 @@ module Fastlane
       Screenshots = Data.define(:environment, :flows, :driver, :ios_device, :android_device, :accent)
 
       attr_reader :path, :framework, :version, :apps, :environments, :testflight_groups,
-                  :play_track, :play_rollout, :locales, :notes_exclude_types, :screenshots
+                  :play_track, :play_rollout, :locales, :notes_exclude_types, :screenshots, :before_build
 
       def self.load(path)
         raise ConfigError, "#{path}: file not found" unless File.exist?(path)
@@ -60,7 +60,7 @@ module Fastlane
       def initialize(data, path: "release.yml")
         @path = path
         root = Node.new(data, path, nil)
-        root.only(%w[framework version apps environments testflight play locales notes screenshots])
+        root.only(%w[framework version apps environments testflight play locales notes screenshots hooks])
         @framework = root.enum("framework", FRAMEWORKS)
         @version = parse_version(root)
         @apps = parse_apps(root.map("apps"))
@@ -70,6 +70,7 @@ module Fastlane
         @notes_exclude_types = root.child("notes").tap { |n| n.only(%w[exclude_types]) }
                                    .optional_list("exclude_types") || %w[chore ci test build docs]
         @screenshots = parse_screenshots(root.child("screenshots"))
+        @before_build = root.child("hooks").tap { |n| n.only(%w[before_build]) }.optional_string("before_build")
         freeze
       end
 

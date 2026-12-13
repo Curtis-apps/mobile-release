@@ -43,6 +43,11 @@ locales: [en-US, es-ES]
 notes:
   exclude_types: [chore, ci, test, build, docs]
 
+hooks:
+  # Runs before every build with APP, ENVIRONMENT, PLATFORM and FLAVOR set (and BUILD_SECRETS in CI):
+  # generated code, config files written from secrets...
+  # before_build: scripts/before-build.sh
+
 screenshots:
   environment: screenshots
   flows: maestro/store

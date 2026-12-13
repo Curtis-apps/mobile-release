@@ -5,6 +5,7 @@ require_relative "../helper/config"
 require_relative "../helper/credentials"
 require_relative "../helper/shell"
 require_relative "../helper/adapters"
+require_relative "../helper/hooks"
 require_relative "mobile_release_build_number_action"
 
 module Fastlane
@@ -22,12 +23,14 @@ module Fastlane
     #
     # The build number defaults to the one mobile_release_build_number computed.
     class MobileReleaseBuildAction < Action
-      def self.run(params, adapter: nil, env: ENV)
+      def self.run(params, adapter: nil, hooks: nil, env: ENV)
         config = Fastlane::MobileRelease::Config.load(params[:config_path])
         adapter ||= Fastlane::MobileRelease::Adapters.for(config)
         app = config.app_in(params[:app], params[:environment])
         environment = config.environment_for(params[:environment], params[:app])
         number = build_number(params)
+        (hooks || Fastlane::MobileRelease::Hooks.new(config)).before_build(app: app, environment: environment,
+                                                                           platform: params[:platform])
         if params[:platform] == "ios"
           ios(adapter, app, environment, number,
               env)
