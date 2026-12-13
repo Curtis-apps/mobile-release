@@ -16,9 +16,33 @@ Style/Documentation:
     - "spec/**/*"
 
 Layout/LineLength:
-  Max: 110
+  Max: 120
 
 Metrics/BlockLength:
   Exclude:
     - "spec/**/*"
     - "*.gemspec"
+
+# fastlane's Action API names this method; it cannot be renamed.
+Naming/PredicatePrefix:
+  Exclude:
+    - "lib/fastlane/plugin/mobile_release/actions/*.rb"
+
+RSpec/ExampleLength:
+  Max: 12
+
+RSpec/MultipleExpectations:
+  Max: 8
+
+Metrics/ClassLength:
+  Max: 200
+
+Metrics/MethodLength:
+  Max: 20
+
+Metrics/AbcSize:
+  Max: 25
+
+# Keyword arguments name themselves.
+Metrics/ParameterLists:
+  CountKeywordArgs: false

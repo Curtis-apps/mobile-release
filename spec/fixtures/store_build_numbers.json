@@ -1,0 +1,7 @@
+{
+  "_comment": "Answers recorded from fastlane's latest_testflight_build_number and google_play_track_version_codes for one app, ids replaced.",
+  "testflight": { "com.example.app": 2047 },
+  "play": {
+    "com.example.app": { "internal": [2051], "alpha": [2049, 2050], "beta": [], "production": [2031] }
+  }
+}

@@ -18,4 +18,5 @@ Gem::Specification.new do |spec|
   spec.metadata["rubygems_mfa_required"] = "true"
 
   spec.add_dependency "fastlane", ">= 2.225", "< 3"
+  spec.add_dependency "fastlane-plugin-firebase_app_distribution", ">= 1.0", "< 2"
 end
