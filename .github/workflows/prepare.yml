@@ -1,0 +1,51 @@
+# Reusable: bump the version on release/<app>-<version> and open the release pull request.
+# Merging that pull request is the first human gate; the app's own workflow then calls ship.
+#
+#   jobs:
+#     prepare:
+#       uses: Curtis-apps/mobile-release/.github/workflows/prepare.yml@v1
+#       with: { app: example, bump: minor }
+name: Prepare release
+
+on:
+  workflow_call:
+    inputs:
+      app:
+        type: string
+        required: true
+      bump:
+        description: patch, minor or major
+        type: string
+        default: patch
+      working-directory:
+        type: string
+        default: "."
+      ruby-version:
+        type: string
+        default: "3.3"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: ${{ inputs.working-directory }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Curtis-apps/mobile-release/.github/actions/setup@v1
+        with:
+          working-directory: ${{ inputs.working-directory }}
+          ruby-version: ${{ inputs.ruby-version }}
+      - name: Open the release pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APP: ${{ inputs.app }}
+          BUMP: ${{ inputs.bump }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          bundle exec mobile-release prepare --app "$APP" --bump "$BUMP"

@@ -1,0 +1,178 @@
+# Reusable: build and ship one app to its environment's destinations (TestFlight, Google Play,
+# Firebase). The build number is computed once and passed to both platform jobs, so a retried
+# job never takes another number.
+#
+#   jobs:
+#     ship:
+#       uses: Curtis-apps/mobile-release/.github/workflows/ship.yml@v1
+#       with: { app: example, environment: production }
+#       secrets: inherit
+name: Ship
+
+on:
+  workflow_call:
+    inputs:
+      app:
+        type: string
+        required: true
+      environment:
+        type: string
+        required: true
+      platforms:
+        description: ios, android or "ios,android"
+        type: string
+        default: ios,android
+      notes:
+        description: Notes for testers ("What to test", Play and Firebase notes)
+        type: string
+        default: ""
+      working-directory:
+        type: string
+        default: "."
+      ios-runner:
+        description: JSON runner label(s) for the iOS job
+        type: string
+        default: '"macos-15"'
+      android-runner:
+        description: JSON runner label(s) for the Android job
+        type: string
+        default: '"ubuntu-24.04"'
+      flutter-version:
+        description: Empty reads .fvmrc, else the latest stable
+        type: string
+        default: ""
+      java-version:
+        type: string
+        default: "17"
+      ruby-version:
+        type: string
+        default: "3.3"
+    secrets:
+      ASC_KEY_ID:
+      ASC_ISSUER_ID:
+      ASC_KEY_CONTENT:
+      PLAY_JSON_KEY:
+      ANDROID_KEYSTORE_BASE64:
+      ANDROID_KEYSTORE_PASSWORD:
+      ANDROID_KEY_ALIAS:
+      ANDROID_KEY_PASSWORD:
+      FIREBASE_SERVICE_ACCOUNT:
+      FIREBASE_APP_ID_IOS:
+      FIREBASE_APP_ID_ANDROID:
+    outputs:
+      build-number:
+        value: ${{ jobs.build-number.outputs.number }}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mobile-release-ship-${{ github.repository }}-${{ inputs.app }}-${{ inputs.environment }}
+  cancel-in-progress: false
+
+env:
+  ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+  ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+  ASC_KEY_CONTENT: ${{ secrets.ASC_KEY_CONTENT }}
+  PLAY_JSON_KEY: ${{ secrets.PLAY_JSON_KEY }}
+
+jobs:
+  build-number:
+    runs-on: ubuntu-24.04
+    outputs:
+      number: ${{ steps.number.outputs.number }}
+    defaults:
+      run:
+        working-directory: ${{ inputs.working-directory }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Curtis-apps/mobile-release/.github/actions/setup@v1
+        with:
+          working-directory: ${{ inputs.working-directory }}
+          ruby-version: ${{ inputs.ruby-version }}
+      - id: number
+        env:
+          APP: ${{ inputs.app }}
+          ENVIRONMENT: ${{ inputs.environment }}
+        run: echo "number=$(bundle exec mobile-release build-number --app "$APP" --env "$ENVIRONMENT")" >> "$GITHUB_OUTPUT"
+
+  ios:
+    if: contains(inputs.platforms, 'ios')
+    needs: build-number
+    runs-on: ${{ fromJSON(inputs.ios-runner) }}
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: ${{ inputs.working-directory }}
+    env:
+      FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+      FIREBASE_APP_ID_IOS: ${{ secrets.FIREBASE_APP_ID_IOS }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Curtis-apps/mobile-release/.github/actions/preflight@v1
+        with:
+          platform: ios
+      - uses: Curtis-apps/mobile-release/.github/actions/setup@v1
+        with:
+          working-directory: ${{ inputs.working-directory }}
+          platform: ios
+          ruby-version: ${{ inputs.ruby-version }}
+          flutter-version: ${{ inputs.flutter-version }}
+      - name: Ship iOS
+        env:
+          APP: ${{ inputs.app }}
+          ENVIRONMENT: ${{ inputs.environment }}
+          BUILD_NUMBER: ${{ needs.build-number.outputs.number }}
+          NOTES: ${{ inputs.notes }}
+        run: |
+          args=(ship --platform ios --app "$APP" --env "$ENVIRONMENT" --build-number "$BUILD_NUMBER")
+          [ -n "$NOTES" ] && args+=(--notes "$NOTES")
+          bundle exec mobile-release "${args[@]}"
+
+  android:
+    if: contains(inputs.platforms, 'android')
+    needs: build-number
+    runs-on: ${{ fromJSON(inputs.android-runner) }}
+    timeout-minutes: 75
+    defaults:
+      run:
+        working-directory: ${{ inputs.working-directory }}
+    env:
+      FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+      FIREBASE_APP_ID_ANDROID: ${{ secrets.FIREBASE_APP_ID_ANDROID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Curtis-apps/mobile-release/.github/actions/setup@v1
+        with:
+          working-directory: ${{ inputs.working-directory }}
+          platform: android
+          ruby-version: ${{ inputs.ruby-version }}
+          flutter-version: ${{ inputs.flutter-version }}
+          java-version: ${{ inputs.java-version }}
+      - uses: Curtis-apps/mobile-release/.github/actions/preflight@v1
+        with:
+          platform: android
+      - name: Upload keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          [ -n "$KEYSTORE_BASE64" ] || { echo "::error::ANDROID_KEYSTORE_BASE64 is not set: the bundle would be debug-signed"; exit 1; }
+          umask 077
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/upload.keystore"
+          echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/upload.keystore" >> "$GITHUB_ENV"
+      - name: Ship Android
+        env:
+          APP: ${{ inputs.app }}
+          ENVIRONMENT: ${{ inputs.environment }}
+          BUILD_NUMBER: ${{ needs.build-number.outputs.number }}
+          NOTES: ${{ inputs.notes }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          args=(ship --platform android --app "$APP" --env "$ENVIRONMENT" --build-number "$BUILD_NUMBER")
+          [ -n "$NOTES" ] && args+=(--notes "$NOTES")
+          bundle exec mobile-release "${args[@]}"
+      - name: Remove keystore
+        if: always()
+        run: rm -f "$RUNNER_TEMP/upload.keystore"

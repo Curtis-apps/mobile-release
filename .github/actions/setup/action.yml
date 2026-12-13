@@ -1,0 +1,64 @@
+name: mobile-release setup
+description: >-
+  Ruby with the app's bundle (which pins fastlane-plugin-mobile_release), plus Flutter or a JDK
+  when the platform being built needs them. Reads the framework from release.yml.
+
+inputs:
+  working-directory:
+    description: Directory holding release.yml and the Gemfile.
+    default: "."
+  platform:
+    description: ios, android or none (none skips Flutter and the JDK).
+    default: none
+  ruby-version:
+    default: "3.3"
+  flutter-version:
+    description: Flutter version; empty reads .fvmrc, else the latest stable.
+    default: ""
+  java-version:
+    default: "17"
+
+outputs:
+  framework:
+    description: flutter or cmp
+    value: ${{ steps.framework.outputs.framework }}
+
+runs:
+  using: composite
+  steps:
+    - uses: ruby/setup-ruby@v1
+      with:
+        ruby-version: ${{ inputs.ruby-version }}
+        bundler-cache: true
+        working-directory: ${{ inputs.working-directory }}
+
+    - id: framework
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      run: echo "framework=$(ruby -ryaml -e 'puts YAML.safe_load_file("release.yml")["framework"]')" >> "$GITHUB_OUTPUT"
+
+    - id: flutter-version
+      if: steps.framework.outputs.framework == 'flutter' && inputs.platform != 'none'
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      env:
+        REQUESTED: ${{ inputs.flutter-version }}
+      run: |
+        version="$REQUESTED"
+        if [ -z "$version" ] && [ -f .fvmrc ]; then
+          version=$(ruby -rjson -e 'print JSON.parse(File.read(".fvmrc"))["flutter"].to_s')
+        fi
+        echo "version=$version" >> "$GITHUB_OUTPUT"
+
+    - if: steps.framework.outputs.framework == 'flutter' && inputs.platform != 'none'
+      uses: subosito/flutter-action@v2
+      with:
+        channel: stable
+        flutter-version: ${{ steps.flutter-version.outputs.version }}
+        cache: true
+
+    - if: inputs.platform == 'android'
+      uses: actions/setup-java@v4
+      with:
+        distribution: temurin
+        java-version: ${{ inputs.java-version }}
