@@ -121,7 +121,8 @@ RSpec.describe Fastlane::MobileRelease::CLI do
   it "runs a screenshots step for every platform of the app" do
     cli("screenshots", "compose", "--app", "example")
 
-    expect(calls).to eq([["screenshots", { step: "compose", app: "example", platform: "all", config_path: flutter }]])
+    expect(calls).to eq([["screenshots", { step: "compose", app: "example", platform: "all", version: nil,
+                                           config_path: flutter }]])
   end
 
   describe "tag" do
