@@ -27,6 +27,7 @@ screenshots kept as code and generated.
 | Action | Does |
 |---|---|
 | `mobile_release_config` | Loads and validates `release.yml` (see `examples/`) |
+| `mobile_release_build` | Builds a signed `.xcarchive` (archived with the API key and automatic signing) or an `.aab`/`.apk` with the framework's adapter, using the environment's flavor, entry point and config |
 | `mobile_release_build_number` | Next build number: from TestFlight and every Play track, or minutes since epoch for Firebase-only builds; `MOBILE_RELEASE_BUILD_NUMBER` pins it for a whole release |
 | `mobile_release_export_ios` | Exports a signed archive for the App Store with the App Store Connect API key, retrying on Apple's transient errors |
 | `mobile_release_testflight` | Uploads, waits for processing, distributes to `testflight.groups` with "What to test" |
