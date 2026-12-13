@@ -1,0 +1,42 @@
+# release.yml for a Flutter app with one flavor-less app, a staging build for
+# testers on Firebase and production builds for the stores.
+framework: flutter            # the version name comes from pubspec.yaml
+
+apps:
+  example:
+    ios:
+      bundle_id: com.example.app
+      team_id: ABCDE12345
+      # scheme: Runner        # default for Flutter
+    android:
+      package: com.example.app
+      # module: app           # default for Flutter
+
+environments:
+  staging:
+    config: env/staging.json  # passed as --dart-define-from-file
+    ios: firebase
+    android: firebase
+    firebase:
+      groups: [testers]
+  production:
+    config: env/production.json
+    ios: testflight
+    android: play
+  screenshots:
+    config: env/screenshots.json   # fixed demo data, never uploaded
+
+testflight:
+  groups: [Internal]
+
+play:
+  track: internal
+
+locales: [en-US, es-ES]
+
+notes:
+  exclude_types: [chore, ci, test, build, docs]
+
+screenshots:
+  environment: screenshots
+  flows: maestro/store

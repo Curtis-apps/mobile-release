@@ -1,0 +1,44 @@
+# release.yml for a Compose Multiplatform app with two flavors sharing one
+# codebase.
+framework: cmp
+version: 1.2.0                # written into Gradle and the xcconfig
+
+apps:
+  north:
+    flavor: north
+    ios:
+      bundle_id: com.example.north
+      team_id: ABCDE12345
+      # scheme: iosApp        # default for Compose Multiplatform
+      # project: iosApp
+    android:
+      package: com.example.north
+      # module: androidApp    # default for Compose Multiplatform
+  south:
+    flavor: south
+    ios:
+      bundle_id: com.example.south
+      team_id: ABCDE12345
+    android:
+      package: com.example.south
+
+environments:
+  staging:
+    config: config/staging.properties   # Gradle properties and an xcconfig
+    ios: firebase
+    android: firebase
+    firebase:
+      groups: [qa]
+  production:
+    config: config/production.properties
+    ios: testflight
+    android: play
+
+testflight:
+  groups: [Internal, Partners]
+
+play:
+  track: beta
+  rollout: 0.2
+
+locales: [en-US]
