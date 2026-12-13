@@ -47,7 +47,7 @@ RSpec.describe Fastlane::MobileRelease::CLI do
   end
 
   it "ships staging builds to Firebase: ad hoc IPA and APK, with the platform's app id" do
-    cli("ship", "--platform", "all", "--app", "example", "--env", "staging",
+    cli("ship", "--platform", "all", "--app", "example", "--env", "staging", "--notes", "Build 2052",
         env: { "FIREBASE_APP_ID_IOS" => "1:1:ios:a", "FIREBASE_APP_ID_ANDROID" => "1:1:android:b" })
 
     expect(calls.map(&:first)).to eq(%w[build_number build export_ios firebase build firebase])
@@ -112,6 +112,37 @@ RSpec.describe Fastlane::MobileRelease::CLI do
                          ["listing", { platform: "android", app: "example", version: "1.4.0", config_path: flutter }]])
   end
 
+  it "falls back to the build number when no changelog can be read" do
+    cli("ship", "--platform", "android", "--app", "example", "--env", "production", "--build-number", "9")
+
+    expect(calls.last[1][:release_notes]).to eq("en-US" => "Build 9", "es-ES" => "Build 9")
+  end
+
+  describe "tag" do
+    it "tags the version, pushes it and publishes a release with the notes" do
+      Dir.mktmpdir do |dir|
+        File.write(File.join(dir, "release.yml"), File.read(flutter))
+        File.write(File.join(dir, "pubspec.yaml"), "version: 1.5.0+9\n")
+        commands = []
+        shell = Fastlane::MobileRelease::Shell.new(runner: lambda do |command|
+          commands << command
+          output = { "pr list" => "[]", "--abbrev-ref" => "main", "--short" => "abc1234" }
+                   .find { |k, _| command.join(" ").include?(k) }&.last.to_s
+          Fastlane::MobileRelease::Shell::Result.new(status: command.first == "security" ? 1 : 0, output: output)
+        end)
+
+        args = ["tag", "--app", "example", "--build-number", "2052", "--config", File.join(dir, "release.yml")]
+        described_class.start(args, out: out, env: {}, runner: runner, shell: shell)
+
+        tag, push, release = commands.last(3)
+        expect(tag).to eq(["git", "tag", "-a", "example-v1.5.0", "-m", "example 1.5.0 (2052)"])
+        expect(push).to eq(%w[git push origin example-v1.5.0])
+        expect(release.first(5)).to eq(["gh", "release", "create", "example-v1.5.0", "--title"])
+        expect(release.last).to start_with("Build 2052 · main@abc1234")
+      end
+    end
+  end
+
   describe "prepare" do
     it "bumps the version and opens a release pull request" do
       Dir.mktmpdir do |dir|
@@ -128,7 +159,7 @@ RSpec.describe Fastlane::MobileRelease::CLI do
 
         expect(File.read(File.join(dir, "pubspec.yaml"))).to include("version: 1.5.0+9")
         expect(commands.reject { |c| c.first == "security" }.map { |c| c.first(3) })
-          .to eq([%w[git switch -c], %w[git commit -am], %w[git push -u], %w[gh pr create]])
+          .to eq([%w[git switch -c], %w[git add -A], %w[git commit -am], %w[git push -u], %w[gh pr create]])
         expect(out.string).to include("release/example-1.5.0")
       end
     end
