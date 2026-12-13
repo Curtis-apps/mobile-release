@@ -3,12 +3,15 @@
 require "optparse"
 require "fastlane"
 require "fastlane/plugin/mobile_release"
+require_relative "cli/release_commands"
 
 module Fastlane
   module MobileRelease
     # `mobile-release`: the same entry point on a laptop and in CI. Every command calls the
     # plugin's actions directly, so no Fastfile is needed.
     class CLI
+      include ReleaseCommands
+
       USAGE = <<~TEXT
         Usage: mobile-release <command> [options]
 
@@ -25,6 +28,9 @@ module Fastlane
                  upload store/<app>/ where its texts differ from the store's
           notes --app A [--build-number N]
                  tester notes: pull requests merged since the app's last tag, grouped by story
+          notes --app A --for store [--write]
+                 store "What's New" per locale (Claude with ANTHROPIC_API_KEY, else a plain list);
+                 --write puts it in store/<app>/<locale>/release_notes.txt
           tag --app A [--build-number N]
                  tag <app>-v<version> and publish a GitHub Release with the notes
           prepare --app A --bump patch|minor|major
@@ -68,9 +74,11 @@ module Fastlane
         "promote" => [%i[platform app from rollout version build_number], %i[platform app], :promote],
         "prepare" => [%i[app bump], %i[app bump], :prepare],
         "listing" => [%i[app platform version], %i[app], :listing],
-        "notes" => [%i[app build_number], %i[app], :print_notes],
+        "notes" => [%i[app build_number for write], %i[app], :print_notes],
         "tag" => [%i[app build_number], %i[app], :tag]
       }.freeze
+
+      FLAGS = %i[write].freeze
 
       def run
         return @out.puts(USAGE) || 0 if [nil, "-h", "--help", "help"].include?(@command)
@@ -88,7 +96,11 @@ module Fastlane
       def parse_options(takes, requires)
         parser = OptionParser.new
         parser.on("--config PATH") { |v| @options[:config] = v }
-        takes.each { |n| parser.on("--#{flag(n)} VALUE") { |v| @options[n] = v } }
+        takes.each do |n|
+          next parser.on("--#{flag(n)}") { @options[n] = true } if FLAGS.include?(n)
+
+          parser.on("--#{flag(n)} VALUE") { |v| @options[n] = v }
+        end
         parser.parse!(@argv)
         missing = requires - @options.keys
         raise OptionParser::MissingArgument, missing.map { |n| "--#{flag(n)}" }.join(", ") if missing.any?
@@ -161,49 +173,6 @@ module Fastlane
                                  config_path: @options[:config])
       end
 
-      # Explicit notes, else the changelog since the last tag, else just the build number (for
-      # example outside a git checkout or without the GitHub CLI).
-      def notes
-        return File.read(@options[:notes_file]) if @options[:notes_file]
-        return @options[:notes] if @options[:notes]
-
-        @notes ||= begin
-          changelog.tester_notes(build_number: build_number, revision: revision)
-        rescue BuildError, Errno::ENOENT
-          "Build #{build_number}"
-        end
-      end
-
-      def changelog
-        @changelog ||= Changelog.new(app: @options[:app], exclude_types: config.notes_exclude_types,
-                                     source: GitHubSource.new(shell: @shell))
-      end
-
-      def revision
-        branch = @shell.run(%w[git rev-parse --abbrev-ref HEAD]).output.strip
-        sha = @shell.run(%w[git rev-parse --short HEAD]).output.strip
-        "#{branch}@#{sha}"
-      end
-
-      # notes and tag take no environment, so they never ask the stores for a number.
-      def given_build_number = @options[:build_number] || "local"
-
-      def print_notes = @out.puts(changelog.tester_notes(build_number: given_build_number, revision: revision))
-
-      def tag
-        version = VersionFile.new(config).current
-        name = "#{Changelog.tag_prefix(@options[:app])}#{version}"
-        body = changelog.tester_notes(build_number: given_build_number, revision: revision)
-        [["git", "tag", "-a", name, "-m", "#{@options[:app]} #{version} (#{given_build_number})"],
-         ["git", "push", "origin", name],
-         ["gh", "release", "create", name, "--title", "#{@options[:app]} #{version}", "--notes",
-          body]].each do |command|
-          result = @shell.run(command)
-          raise BuildError, "#{command.first(2).join(' ')} failed:\n#{result.output}" unless result.success?
-        end
-        @out.puts("Tagged #{name}")
-      end
-
       def play_notes = config.locales.to_h { |locale| [locale, notes] }
 
       def promote
@@ -237,20 +206,6 @@ module Fastlane
       end
 
       def listing_for(app) = Listing.load(File.dirname(File.expand_path(config.path)), app)
-
-      def prepare
-        version = VersionFile.new(config).bump(@options[:bump])
-        branch = "release/#{@options[:app]}-#{version}"
-        [["git", "switch", "-c", branch],
-         ["git", "commit", "-am", "chore(release): #{@options[:app]} #{version}"],
-         ["git", "push", "-u", "origin", branch],
-         ["gh", "pr", "create", "--title", "chore(release): #{@options[:app]} #{version}",
-          "--body", "Release #{version} of #{@options[:app]}. Merging it ships the release."]].each do |command|
-          result = @shell.run(command)
-          raise BuildError, "#{command.first(2).join(' ')} failed:\n#{result.output}" unless result.success?
-        end
-        @out.puts("Opened #{branch}")
-      end
     end
   end
 end

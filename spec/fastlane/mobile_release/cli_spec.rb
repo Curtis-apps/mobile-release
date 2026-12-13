@@ -159,7 +159,7 @@ RSpec.describe Fastlane::MobileRelease::CLI do
 
         expect(File.read(File.join(dir, "pubspec.yaml"))).to include("version: 1.5.0+9")
         expect(commands.reject { |c| c.first == "security" }.map { |c| c.first(3) })
-          .to eq([%w[git switch -c], %w[git commit -am], %w[git push -u], %w[gh pr create]])
+          .to eq([%w[git switch -c], %w[git add -A], %w[git commit -am], %w[git push -u], %w[gh pr create]])
         expect(out.string).to include("release/example-1.5.0")
       end
     end

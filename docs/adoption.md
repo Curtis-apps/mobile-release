@@ -68,6 +68,7 @@ Never in the repository or in `release.yml`.
 | `PLAY_JSON_KEY` | Google Play | Service account JSON with release access to the app in Play Console |
 | `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD` | Android signing (CI) | `base64 -i upload.keystore` |
 | `FIREBASE_SERVICE_ACCOUNT` | Firebase App Distribution | Service account JSON with the App Distribution Admin role |
+| `ANTHROPIC_API_KEY` (optional) | Store release notes drafted by Claude | Claude Console API key; without it the draft is the plain list of changes |
 | `FIREBASE_APP_ID_IOS`, `FIREBASE_APP_ID_ANDROID` | Firebase App Distribution | Firebase console → Project settings (not secret, per environment) |
 
 In CI, set them as repository or organisation secrets. A key for one App Store Connect team reaches
@@ -122,7 +123,25 @@ bundle exec mobile-release listing sync --app example --platform all
 changed. Release notes are not uploaded here: they travel with the binary. The App Store review demo
 password is read from the environment variable named in `review.yml` (`demo_password_env`).
 
-## 8. Promote
+## 8. Release notes
+
+Notes for testers are generated on every build from the pull requests merged since the app's last
+tag (`<app>-v<version>`), grouped by the story or issue each one closes, so a feature landed as a
+stack of pull requests is one line. Pull requests typed `chore`, `ci`, `test`, `build` or `docs`
+(configurable in `release.yml` under `notes.exclude_types`) and those labelled `no-release-notes`
+are left out.
+
+```bash
+bundle exec mobile-release notes --app example                  # tester notes
+bundle exec mobile-release notes --app example --for store      # "What's New" per locale
+```
+
+`prepare` writes the store draft into `store/<app>/<locale>/release_notes.txt` in the release pull
+request, so it is reviewed with the version bump. With `ANTHROPIC_API_KEY`, Claude (`claude-opus-5-5`,
+or `MOBILE_RELEASE_NOTES_MODEL`) rewrites the changes for users within 500 characters; without it,
+or if Claude's text does not fit, the draft is the plain list.
+
+## 9. Promote
 
 ```bash
 bundle exec mobile-release promote --platform android --app example --rollout 0.1

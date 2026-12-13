@@ -39,6 +39,8 @@ screenshots kept as code and generated.
 Release notes for testers come from the pull requests merged since the app's last tag
 (`<app>-v<version>`), grouped by the story or issue they close: `mobile-release notes --app example`.
 `mobile-release tag` (or `tag: true` in the ship workflow) creates that tag and a GitHub Release.
+`mobile-release notes --for store` drafts the stores' "What's New" per locale (with Claude when
+`ANTHROPIC_API_KEY` is set), and `prepare` puts that draft in the release pull request.
 
 The `mobile-release` command runs them without a Fastfile: `mobile-release ship --platform all --app example --env production`
 (see `mobile-release --help`).
