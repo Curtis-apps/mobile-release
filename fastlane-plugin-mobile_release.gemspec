@@ -13,7 +13,9 @@ Gem::Specification.new do |spec|
   spec.authors = ["mobile-release contributors"]
   spec.homepage = "https://github.com/OWNER/mobile-release"
   spec.required_ruby_version = ">= 3.2"
-  spec.files = Dir["lib/**/*", "README.md", "LICENSE"]
+  spec.files = Dir["lib/**/*", "exe/*", "README.md", "LICENSE"]
+  spec.bindir = "exe"
+  spec.executables = ["mobile-release"]
   spec.require_paths = ["lib"]
   spec.metadata["rubygems_mfa_required"] = "true"
 
