@@ -1,0 +1,37 @@
+# Consumers pin a major tag (`@v1` for workflows, `tag: "v1"` in their
+# Gemfile). Pushing an exact tag such as v1.4.0 publishes a GitHub Release and
+# moves the floating major tag (v1) to it.
+name: Release
+
+on:
+  push:
+    tags: ["v[0-9]+.[0-9]+.[0-9]+"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+      - run: bundle exec rake
+      - name: Check the tag matches the gem version
+        run: |
+          gem_version=$(ruby -Ilib -e 'require "fastlane/plugin/mobile_release/version"; print Fastlane::MobileRelease::VERSION')
+          [ "v$gem_version" = "$GITHUB_REF_NAME" ] || { echo "::error::tag $GITHUB_REF_NAME, gem $gem_version"; exit 1; }
+      - name: Move the major tag
+        run: |
+          major="${GITHUB_REF_NAME%%.*}"
+          git tag -f "$major" "$GITHUB_SHA"
+          git push -f origin "refs/tags/$major"
+      - name: GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" --generate-notes --verify-tag

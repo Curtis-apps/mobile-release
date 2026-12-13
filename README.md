@@ -1,0 +1,40 @@
+# mobile-release
+
+One release pipeline for Flutter and Compose Multiplatform apps: from a merged main branch to
+TestFlight, Google Play and Firebase App Distribution, with the store listing, release notes and
+screenshots kept as code and generated.
+
+> Status: early development. Nothing here is usable yet; see [the design](docs/design.md) and the
+> delivery plan in it.
+
+## What it will do
+
+- Build with a small adapter per framework (Flutter, Compose Multiplatform), then ship the same
+  way for both.
+- Sign iOS builds with an App Store Connect API key and automatic signing: no certificates or
+  provisioning profiles in secrets.
+- Take build numbers from the stores, so manual uploads and renamed workflows never collide.
+- Upload to TestFlight (and distribute to groups), Google Play tracks and Firebase.
+- Keep the listing in `store/<app>/<locale>/` and sync only what changed.
+- Draft release notes from the merged pull requests: automatic notes for testers, reviewed copy for
+  the stores.
+- Capture screenshots with Maestro, compose them from an HTML template, review them in the release
+  pull request, upload only the changed ones.
+- Run the same code from a laptop (`mobile-release` CLI) and in CI (reusable GitHub workflows).
+
+## Development
+
+Requires Ruby 3.2 or newer.
+
+```bash
+bundle install
+bundle exec rake          # rubocop + rspec
+```
+
+Releases: bump `lib/fastlane/plugin/mobile_release/version.rb`, merge, then push a tag `vX.Y.Z`.
+The release workflow checks the tag matches the gem version, publishes a GitHub Release and moves
+the major tag (`v1`) that consumers pin.
+
+## License
+
+MIT

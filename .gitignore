@@ -1,0 +1,13 @@
+/.bundle/
+/vendor/
+/pkg/
+/coverage/
+*.gem
+Gemfile.lock
+# Never commit signing material or store keys.
+*.p8
+*.p12
+*.mobileprovision
+*.jks
+*.keystore
+play-key*.json
