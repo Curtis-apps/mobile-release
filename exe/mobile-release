@@ -8,7 +8,7 @@ begin
 rescue OptionParser::ParseError => e
   warn "mobile-release: #{e.message}\n\n#{Fastlane::MobileRelease::CLI::USAGE}"
   exit 64
-rescue Fastlane::MobileRelease::ConfigError, Fastlane::MobileRelease::BuildError,
+rescue Fastlane::MobileRelease::ConfigError, Fastlane::MobileRelease::BuildError, Fastlane::MobileRelease::ListingError,
        FastlaneCore::Interface::FastlaneError => e
   warn "mobile-release: #{e.message}"
   exit 1

@@ -95,6 +95,23 @@ RSpec.describe Fastlane::MobileRelease::CLI do
     expect(env).to include("ASC_KEY_ID" => "set", "ASC_ISSUER_ID" => "ASC_ISSUER_ID-from-keychain")
   end
 
+  it "checks the store listing" do
+    cli("listing", "check", "--app", "example")
+
+    expect(out.string).to eq("store/example: OK for the App Store and Google Play\n")
+  end
+
+  it "rejects an unknown listing subcommand" do
+    expect { cli("listing", "push", "--app", "example") }.to raise_error(OptionParser::InvalidArgument, /check or sync/)
+  end
+
+  it "syncs the listing on both platforms" do
+    cli("listing", "sync", "--app", "example", "--platform", "all", "--version", "1.4.0")
+
+    expect(calls).to eq([["listing", { platform: "ios", app: "example", version: "1.4.0", config_path: flutter }],
+                         ["listing", { platform: "android", app: "example", version: "1.4.0", config_path: flutter }]])
+  end
+
   describe "prepare" do
     it "bumps the version and opens a release pull request" do
       Dir.mktmpdir do |dir|

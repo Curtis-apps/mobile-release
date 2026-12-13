@@ -1,0 +1,3 @@
+Ejemplo muestra la humedad del sustrato de cada planta y la riega cuando se seca.
+
+Fija un umbral una vez y olvídate, o riega a mano desde donde estés.

@@ -1,0 +1,4 @@
+# App Store categories (Google Play's category is set in Play Console).
+ios:
+  primary: UTILITIES
+  secondary: LIFESTYLE

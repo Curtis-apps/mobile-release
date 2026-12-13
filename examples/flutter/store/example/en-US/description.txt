@@ -1,0 +1,3 @@
+Example shows how moist the soil of each plant is and waters it for you when it gets dry.
+
+Set a threshold once and forget about it, or water by hand from anywhere.

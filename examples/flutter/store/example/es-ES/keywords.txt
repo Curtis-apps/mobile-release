@@ -1,0 +1,1 @@
+plantas,riego,jardín,humedad,sustrato

@@ -33,6 +33,7 @@ screenshots kept as code and generated.
 | `mobile_release_testflight` | Uploads, waits for processing, distributes to `testflight.groups` with "What to test" |
 | `mobile_release_play` | Uploads a signed `.aab` to `play.track` with release notes per locale and `play.rollout`; refuses debug-signed bundles |
 | `mobile_release_promote` | Moves a Play track to production (staged at `play.rollout`), or submits an iOS build for App Store review without releasing it |
+| `mobile_release_listing` | Syncs `store/<app>/` (texts, URLs, category, review notes) to the App Store or Google Play, only when a text differs from the store's |
 | `mobile_release_firebase` | Sends an `.ipa`, `.apk` or `.aab` to the environment's Firebase groups |
 
 The `mobile-release` command runs them without a Fastfile: `mobile-release ship --platform all --app example --env production`
