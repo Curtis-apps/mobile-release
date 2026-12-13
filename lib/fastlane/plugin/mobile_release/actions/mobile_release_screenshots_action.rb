@@ -108,7 +108,7 @@ module Fastlane
       def self.composer_for(config, app_name)
         Fastlane::MobileRelease::ScreenshotComposer.new(
           listing_dir: File.join(File.dirname(File.expand_path(config.path)), "store", app_name),
-          accent: config.screenshots&.accent || "#0064F7"
+          accent: config.app(app_name).accent || config.screenshots&.accent || "#0064F7"
         )
       end
 

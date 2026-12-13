@@ -15,7 +15,8 @@ module Fastlane
     # Flows take relative names (`takeScreenshot: 01_home`): Maestro only writes inside its own
     # output folder. Raw images land in <out>/<platform>/<locale>/<name>.png.
     class ScreenshotCapture
-      def initialize(config, adapter:, shell: Shell.new, root: Dir.pwd, entrypoint: nil, hooks: nil)
+      def initialize(config, adapter:, shell: Shell.new, root: Dir.pwd, entrypoint: nil, hooks: nil, env: ENV)
+        @env = env
         @entrypoint = entrypoint || EntrypointDriver.new(shell: shell)
         @hooks = hooks || Hooks.new(config)
         @config = config
@@ -50,10 +51,19 @@ module Fastlane
         end
 
         Dir.mktmpdir("maestro") do |output|
-          run!(["maestro", "--device", device, "test", File.join(@root, @settings.flows), "--test-output-dir", output,
-                "-e", "APP_ID=#{app_id}", "-e", "LOCALE=#{locale}"])
+          flows = File.join(@root, @settings.flows.gsub("{app}", app.name))
+          run!(["maestro", "--device", device, "test", flows, "--test-output-dir", output,
+                "-e", "APP_ID=#{app_id}", "-e", "LOCALE=#{locale}", *flow_variables])
           collect(output, folder)
         end
+      end
+
+      # screenshots.flow_env, from the environment; a variable that is not set stops the capture.
+      def flow_variables
+        missing = @settings.flow_env.reject { |name| @env[name] }
+        raise BuildError, "screenshots.flow_env: #{missing.join(', ')} not set" if missing.any?
+
+        @settings.flow_env.flat_map { |name| ["-e", "#{name}=#{@env[name]}"] }
       end
 
       def collect(output, folder)

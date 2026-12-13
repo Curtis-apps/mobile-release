@@ -123,6 +123,13 @@ RSpec.describe Fastlane::MobileRelease::Config do
       )
     end
 
+    it "takes an accent per app and checks it" do
+      expect(config(with(%w[apps example accent], "#2E7D32")).app("example").accent).to eq("#2E7D32")
+      expect(error_for(with(%w[apps example accent], "green"))).to eq(
+        "release.yml: apps.example.accent must be a colour like #0064F7"
+      )
+    end
+
     it "rejects an accent that is not a hex colour" do
       data = with(["screenshots"], { "environment" => "production", "accent" => "blue" })
 
