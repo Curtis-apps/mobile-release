@@ -27,7 +27,8 @@ module Fastlane
       # (they depend on the flavor).
       IosApp = Data.define(:bundle_id, :team_id, :scheme, :configuration, :project)
       AndroidApp = Data.define(:package, :module_name)
-      App = Data.define(:name, :flavor, :ios, :android) do
+      # accent: this app's screenshot colour when several brands share one release.yml.
+      App = Data.define(:name, :flavor, :ios, :android, :accent) do
         # The flavor for one environment: "{env}" and "{Env}" in it become the environment's
         # name, as is or capitalised ("brand{Env}" in production is "brandProduction").
         def flavor_for(environment)
@@ -43,7 +44,9 @@ module Fastlane
                                 :firebase_app_ids)
       # ios_device: simulator name (default iPhone 17 Pro Max, the 6.9" size Apple requires);
       # android_device: adb serial (default: the first running emulator); accent: caption colour.
-      Screenshots = Data.define(:environment, :flows, :driver, :ios_device, :android_device, :accent)
+      # flow_env: names of environment variables passed on to the Maestro flows (accounts, codes);
+      # only the names live in release.yml, the values come from the environment.
+      Screenshots = Data.define(:environment, :flows, :driver, :ios_device, :android_device, :accent, :flow_env)
 
       attr_reader :path, :framework, :version, :apps, :environments, :testflight_groups,
                   :play_track, :play_rollout, :locales, :notes_exclude_types, :screenshots, :before_build
@@ -121,10 +124,10 @@ module Fastlane
         apps.fail!(nil, "needs at least one app") if apps.keys.empty?
         apps.keys.to_h do |name|
           app = apps.child(name)
-          app.only(%w[flavor ios android])
+          app.only(%w[flavor ios android accent])
           app.fail!(nil, "needs ios, android or both") unless app.key?("ios") || app.key?("android")
           [name, App.new(name: name, flavor: app.optional_string("flavor"),
-                         ios: parse_ios(app), android: parse_android(app))]
+                         ios: parse_ios(app), android: parse_android(app), accent: parse_color(app, "accent"))]
         end
       end
 
@@ -210,7 +213,7 @@ module Fastlane
       end
 
       def parse_screenshots(node)
-        node.only(%w[environment flows driver ios_device android_device accent])
+        node.only(%w[environment flows driver ios_device android_device accent flow_env])
         return nil if node.empty?
 
         environment = node.string("environment")
@@ -218,7 +221,8 @@ module Fastlane
         Screenshots.new(environment: environment, flows: node.optional_string("flows") || "maestro/store",
                         driver: screenshot_driver(node),
                         ios_device: node.optional_string("ios_device") || "iPhone 17 Pro Max",
-                        android_device: node.optional_string("android_device"), accent: screenshot_accent(node))
+                        android_device: node.optional_string("android_device"), accent: screenshot_accent(node),
+                        flow_env: node.optional_list("flow_env") || [])
       end
 
       def screenshot_driver(node)
@@ -230,10 +234,12 @@ module Fastlane
         driver
       end
 
-      def screenshot_accent(node)
-        accent = node.optional_string("accent") || "#0064F7"
-        node.fail!("accent", "must be a colour like #0064F7") unless accent.match?(/\A#\h{6}\z/)
-        accent
+      def screenshot_accent(node) = parse_color(node, "accent") || "#0064F7"
+
+      def parse_color(node, key)
+        color = node.optional_string(key)
+        node.fail!(key, "must be a colour like #0064F7") if color && !color.match?(/\A#\h{6}\z/)
+        color
       end
 
       # One mapping in the YAML tree, with the dotted path used in error messages.

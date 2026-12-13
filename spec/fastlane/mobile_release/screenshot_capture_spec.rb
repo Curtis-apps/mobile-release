@@ -107,6 +107,35 @@ RSpec.describe Fastlane::MobileRelease::ScreenshotCapture do
     expect(calls.map(&:first)).not_to include("maestro")
   end
 
+  it "passes the variables named in flow_env to the flows, and needs them set" do
+    data = YAML.safe_load_file(config.path)
+    data["screenshots"]["flow_env"] = %w[LOGIN_EMAIL LOGIN_PASSWORD]
+    with_env = Fastlane::MobileRelease::Config.new(data)
+    shell, calls = fake_shell
+    env = { "LOGIN_EMAIL" => "lucia@example.test", "LOGIN_PASSWORD" => "secret" }
+
+    described_class.new(with_env, adapter: adapter, shell: shell, root: "/app", env: env)
+                   .capture(app_name: "example", platforms: ["ios"], out: Dir.mktmpdir)
+
+    expect(calls.find do |c|
+      c.first == "maestro"
+    end).to include("LOGIN_EMAIL=lucia@example.test", "LOGIN_PASSWORD=secret")
+    expect do
+      described_class.new(with_env, adapter: adapter, shell: fake_shell.first, env: {})
+                     .capture(app_name: "example", platforms: ["ios"], out: Dir.mktmpdir)
+    end.to raise_error(Fastlane::MobileRelease::BuildError, "screenshots.flow_env: LOGIN_EMAIL, LOGIN_PASSWORD not set")
+  end
+
+  it "fills {app} in the flows folder" do
+    data = YAML.safe_load_file(config.path)
+    data["screenshots"]["flows"] = "maestro/store/{app}"
+    shell, calls = fake_shell
+    described_class.new(Fastlane::MobileRelease::Config.new(data), adapter: adapter, shell: shell, root: "/app")
+                   .capture(app_name: "example", platforms: ["ios"], out: Dir.mktmpdir)
+
+    expect(calls.find { |c| c.first == "maestro" }).to include("/app/maestro/store/example")
+  end
+
   it "says when the flows took no screenshot" do
     shell, = fake_shell(shots: [])
 
