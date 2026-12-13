@@ -41,3 +41,6 @@ notes:
 screenshots:
   environment: screenshots
   flows: maestro/store
+  # ios_device: iPhone 17 Pro Max     # simulator name; the 6.9" size Apple requires
+  # android_device: emulator-5554     # adb serial; default: the first running emulator
+  accent: "#0064F7"                   # caption colour on the composed screenshots

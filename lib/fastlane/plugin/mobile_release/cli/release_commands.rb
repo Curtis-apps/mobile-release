@@ -75,20 +75,32 @@ module Fastlane
           @out.puts("Store notes not drafted (#{e.message.lines.first.strip}); write them in the pull request")
         end
 
+        # --screenshots also regenerates the store images and puts their before/after gallery in the
+        # pull request.
         def prepare
           version = VersionFile.new(config).bump(@options[:bump])
           branch = "release/#{@options[:app]}-#{version}"
           draft_store_notes
-          [["git", "switch", "-c", branch],
-           ["git", "add", "-A", "."],
-           ["git", "commit", "-am", "chore(release): #{@options[:app]} #{version}"],
-           ["git", "push", "-u", "origin", branch],
-           ["gh", "pr", "create", "--title", "chore(release): #{@options[:app]} #{version}",
-            "--body", "Release #{version} of #{@options[:app]}. Merging it ships the release."]].each do |command|
+          refresh_screenshots if @options[:screenshots]
+          git!(["git", "switch", "-c", branch], ["git", "add", "-A", "."],
+               ["git", "commit", "-am", "chore(release): #{@options[:app]} #{version}"],
+               ["git", "push", "-u", "origin", branch])
+          body = "Release #{version} of #{@options[:app]}. Merging it ships the release."
+          body += "\n\n#{gallery('origin/main')}" if @options[:screenshots]
+          git!(["gh", "pr", "create", "--title", "chore(release): #{@options[:app]} #{version}", "--body", body])
+          @out.puts("Opened #{branch}")
+        end
+
+        def refresh_screenshots
+          @runner.call("screenshots", step: "all", app: @options[:app], platform: "all", version: nil,
+                                      config_path: @options[:config])
+        end
+
+        def git!(*commands)
+          commands.each do |command|
             result = @shell.run(command)
             raise BuildError, "#{command.first(2).join(' ')} failed:\n#{result.output}" unless result.success?
           end
-          @out.puts("Opened #{branch}")
         end
       end
     end

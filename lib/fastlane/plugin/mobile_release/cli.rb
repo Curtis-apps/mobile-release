@@ -26,6 +26,12 @@ module Fastlane
           listing check --app A         check store/<app>/ against both stores' limits
           listing sync --app A --platform P [--version X.Y.Z]
                  upload store/<app>/ where its texts differ from the store's
+          screenshots capture|compose|all|upload --app A [--platform P] [--version X.Y.Z]
+                 capture: raw images from the app's Maestro flows, per locale;
+                 compose: store images with captions from store/<app>/<locale>/screenshots.yml;
+                 upload: only the images the store does not have yet
+          screenshots gallery --app A [--base REF]
+                 before/after Markdown of the store images this branch changes
           notes --app A [--build-number N]
                  tester notes: pull requests merged since the app's last tag, grouped by story
           notes --app A --for store [--write]
@@ -33,7 +39,7 @@ module Fastlane
                  --write puts it in store/<app>/<locale>/release_notes.txt
           tag --app A [--build-number N]
                  tag <app>-v<version> and publish a GitHub Release with the notes
-          prepare --app A --bump patch|minor|major
+          prepare --app A --bump patch|minor|major [--screenshots]
                  bump the version on a release/<app>-<version> branch and open a pull request
 
         P is ios or android (ship also takes all). Options common to every command:
@@ -72,13 +78,14 @@ module Fastlane
         "build" => [%i[platform app env format build_number], %i[platform app env], :build_platform],
         "ship" => [%i[platform app env build_number notes notes_file], %i[platform app env], :ship],
         "promote" => [%i[platform app from rollout version build_number], %i[platform app], :promote],
-        "prepare" => [%i[app bump], %i[app bump], :prepare],
+        "prepare" => [%i[app bump screenshots], %i[app bump], :prepare],
         "listing" => [%i[app platform version], %i[app], :listing],
+        "screenshots" => [%i[app platform version base], %i[app], :screenshots],
         "notes" => [%i[app build_number for write], %i[app], :print_notes],
         "tag" => [%i[app build_number], %i[app], :tag]
       }.freeze
 
-      FLAGS = %i[write].freeze
+      FLAGS = %i[write screenshots].freeze
 
       def run
         return @out.puts(USAGE) || 0 if [nil, "-h", "--help", "help"].include?(@command)
@@ -193,6 +200,25 @@ module Fastlane
         raise ListingError, found.join("\n") if found.any?
 
         @out.puts("store/#{@options[:app]}: OK for the App Store and Google Play")
+      end
+
+      def screenshots
+        step = @argv.shift
+        return @out.puts(gallery(@options[:base] || "origin/main")) if step == "gallery"
+        unless %w[capture compose all upload].include?(step)
+          raise OptionParser::InvalidArgument,
+                "screenshots takes capture, compose, all, upload or gallery (got '#{step}')"
+        end
+
+        @runner.call("screenshots", step: step, app: @options[:app], platform: @options[:platform] || "all",
+                                    version: @options[:version], config_path: @options[:config])
+      end
+
+      def gallery(base)
+        repo = @shell.run(%w[gh repo view --json nameWithOwner --jq .nameWithOwner]).output.strip
+        head = @shell.run(%w[git rev-parse HEAD]).output.strip
+        dir = File.join(File.dirname(@options[:config]), "store", @options[:app], "screenshots").delete_prefix("./")
+        ScreenshotGallery.new(shell: @shell).markdown(dir: dir, base: base, head: head, repo: repo)
       end
 
       def listing_sync

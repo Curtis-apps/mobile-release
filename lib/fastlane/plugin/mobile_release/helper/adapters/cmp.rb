@@ -36,7 +36,31 @@ module Fastlane
           artifact(android.module_name, flavor, format)
         end
 
+        def debug_build(platform:, app:, environment:)
+          platform.to_s == "ios" ? simulator_app(app, environment) : debug_apk(app, environment)
+        end
+
         private
+
+        def simulator_app(app, environment)
+          ios = require_platform(app, :ios)
+          spec = path(ios.project, "project.yml")
+          run!(["xcodegen", "generate", "--spec", spec]) if File.file?(spec)
+          derived = path("build", "ios", "simulator")
+          run!(["xcodebuild", "build", *container(ios.project), "-scheme", ios.scheme || "iosApp",
+                "-configuration", "Debug", "-sdk", "iphonesimulator", "-destination", "generic/platform=iOS Simulator",
+                "-derivedDataPath", derived, "CODE_SIGNING_ALLOWED=NO", "MARKETING_VERSION=#{config.version}",
+                *properties(environment).map { |k, v| "#{k}=#{v}" }])
+          newest("build/ios/simulator/Build/Products/Debug-iphonesimulator/*.app", "simulator app")
+        end
+
+        def debug_apk(app, environment)
+          android = require_platform(app, :android)
+          flavor = app.flavor_for(environment.name)
+          run!([path("gradlew"), ":#{android.module_name}:assemble#{capitalize(flavor)}Debug",
+                "-PversionName=#{config.version}", *properties(environment).map { |k, v| "-P#{k}=#{v}" }])
+          newest("#{android.module_name}/build/outputs/apk/#{"#{flavor}/" if flavor}debug/*.apk", "debug APK")
+        end
 
         def artifact(module_name, flavor, format)
           if format == :aab

@@ -118,6 +118,13 @@ RSpec.describe Fastlane::MobileRelease::CLI do
     expect(calls.last[1][:release_notes]).to eq("en-US" => "Build 9", "es-ES" => "Build 9")
   end
 
+  it "runs a screenshots step for every platform of the app" do
+    cli("screenshots", "compose", "--app", "example")
+
+    expect(calls).to eq([["screenshots", { step: "compose", app: "example", platform: "all", version: nil,
+                                           config_path: flutter }]])
+  end
+
   describe "tag" do
     it "tags the version, pushes it and publishes a release with the notes" do
       Dir.mktmpdir do |dir|

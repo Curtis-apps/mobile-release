@@ -49,6 +49,12 @@ Credentials come only from the environment (on macOS, missing ones are read from
 `ASC_KEY_PATH`), `PLAY_JSON_KEY` (or `PLAY_JSON_KEY_PATH`), `FIREBASE_SERVICE_ACCOUNT` (or
 `FIREBASE_SERVICE_ACCOUNT_PATH`).
 
+## Agent skill
+
+[`skills/store-assets`](skills/store-assets/SKILL.md) teaches a coding agent to plan, caption,
+capture, review and upload store screenshots with this pipeline. Copy the folder into your agent's
+skills directory (for example `.claude/skills/` in the app's repository).
+
 ## Development
 
 Requires Ruby 3.2 or newer.

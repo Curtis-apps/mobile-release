@@ -26,6 +26,12 @@ module Fastlane
           raise NotImplementedError
         end
 
+        # An unsigned debug build to install on a simulator (.app) or an emulator (.apk), for
+        # screenshots.
+        def debug_build(platform:, app:, environment:)
+          raise NotImplementedError
+        end
+
         protected
 
         attr_reader :config, :shell, :root

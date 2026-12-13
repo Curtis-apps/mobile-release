@@ -34,6 +34,19 @@ module Fastlane
           end
         end
 
+        def debug_build(platform:, app:, environment:)
+          require_platform(app, platform.to_sym)
+          flavor = app.flavor_for(environment.name)
+          args = flutter_args(flavor, environment, 1).drop(1) # no --release
+          if platform.to_s == "ios"
+            run!(["flutter", "build", "ios", "--simulator", "--debug", *args])
+            newest("build/ios/iphonesimulator/*.app", "simulator app")
+          else
+            run!(["flutter", "build", "apk", "--debug", *args])
+            newest("build/app/outputs/flutter-apk/app-#{"#{flavor.downcase}-" if flavor}debug.apk", "debug APK")
+          end
+        end
+
         private
 
         def flutter_args(flavor, environment, build_number)
