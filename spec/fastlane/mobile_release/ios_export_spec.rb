@@ -90,8 +90,8 @@ RSpec.describe Fastlane::MobileRelease::IosExport do
     it "only uploads when no group is configured" do
       options = Fastlane::Actions::MobileReleaseTestflightAction.upload_options(
         { ipa: "App.ipa", processing_timeout: 60 },
-        Fastlane::MobileRelease::Config::IosApp.new(bundle_id: "com.example.app", team_id: "T", scheme: "Runner",
-                                                    project: "ios"),
+        Fastlane::MobileRelease::Config::IosApp.new(bundle_id: "com.example.app", team_id: "T", scheme: nil,
+                                                    configuration: nil, project: "ios"),
         [], key
       )
 

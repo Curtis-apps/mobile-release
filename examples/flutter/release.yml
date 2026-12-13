@@ -7,7 +7,7 @@ apps:
     ios:
       bundle_id: com.example.app
       team_id: ABCDE12345
-      # scheme: Runner        # default for Flutter
+      # scheme: Runner        # default for Flutter (the flavor, when there is one)
     android:
       package: com.example.app
       # module: app           # default for Flutter
@@ -21,6 +21,7 @@ environments:
       groups: [testers]
   production:
     config: env/production.json
+    target: lib/main_production.dart   # Flutter entry point (default lib/main.dart)
     ios: testflight
     android: play
   screenshots:

@@ -19,14 +19,25 @@ module Fastlane
       PLAY_TRACKS = %w[internal alpha beta production].freeze
       SCREENSHOT_DRIVERS = %w[maestro entrypoint].freeze
       DEFAULTS = {
-        "flutter" => { scheme: "Runner", module: "app", ios_project: "ios" },
-        "cmp" => { scheme: "iosApp", module: "androidApp", ios_project: "iosApp" }
+        "flutter" => { module: "app", ios_project: "ios" },
+        "cmp" => { module: "androidApp", ios_project: "iosApp" }
       }.freeze
 
-      IosApp = Data.define(:bundle_id, :team_id, :scheme, :project)
+      # scheme and configuration are nil unless set: each build adapter knows its defaults
+      # (they depend on the flavor).
+      IosApp = Data.define(:bundle_id, :team_id, :scheme, :configuration, :project)
       AndroidApp = Data.define(:package, :module_name)
-      App = Data.define(:name, :flavor, :ios, :android)
-      Environment = Data.define(:name, :config, :ios, :android, :firebase_groups)
+      App = Data.define(:name, :flavor, :ios, :android) do
+        # The flavor for one environment: "{env}" and "{Env}" in it become the environment's
+        # name, as is or capitalised ("brand{Env}" in production is "brandProduction").
+        def flavor_for(environment)
+          return nil if flavor.nil?
+
+          flavor.gsub("{env}", environment).gsub("{Env}", environment[0].upcase + environment[1..])
+        end
+      end
+      # target: the Flutter entry point (-t), nil for the default lib/main.dart.
+      Environment = Data.define(:name, :config, :target, :ios, :android, :firebase_groups)
       Screenshots = Data.define(:environment, :flows, :driver)
 
       attr_reader :path, :framework, :version, :apps, :environments, :testflight_groups,
@@ -93,11 +104,10 @@ module Fastlane
         return nil unless app.key?("ios")
 
         ios = app.child("ios")
-        ios.only(%w[bundle_id team_id scheme project])
-        defaults = DEFAULTS.fetch(framework)
+        ios.only(%w[bundle_id team_id scheme configuration project])
         IosApp.new(bundle_id: ios.string("bundle_id"), team_id: ios.string("team_id"),
-                   scheme: ios.optional_string("scheme") || defaults[:scheme],
-                   project: ios.optional_string("project") || defaults[:ios_project])
+                   scheme: ios.optional_string("scheme"), configuration: ios.optional_string("configuration"),
+                   project: ios.optional_string("project") || DEFAULTS.fetch(framework)[:ios_project])
       end
 
       def parse_android(app)
@@ -113,11 +123,11 @@ module Fastlane
         envs.fail!(nil, "needs at least one environment") if envs.keys.empty?
         envs.keys.to_h do |name|
           env = envs.child(name)
-          env.only(%w[config ios android firebase])
+          env.only(%w[config target ios android firebase])
           firebase = env.child("firebase")
           firebase.only(%w[groups])
           environment = Environment.new(
-            name: name, config: env.optional_string("config"),
+            name: name, config: env.optional_string("config"), target: parse_target(env),
             ios: env.optional_enum("ios", IOS_DESTINATIONS) || "none",
             android: env.optional_enum("android", ANDROID_DESTINATIONS) || "none",
             firebase_groups: firebase.optional_list("groups") || []
@@ -125,6 +135,15 @@ module Fastlane
           check_destinations(env, environment)
           [name, environment]
         end
+      end
+
+      def parse_target(env)
+        target = env.optional_string("target")
+        if target && framework != "flutter"
+          env.fail!("target",
+                    "is a Flutter entry point; Compose Multiplatform has none")
+        end
+        target
       end
 
       def check_destinations(env, environment)

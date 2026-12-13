@@ -34,7 +34,8 @@ RSpec.describe Fastlane::MobileRelease::Config do
       flutter = described_class.load(File.join(examples, "flutter/release.yml"))
 
       expect(flutter.framework).to eq("flutter")
-      expect(flutter.app("example").ios.scheme).to eq("Runner")
+      expect(flutter.app("example").ios.scheme).to be_nil
+      expect(flutter.app("example").ios.project).to eq("ios")
       expect(flutter.app("example").android.module_name).to eq("app")
       expect(flutter.environment("staging").firebase_groups).to eq(["testers"])
       expect(flutter.environment("screenshots").ios).to eq("none")
@@ -46,7 +47,7 @@ RSpec.describe Fastlane::MobileRelease::Config do
 
       expect(cmp.version).to eq("1.2.0")
       expect(cmp.apps.keys).to eq(%w[north south])
-      expect(cmp.app("south").ios.scheme).to eq("iosApp")
+      expect(cmp.app("south").ios.project).to eq("iosApp")
       expect(cmp.app("south").android.module_name).to eq("androidApp")
       expect(cmp.play_track).to eq("beta")
       expect(cmp.play_rollout).to eq(0.2)
@@ -79,7 +80,8 @@ RSpec.describe Fastlane::MobileRelease::Config do
 
     it "rejects unknown fields with the allowed ones" do
       expect(error_for(with(%w[apps example ios bundle], "x"))).to eq(
-        "release.yml: apps.example.ios.bundle is not a known field (allowed: bundle_id, team_id, scheme, project)"
+        "release.yml: apps.example.ios.bundle is not a known field " \
+        "(allowed: bundle_id, team_id, scheme, configuration, project)"
       )
     end
 
@@ -138,6 +140,33 @@ RSpec.describe Fastlane::MobileRelease::Config do
 
       expect { result.app("other") }.to raise_error(Fastlane::MobileRelease::ConfigError, /no app 'other'/)
       expect { result.environment("qa") }.to raise_error(Fastlane::MobileRelease::ConfigError, /no environment 'qa'/)
+    end
+  end
+
+  describe "flavors and targets" do
+    it "puts the environment's name into the flavor" do
+      app = config(with(%w[apps example flavor], "brand{Env}")).app("example")
+
+      expect([app.flavor_for("production"), app.flavor_for("uat")]).to eq(%w[brandProduction brandUat])
+    end
+
+    it "keeps a plain flavor and no flavor as they are" do
+      expect(config(with(%w[apps example flavor], "brand")).app("example").flavor_for("uat")).to eq("brand")
+      expect(config(minimal).app("example").flavor_for("uat")).to be_nil
+    end
+
+    it "takes a Flutter entry point per environment" do
+      data = with(%w[environments production target], "lib/main_production.dart")
+
+      expect(config(data).environment("production").target).to eq("lib/main_production.dart")
+    end
+
+    it "rejects an entry point for Compose Multiplatform" do
+      data = with(%w[environments production target], "lib/main.dart")
+      data["framework"] = "cmp"
+      data["version"] = "1.0.0"
+
+      expect(error_for(data)).to include("environments.production.target is a Flutter entry point")
     end
   end
 
