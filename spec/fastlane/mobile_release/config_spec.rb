@@ -176,6 +176,43 @@ RSpec.describe Fastlane::MobileRelease::Config do
     end
   end
 
+  describe "per-app and per-environment values" do
+    let(:two_apps) do
+      data = with(%w[apps other], { "ios" => { "bundle_id" => "com.example.other", "team_id" => "T" },
+                                    "android" => { "package" => "com.example.other" } })
+      data["environments"] = {
+        "uat" => { "ios" => "firebase", "config" => "env/{app}/{env}/env.{app}{Env}.json", "id_suffix" => ".uat",
+                   "firebase" => { "groups" => ["qa"], "app_ids" => { "other" => { "ios" => "1:1:ios:a" } } } },
+        "prod" => { "ios" => "testflight", "config" => "env/{app}/prod.json" }
+      }
+      config(data)
+    end
+
+    it "fills {app}, {env} and {Env} in an environment's config for one app" do
+      expect(two_apps.environment_for("uat", "other").config).to eq("env/other/uat/env.otherUat.json")
+      expect(two_apps.environment_for("prod", "example").config).to eq("env/example/prod.json")
+    end
+
+    it "appends the environment's id suffix to the app's ids, and only there" do
+      expect(two_apps.app_in("other", "uat").ios.bundle_id).to eq("com.example.other.uat")
+      expect(two_apps.app_in("other", "uat").android.package).to eq("com.example.other.uat")
+      expect(two_apps.app_in("other", "prod").ios.bundle_id).to eq("com.example.other")
+    end
+
+    it "keeps Firebase app ids per app and platform" do
+      expect(two_apps.environment("uat").firebase_app_ids).to eq("other" => { "ios" => "1:1:ios:a" })
+    end
+
+    it "rejects Firebase ids for an unknown app and a suffix without a dot" do
+      bad_ids = with(%w[environments production firebase], { "app_ids" => { "ghost" => { "ios" => "x" } } })
+      bad_suffix = with(%w[environments production id_suffix], "uat")
+
+      expect(error_for(bad_ids))
+        .to eq("release.yml: environments.production.firebase.app_ids.ghost names no app in apps")
+      expect(error_for(bad_suffix)).to include("environments.production.id_suffix must start with a dot")
+    end
+  end
+
   describe ".load" do
     it "reports a missing file" do
       expect { described_class.load("/nonexistent/release.yml") }

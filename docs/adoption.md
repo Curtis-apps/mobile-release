@@ -29,6 +29,12 @@ Errors name the field (`release.yml: apps.example.ios.bundle_id is required`).
 
 - **Apps:** one entry per store app. A flavor can carry the environment's name: `brand{Env}` is
   `brandProduction` in `production`.
+- **Per-app values:** `{app}`, `{env}` and `{Env}` in an environment's `config` and `target` are filled
+  per app (`env/{app}/{env}/env.{app}{Env}.json`); `id_suffix: .uat` changes every bundle id and package in
+  that environment; `firebase.app_ids.<app>.<ios|android>` holds the Firebase ids.
+- **Steps before building:** `hooks.before_build` runs a command before every build (generated code,
+  configuration files written from secrets) with `APP`, `ENVIRONMENT`, `PLATFORM` and `FLAVOR` set. In CI,
+  pass what it needs as the `BUILD_SECRETS` secret of `ship.yml`.
 - **Environments:** where each platform goes (`testflight`, `play`, `firebase` or `none`) and the
   config file the build reads (Flutter: `--dart-define-from-file`; Compose Multiplatform: a
   `key=value` file passed to Gradle and xcodebuild, see

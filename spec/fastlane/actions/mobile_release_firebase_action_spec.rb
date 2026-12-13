@@ -32,6 +32,21 @@ RSpec.describe Fastlane::Actions::MobileReleaseFirebaseAction do
     expect(sent.first).not_to include(:android_artifact_path)
   end
 
+  it "finds the app's Firebase id in release.yml when none is given" do
+    Dir.mktmpdir do |dir|
+      data = YAML.safe_load_file(config_path)
+      data["environments"]["staging"]["firebase"]["app_ids"] = { "example" => { "android" => "1:9:android:z" } }
+      path = File.join(dir, "release.yml")
+      File.write(path, data.to_yaml)
+      apk = File.join(dir, "app.apk")
+      File.write(apk, "binary")
+      described_class.run({ environment: "staging", app: "example", file: apk, app_id: nil, notes: nil,
+                            config_path: path }, distributor: ->(options) { sent << options }, env: env)
+
+      expect(sent.first).to include(app: "1:9:android:z")
+    end
+  end
+
   it "rejects other files" do
     expect { send_file("app.zip") }.to raise_error(FastlaneCore::Interface::FastlaneError, /\.ipa, \.apk or \.aab/)
   end

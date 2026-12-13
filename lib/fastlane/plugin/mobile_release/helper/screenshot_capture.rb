@@ -15,8 +15,9 @@ module Fastlane
     # Flows take relative names (`takeScreenshot: 01_home`): Maestro only writes inside its own
     # output folder. Raw images land in <out>/<platform>/<locale>/<name>.png.
     class ScreenshotCapture
-      def initialize(config, adapter:, shell: Shell.new, root: Dir.pwd, entrypoint: nil)
+      def initialize(config, adapter:, shell: Shell.new, root: Dir.pwd, entrypoint: nil, hooks: nil)
         @entrypoint = entrypoint || EntrypointDriver.new(shell: shell)
+        @hooks = hooks || Hooks.new(config)
         @config = config
         @adapter = adapter
         @shell = shell
@@ -26,9 +27,10 @@ module Fastlane
 
       # { "ios" => { "en-US" => [paths] }, ... }
       def capture(app_name:, platforms:, out:)
-        app = @config.app(app_name)
-        environment = @config.environment(@settings.environment)
+        app = @config.app_in(app_name, @settings.environment)
+        environment = @config.environment_for(@settings.environment, app_name)
         platforms.to_h do |platform|
+          @hooks.before_build(app: app, environment: environment, platform: platform)
           build = @adapter.debug_build(platform: platform, app: app, environment: environment)
           device = platform == "ios" ? prepare_simulator(build, app.ios.bundle_id) : prepare_emulator(build)
           shots = @config.locales.to_h do |locale|

@@ -16,7 +16,8 @@ module Fastlane
     class MobileReleasePlayAction < Action
       def self.run(params, uploader: Fastlane::MobileRelease::PlayUpload.new, env: ENV)
         config = Fastlane::MobileRelease::Config.load(params[:config_path])
-        android = config.app(params[:app]).android
+        app = params[:environment] ? config.app_in(params[:app], params[:environment]) : config.app(params[:app])
+        android = app.android
         UI.user_error!("#{config.path}: app '#{params[:app]}' has no android section") unless android
 
         track = params[:track] || config.play_track
@@ -39,6 +40,8 @@ module Fastlane
           FastlaneCore::ConfigItem.new(key: :aab, description: "The signed .aab to upload"),
           FastlaneCore::ConfigItem.new(key: :release_notes, type: Hash, optional: true,
                                        description: "Release notes per locale, e.g. { \"en-US\" => \"...\" }"),
+          FastlaneCore::ConfigItem.new(key: :environment, optional: true,
+                                       description: "Environment in release.yml (applies its id_suffix)"),
           FastlaneCore::ConfigItem.new(key: :track, optional: true,
                                        description: "Play track (default: play.track in release.yml)"),
           FastlaneCore::ConfigItem.new(key: :config_path, env_name: "MOBILE_RELEASE_CONFIG",

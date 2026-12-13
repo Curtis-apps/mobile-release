@@ -31,7 +31,7 @@ module Fastlane
           raise BuildError, "no Gradle wrapper at #{gradlew}" unless File.file?(gradlew)
 
           task = "#{format == :aab ? 'bundle' : 'assemble'}#{capitalize(flavor)}Release"
-          run!([gradlew, ":#{android.module_name}:#{task}", "-PversionCode=#{build_number}",
+          run!([gradlew, "#{gradle_path(android.module_name)}:#{task}", "-PversionCode=#{build_number}",
                 "-PversionName=#{config.version}", *properties(environment).map { |k, v| "-P#{k}=#{v}" }])
           artifact(android.module_name, flavor, format)
         end
@@ -57,10 +57,13 @@ module Fastlane
         def debug_apk(app, environment)
           android = require_platform(app, :android)
           flavor = app.flavor_for(environment.name)
-          run!([path("gradlew"), ":#{android.module_name}:assemble#{capitalize(flavor)}Debug",
+          run!([path("gradlew"), "#{gradle_path(android.module_name)}:assemble#{capitalize(flavor)}Debug",
                 "-PversionName=#{config.version}", *properties(environment).map { |k, v| "-P#{k}=#{v}" }])
           newest("#{android.module_name}/build/outputs/apk/#{"#{flavor}/" if flavor}debug/*.apk", "debug APK")
         end
+
+        # A module given as a folder ("apps/android") is the Gradle project ":apps:android".
+        def gradle_path(module_name) = ":#{module_name.delete_prefix(':').tr('/', ':')}"
 
         def artifact(module_name, flavor, format)
           if format == :aab
