@@ -63,6 +63,21 @@ module Fastlane
         content
       end
 
+      # Firebase service account JSON: FIREBASE_SERVICE_ACCOUNT (content) or
+      # FIREBASE_SERVICE_ACCOUNT_PATH.
+      def firebase_service_account(env = ENV)
+        content = env["FIREBASE_SERVICE_ACCOUNT"]
+        if blank?(content) && !blank?(env["FIREBASE_SERVICE_ACCOUNT_PATH"])
+          content = read(env["FIREBASE_SERVICE_ACCOUNT_PATH"], "FIREBASE_SERVICE_ACCOUNT_PATH")
+        end
+        if blank?(content)
+          raise CredentialsError, "Firebase: set FIREBASE_SERVICE_ACCOUNT or FIREBASE_SERVICE_ACCOUNT_PATH"
+        end
+        raise CredentialsError, "Firebase: FIREBASE_SERVICE_ACCOUNT is not JSON" unless parse_json(content)
+
+        content
+      end
+
       def key_content(env, key_id)
         content = env["ASC_KEY_CONTENT"]
         return content unless blank?(content)

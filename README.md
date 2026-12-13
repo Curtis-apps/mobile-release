@@ -22,6 +22,21 @@ screenshots kept as code and generated.
   pull request, upload only the changed ones.
 - Run the same code from a laptop (`mobile-release` CLI) and in CI (reusable GitHub workflows).
 
+## Actions available so far
+
+| Action | Does |
+|---|---|
+| `mobile_release_config` | Loads and validates `release.yml` (see `examples/`) |
+| `mobile_release_build_number` | Next build number: from TestFlight and every Play track, or minutes since epoch for Firebase-only builds; `MOBILE_RELEASE_BUILD_NUMBER` pins it for a whole release |
+| `mobile_release_export_ios` | Exports a signed archive for the App Store with the App Store Connect API key, retrying on Apple's transient errors |
+| `mobile_release_testflight` | Uploads, waits for processing, distributes to `testflight.groups` with "What to test" |
+| `mobile_release_play` | Uploads a signed `.aab` to `play.track` with release notes per locale and `play.rollout`; refuses debug-signed bundles |
+| `mobile_release_firebase` | Sends an `.ipa`, `.apk` or `.aab` to the environment's Firebase groups |
+
+Credentials come only from the environment: `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_CONTENT` (or
+`ASC_KEY_PATH`), `PLAY_JSON_KEY` (or `PLAY_JSON_KEY_PATH`), `FIREBASE_SERVICE_ACCOUNT` (or
+`FIREBASE_SERVICE_ACCOUNT_PATH`).
+
 ## Development
 
 Requires Ruby 3.2 or newer.
