@@ -123,6 +123,12 @@ RSpec.describe Fastlane::MobileRelease::Config do
       )
     end
 
+    it "rejects an accent that is not a hex colour" do
+      data = with(["screenshots"], { "environment" => "production", "accent" => "blue" })
+
+      expect(error_for(data)).to eq("release.yml: screenshots.accent must be a colour like #0064F7")
+    end
+
     it "rejects the entrypoint driver outside Flutter" do
       data = with(["framework"], "cmp")
       data["version"] = "1.0.0"

@@ -38,7 +38,9 @@ module Fastlane
       end
       # target: the Flutter entry point (-t), nil for the default lib/main.dart.
       Environment = Data.define(:name, :config, :target, :ios, :android, :firebase_groups)
-      Screenshots = Data.define(:environment, :flows, :driver)
+      # ios_device: simulator name (default iPhone 17 Pro Max, the 6.9" size Apple requires);
+      # android_device: adb serial (default: the first running emulator); accent: caption colour.
+      Screenshots = Data.define(:environment, :flows, :driver, :ios_device, :android_device, :accent)
 
       attr_reader :path, :framework, :version, :apps, :environments, :testflight_groups,
                   :play_track, :play_rollout, :locales, :notes_exclude_types, :screenshots
@@ -166,17 +168,30 @@ module Fastlane
       end
 
       def parse_screenshots(node)
-        node.only(%w[environment flows driver])
+        node.only(%w[environment flows driver ios_device android_device accent])
         return nil if node.empty?
 
         environment = node.string("environment")
         node.fail!("environment", "names no environment in environments") unless environments.key?(environment)
+        Screenshots.new(environment: environment, flows: node.optional_string("flows") || "maestro/store",
+                        driver: screenshot_driver(node),
+                        ios_device: node.optional_string("ios_device") || "iPhone 17 Pro Max",
+                        android_device: node.optional_string("android_device"), accent: screenshot_accent(node))
+      end
+
+      def screenshot_driver(node)
         driver = node.optional_enum("driver", SCREENSHOT_DRIVERS) || "maestro"
         if driver == "entrypoint" && framework != "flutter"
-          node.fail!("driver", "entrypoint works only with Flutter; use maestro")
+          node.fail!("driver",
+                     "entrypoint works only with Flutter; use maestro")
         end
-        Screenshots.new(environment: environment, flows: node.optional_string("flows") || "maestro/store",
-                        driver: driver)
+        driver
+      end
+
+      def screenshot_accent(node)
+        accent = node.optional_string("accent") || "#0064F7"
+        node.fail!("accent", "must be a colour like #0064F7") unless accent.match?(/\A#\h{6}\z/)
+        accent
       end
 
       # One mapping in the YAML tree, with the dotted path used in error messages.

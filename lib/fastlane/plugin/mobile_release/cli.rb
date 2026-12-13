@@ -26,6 +26,8 @@ module Fastlane
           listing check --app A         check store/<app>/ against both stores' limits
           listing sync --app A --platform P [--version X.Y.Z]
                  upload store/<app>/ where its texts differ from the store's
+          screenshots capture --app A [--platform P]
+                 raw store screenshots from the app's Maestro flows, per locale
           notes --app A [--build-number N]
                  tester notes: pull requests merged since the app's last tag, grouped by story
           notes --app A --for store [--write]
@@ -74,6 +76,7 @@ module Fastlane
         "promote" => [%i[platform app from rollout version build_number], %i[platform app], :promote],
         "prepare" => [%i[app bump], %i[app bump], :prepare],
         "listing" => [%i[app platform version], %i[app], :listing],
+        "screenshots" => [%i[app platform], %i[app], :screenshots],
         "notes" => [%i[app build_number for write], %i[app], :print_notes],
         "tag" => [%i[app build_number], %i[app], :tag]
       }.freeze
@@ -193,6 +196,14 @@ module Fastlane
         raise ListingError, found.join("\n") if found.any?
 
         @out.puts("store/#{@options[:app]}: OK for the App Store and Google Play")
+      end
+
+      def screenshots
+        step = @argv.shift
+        raise OptionParser::InvalidArgument, "screenshots takes capture (got '#{step}')" unless step == "capture"
+
+        @runner.call("screenshots", step: step, app: @options[:app], platform: @options[:platform] || "all",
+                                    config_path: @options[:config])
       end
 
       def listing_sync

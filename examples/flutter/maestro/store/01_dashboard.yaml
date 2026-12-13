@@ -1,0 +1,11 @@
+# One flow per store screenshot, run once per locale by `mobile-release screenshots capture`.
+# APP_ID and LOCALE are passed in; the app runs on the fixed data of the screenshots environment.
+# takeScreenshot takes a relative name: the number orders the screenshots in both stores.
+appId: ${APP_ID}
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: dashboard
+- waitForAnimationToEnd
+- takeScreenshot: 01_dashboard
