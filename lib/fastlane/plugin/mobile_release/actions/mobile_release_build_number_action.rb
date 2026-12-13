@@ -38,7 +38,7 @@ module Fastlane
 
       def self.compute(params, query, env)
         config = Fastlane::MobileRelease::Config.load(params[:config_path])
-        app = config.app(params[:app])
+        app = config.app_in(params[:app], params[:environment])
         environment = config.environment(params[:environment])
         testflight = environment.ios == "testflight" && app.ios
         play = environment.android == "play" && app.android

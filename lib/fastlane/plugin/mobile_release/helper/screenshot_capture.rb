@@ -26,8 +26,8 @@ module Fastlane
 
       # { "ios" => { "en-US" => [paths] }, ... }
       def capture(app_name:, platforms:, out:)
-        app = @config.app(app_name)
-        environment = @config.environment(@settings.environment)
+        app = @config.app_in(app_name, @settings.environment)
+        environment = @config.environment_for(@settings.environment, app_name)
         platforms.to_h do |platform|
           build = @adapter.debug_build(platform: platform, app: app, environment: environment)
           device = platform == "ios" ? prepare_simulator(build, app.ios.bundle_id) : prepare_emulator(build)

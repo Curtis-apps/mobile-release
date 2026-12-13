@@ -37,7 +37,10 @@ module Fastlane
         end
       end
       # target: the Flutter entry point (-t), nil for the default lib/main.dart.
-      Environment = Data.define(:name, :config, :target, :ios, :android, :firebase_groups)
+      # id_suffix: appended to every bundle id and package in this environment (".uat").
+      # firebase_app_ids: { app => { "ios" => id, "android" => id } }.
+      Environment = Data.define(:name, :config, :target, :ios, :android, :firebase_groups, :id_suffix,
+                                :firebase_app_ids)
       # ios_device: simulator name (default iPhone 17 Pro Max, the 6.9" size Apple requires);
       # android_device: adb serial (default: the first running emulator); accent: caption colour.
       Screenshots = Data.define(:environment, :flows, :driver, :ios_device, :android_device, :accent)
@@ -72,6 +75,28 @@ module Fastlane
 
       def app(name)
         apps.fetch(name) { raise ConfigError, "#{path}: no app '#{name}' (apps: #{apps.keys.join(', ')})" }
+      end
+
+      # The app as it is built and shipped in one environment: its ids carry the environment's
+      # id_suffix.
+      def app_in(name, environment_name)
+        app = app(name)
+        suffix = environment(environment_name).id_suffix
+        return app if suffix.nil?
+
+        app.with(ios: app.ios&.with(bundle_id: app.ios.bundle_id + suffix),
+                 android: app.android&.with(package: app.android.package + suffix))
+      end
+
+      # The environment for one app: {app}, {env} and {Env} in config and target filled in.
+      def environment_for(environment_name, app_name)
+        env = environment(environment_name)
+        fill = lambda do |value|
+          next nil if value.nil?
+
+          value.gsub("{app}", app_name).gsub("{env}", env.name).gsub("{Env}", env.name[0].upcase + env.name[1..])
+        end
+        env.with(config: fill.call(env.config), target: fill.call(env.target))
       end
 
       def environment(name)
@@ -125,17 +150,33 @@ module Fastlane
         envs.fail!(nil, "needs at least one environment") if envs.keys.empty?
         envs.keys.to_h do |name|
           env = envs.child(name)
-          env.only(%w[config target ios android firebase])
+          env.only(%w[config target ios android firebase id_suffix])
           firebase = env.child("firebase")
-          firebase.only(%w[groups])
+          firebase.only(%w[groups app_ids])
           environment = Environment.new(
             name: name, config: env.optional_string("config"), target: parse_target(env),
             ios: env.optional_enum("ios", IOS_DESTINATIONS) || "none",
             android: env.optional_enum("android", ANDROID_DESTINATIONS) || "none",
-            firebase_groups: firebase.optional_list("groups") || []
+            firebase_groups: firebase.optional_list("groups") || [],
+            id_suffix: parse_id_suffix(env), firebase_app_ids: parse_firebase_ids(firebase.child("app_ids"))
           )
           check_destinations(env, environment)
           [name, environment]
+        end
+      end
+
+      def parse_id_suffix(env)
+        suffix = env.optional_string("id_suffix")
+        env.fail!("id_suffix", "must start with a dot, like .uat") if suffix && !suffix.match?(/\A\.[a-z][a-z0-9_]*\z/)
+        suffix
+      end
+
+      def parse_firebase_ids(node)
+        node.keys.to_h do |app_name|
+          node.fail!(app_name, "names no app in apps") unless apps.key?(app_name)
+          ids = node.child(app_name)
+          ids.only(%w[ios android])
+          [app_name, { "ios" => ids.optional_string("ios"), "android" => ids.optional_string("android") }.compact]
         end
       end
 

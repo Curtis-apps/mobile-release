@@ -25,8 +25,8 @@ module Fastlane
       def self.run(params, adapter: nil, env: ENV)
         config = Fastlane::MobileRelease::Config.load(params[:config_path])
         adapter ||= Fastlane::MobileRelease::Adapters.for(config)
-        app = config.app(params[:app])
-        environment = config.environment(params[:environment])
+        app = config.app_in(params[:app], params[:environment])
+        environment = config.environment_for(params[:environment], params[:app])
         number = build_number(params)
         if params[:platform] == "ios"
           ios(adapter, app, environment, number,

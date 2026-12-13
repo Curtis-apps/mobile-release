@@ -14,11 +14,16 @@ apps:
 
 environments:
   staging:
-    config: env/staging.json  # passed as --dart-define-from-file
+    config: env/staging.json  # passed as --dart-define-from-file; {app}, {env} and {Env} are filled in
     ios: firebase
     android: firebase
+    id_suffix: .staging       # com.example.app.staging in this environment
     firebase:
       groups: [testers]
+      app_ids:                # not secret; FIREBASE_APP_ID_IOS / _ANDROID override them
+        example:
+          ios: "1:000000000000:ios:0000000000000000"
+          android: "1:000000000000:android:0000000000000000"
   production:
     config: env/production.json
     target: lib/main_production.dart   # Flutter entry point (default lib/main.dart)

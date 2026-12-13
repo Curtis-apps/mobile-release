@@ -63,9 +63,11 @@ RSpec.describe Fastlane::MobileRelease::CLI do
     expect(out.string).to include("has no ios destination")
   end
 
-  it "needs a Firebase app id" do
-    expect { cli("ship", "--platform", "android", "--app", "example", "--env", "staging") }
-      .to raise_error(OptionParser::MissingArgument, /FIREBASE_APP_ID_ANDROID/)
+  it "lets the Firebase action find the app's id when no variable gives one" do
+    cli("ship", "--platform", "android", "--app", "example", "--env", "staging", "--notes", "n")
+
+    expect(calls.last).to eq(["firebase", { environment: "staging", app: "example", file: "/out/android.apk",
+                                            app_id: nil, notes: "n", config_path: flutter }])
   end
 
   it "names missing options" do

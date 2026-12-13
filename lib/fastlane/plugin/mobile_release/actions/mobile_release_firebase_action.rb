@@ -21,10 +21,25 @@ module Fastlane
       def self.run(params, distributor: ->(options) { FirebaseAppDistributionAction.run(options) }, env: ENV)
         config = Fastlane::MobileRelease::Config.load(params[:config_path])
         environment = config.environment(params[:environment])
-        distributor.call(distribution_options(params, environment, Fastlane::MobileRelease::Credentials.firebase_service_account(env)))
+        upload = { file: params[:file], notes: params[:notes], app_id: app_id(params, environment) }
+        distributor.call(distribution_options(upload, environment,
+                                              Fastlane::MobileRelease::Credentials.firebase_service_account(env)))
         UI.success("Sent #{File.basename(params[:file])} to Firebase (#{environment.firebase_groups.join(', ')})")
       rescue Fastlane::MobileRelease::ConfigError, Fastlane::MobileRelease::CredentialsError => e
         UI.user_error!(e.message)
+      end
+
+      # An explicit id wins; else environments.<env>.firebase.app_ids.<app>.<platform>.
+      def self.app_id(params, environment)
+        return params[:app_id] if params[:app_id]
+
+        platform = File.extname(params[:file]) == ".ipa" ? "ios" : "android"
+        id = environment.firebase_app_ids.dig(params[:app].to_s, platform)
+        unless id
+          UI.user_error!("No Firebase app id: pass app_id, or set environments.#{environment.name}.firebase.app_ids." \
+                         "#{params[:app] || '<app>'}.#{platform}")
+        end
+        id
       end
 
       def self.distribution_options(params, environment, service_account)
@@ -54,8 +69,10 @@ module Fastlane
         [
           FastlaneCore::ConfigItem.new(key: :environment, description: "Environment name in release.yml"),
           FastlaneCore::ConfigItem.new(key: :file, description: "The .ipa, .apk or .aab to send"),
-          FastlaneCore::ConfigItem.new(key: :app_id, env_name: "FIREBASE_APP_ID",
-                                       description: "Firebase app id of this platform and environment"),
+          FastlaneCore::ConfigItem.new(key: :app, optional: true,
+                                       description: "App name in release.yml (to find its Firebase app id)"),
+          FastlaneCore::ConfigItem.new(key: :app_id, env_name: "FIREBASE_APP_ID", optional: true,
+                                       description: "Firebase app id (default: firebase.app_ids in release.yml)"),
           FastlaneCore::ConfigItem.new(key: :notes, optional: true, description: "Notes for testers"),
           FastlaneCore::ConfigItem.new(key: :config_path, env_name: "MOBILE_RELEASE_CONFIG",
                                        description: "Path to release.yml", default_value: "release.yml")

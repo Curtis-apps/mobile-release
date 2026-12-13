@@ -157,7 +157,8 @@ module Fastlane
         ipa = @runner.call("export_ios", app: @options[:app], archive_path: archive, destination: destination,
                                          config_path: @options[:config])
         if destination == "testflight"
-          @runner.call("testflight", app: @options[:app], ipa: ipa, changelog: notes, config_path: @options[:config])
+          @runner.call("testflight", app: @options[:app], environment: @options[:env], ipa: ipa, changelog: notes,
+                                     config_path: @options[:config])
         else
           firebase(ipa, "ios")
         end
@@ -166,18 +167,18 @@ module Fastlane
       def ship_android(destination)
         if destination == "play"
           aab = build("android", format: "aab")
-          @runner.call("play", app: @options[:app], aab: aab, release_notes: play_notes, config_path: @options[:config])
+          @runner.call("play", app: @options[:app], environment: @options[:env], aab: aab, release_notes: play_notes,
+                               config_path: @options[:config])
         else
           firebase(build("android", format: "apk"), "android")
         end
       end
 
       def firebase(file, platform)
+        # The environment variable wins over firebase.app_ids in release.yml.
         app_id = @env["FIREBASE_APP_ID_#{platform.upcase}"] || @env["FIREBASE_APP_ID"]
-        raise OptionParser::MissingArgument, "FIREBASE_APP_ID_#{platform.upcase} (or FIREBASE_APP_ID)" unless app_id
-
-        @runner.call("firebase", environment: @options[:env], file: file, app_id: app_id, notes: notes,
-                                 config_path: @options[:config])
+        @runner.call("firebase", environment: @options[:env], app: @options[:app], file: file, app_id: app_id,
+                                 notes: notes, config_path: @options[:config])
       end
 
       def play_notes = config.locales.to_h { |locale| [locale, notes] }

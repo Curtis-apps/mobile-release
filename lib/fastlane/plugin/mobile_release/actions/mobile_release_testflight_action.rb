@@ -17,7 +17,7 @@ module Fastlane
     class MobileReleaseTestflightAction < Action
       def self.run(params, env: ENV)
         config = Fastlane::MobileRelease::Config.load(params[:config_path])
-        ios = config.app(params[:app]).ios
+        ios = (params[:environment] ? config.app_in(params[:app], params[:environment]) : config.app(params[:app])).ios
         UI.user_error!("#{config.path}: app '#{params[:app]}' has no ios section") unless ios
 
         UploadToTestflightAction.run(
@@ -51,6 +51,8 @@ module Fastlane
           FastlaneCore::ConfigItem.new(key: :app, description: "App name in release.yml"),
           FastlaneCore::ConfigItem.new(key: :ipa, optional: true,
                                        description: "The .ipa to upload (default: the last exported one)"),
+          FastlaneCore::ConfigItem.new(key: :environment, optional: true,
+                                       description: "Environment in release.yml (applies its id_suffix)"),
           FastlaneCore::ConfigItem.new(key: :changelog, description: "\"What to test\" for testers",
                                        optional: true),
           FastlaneCore::ConfigItem.new(key: :processing_timeout, type: Integer,
