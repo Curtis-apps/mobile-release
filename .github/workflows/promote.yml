@@ -1,0 +1,88 @@
+# Reusable: the production step, behind a GitHub environment whose required reviewers approve it
+# (the second human gate). Android promotes a Play track to production; iOS submits a build for
+# App Store review.
+#
+#   jobs:
+#     promote:
+#       uses: Curtis-apps/mobile-release/.github/workflows/promote.yml@v1
+#       with: { app: example, platform: android, rollout: "0.1" }
+#       secrets: inherit
+name: Promote
+
+on:
+  workflow_call:
+    inputs:
+      app:
+        type: string
+        required: true
+      platform:
+        description: ios or android
+        type: string
+        required: true
+      from:
+        description: "Android: track to promote (default: play.track)"
+        type: string
+        default: ""
+      rollout:
+        description: "Android: fraction of users (default: play.rollout, else all)"
+        type: string
+        default: ""
+      version:
+        description: "iOS: App Store version"
+        type: string
+        default: ""
+      build-number:
+        description: "iOS: build to submit"
+        type: string
+        default: ""
+      github-environment:
+        description: GitHub environment with required reviewers
+        type: string
+        default: production
+      working-directory:
+        type: string
+        default: "."
+      ruby-version:
+        type: string
+        default: "3.3"
+    secrets:
+      ASC_KEY_ID:
+      ASC_ISSUER_ID:
+      ASC_KEY_CONTENT:
+      PLAY_JSON_KEY:
+
+permissions:
+  contents: read
+
+jobs:
+  promote:
+    runs-on: ubuntu-24.04
+    environment: ${{ inputs.github-environment }}
+    defaults:
+      run:
+        working-directory: ${{ inputs.working-directory }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Curtis-apps/mobile-release/.github/actions/setup@v1
+        with:
+          working-directory: ${{ inputs.working-directory }}
+          ruby-version: ${{ inputs.ruby-version }}
+      - name: Promote
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_CONTENT: ${{ secrets.ASC_KEY_CONTENT }}
+          PLAY_JSON_KEY: ${{ secrets.PLAY_JSON_KEY }}
+          APP: ${{ inputs.app }}
+          PLATFORM: ${{ inputs.platform }}
+          FROM: ${{ inputs.from }}
+          ROLLOUT: ${{ inputs.rollout }}
+          VERSION: ${{ inputs.version }}
+          BUILD_NUMBER: ${{ inputs.build-number }}
+        run: |
+          args=(promote --platform "$PLATFORM" --app "$APP")
+          [ -n "$FROM" ] && args+=(--from "$FROM")
+          [ -n "$ROLLOUT" ] && args+=(--rollout "$ROLLOUT")
+          [ -n "$VERSION" ] && args+=(--version "$VERSION")
+          [ -n "$BUILD_NUMBER" ] && args+=(--build-number "$BUILD_NUMBER")
+          bundle exec mobile-release "${args[@]}"

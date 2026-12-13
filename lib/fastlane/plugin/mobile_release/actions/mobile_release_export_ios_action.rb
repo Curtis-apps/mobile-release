@@ -23,7 +23,8 @@ module Fastlane
 
         ipa = exporter.export(archive: params[:archive_path], team_id: ios.team_id,
                               key: Fastlane::MobileRelease::Credentials.app_store_connect(env),
-                              output_dir: params[:output_dir])
+                              output_dir: params[:output_dir],
+                              method: params[:destination] == "firebase" ? "release-testing" : "app-store-connect")
         Actions.lane_context[SharedValues::MOBILE_RELEASE_IPA_PATH] = ipa
         UI.success("Exported #{ipa}")
         ipa
@@ -48,6 +49,8 @@ module Fastlane
         [
           FastlaneCore::ConfigItem.new(key: :app, description: "App name in release.yml"),
           FastlaneCore::ConfigItem.new(key: :archive_path, description: "Signed .xcarchive to export"),
+          FastlaneCore::ConfigItem.new(key: :destination, default_value: "testflight",
+                                       description: "testflight (App Store export) or firebase (ad hoc export)"),
           FastlaneCore::ConfigItem.new(key: :output_dir, description: "Where the .ipa goes",
                                        default_value: "build/ios/ipa"),
           FastlaneCore::ConfigItem.new(key: :config_path, env_name: "MOBILE_RELEASE_CONFIG",

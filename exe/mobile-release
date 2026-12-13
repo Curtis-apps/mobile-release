@@ -1,0 +1,15 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require "fastlane/plugin/mobile_release/cli"
+
+begin
+  exit Fastlane::MobileRelease::CLI.start(ARGV)
+rescue OptionParser::ParseError => e
+  warn "mobile-release: #{e.message}\n\n#{Fastlane::MobileRelease::CLI::USAGE}"
+  exit 64
+rescue Fastlane::MobileRelease::ConfigError, Fastlane::MobileRelease::BuildError,
+       FastlaneCore::Interface::FastlaneError => e
+  warn "mobile-release: #{e.message}"
+  exit 1
+end

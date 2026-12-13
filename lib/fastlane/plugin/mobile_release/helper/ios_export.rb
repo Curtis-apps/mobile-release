@@ -16,13 +16,18 @@ module Fastlane
         @shell = shell
       end
 
-      def export(archive:, team_id:, key:, output_dir:)
+      METHODS = %w[app-store-connect release-testing].freeze
+
+      # method: app-store-connect (TestFlight, App Store) or release-testing (ad hoc, for
+      # Firebase: only devices registered in the developer account can install it).
+      def export(archive:, team_id:, key:, output_dir:, method: "app-store-connect")
+        raise ArgumentError, "export method must be one of #{METHODS.join(', ')}" unless METHODS.include?(method)
         raise ArgumentError, "#{archive}: no such archive" unless File.directory?(archive)
 
         FileUtils.mkdir_p(output_dir)
         Dir.mktmpdir("export-options") do |dir|
           options = File.join(dir, "ExportOptions.plist")
-          File.write(options, self.class.options_plist(team_id))
+          File.write(options, self.class.options_plist(team_id, method))
           key.with_key_file do |key_file|
             result = @shell.run_with_retry(self.class.command(archive: archive, options: options,
                                                               output_dir: output_dir, key: key, key_file: key_file))
@@ -46,16 +51,16 @@ module Fastlane
          "-authenticationKeyIssuerID", key.issuer_id]
       end
 
-      def self.options_plist(team_id)
+      def self.options_plist(team_id, method = "app-store-connect")
         <<~PLIST
           <?xml version="1.0" encoding="UTF-8"?>
           <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
           <plist version="1.0">
           <dict>
-            <key>method</key><string>app-store-connect</string>
+            <key>method</key><string>#{method}</string>
             <key>teamID</key><string>#{team_id}</string>
             <key>signingStyle</key><string>automatic</string>
-            <key>uploadSymbols</key><true/>
+            <key>uploadSymbols</key><#{method == 'app-store-connect'}/>
             <key>manageAppVersionAndBuildNumber</key><false/>
           </dict>
           </plist>

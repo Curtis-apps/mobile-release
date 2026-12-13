@@ -4,8 +4,8 @@ One release pipeline for Flutter and Compose Multiplatform apps: from a merged m
 TestFlight, Google Play and Firebase App Distribution, with the store listing, release notes and
 screenshots kept as code and generated.
 
-> Status: early development. Nothing here is usable yet; see [the design](docs/design.md) and the
-> delivery plan in it.
+> Status: build, signing and uploads work; store listing, release notes and screenshots are in
+> progress. Start with the [adoption guide](docs/adoption.md); the [design](docs/design.md) has the plan.
 
 ## What it will do
 
@@ -32,9 +32,13 @@ screenshots kept as code and generated.
 | `mobile_release_export_ios` | Exports a signed archive for the App Store with the App Store Connect API key, retrying on Apple's transient errors |
 | `mobile_release_testflight` | Uploads, waits for processing, distributes to `testflight.groups` with "What to test" |
 | `mobile_release_play` | Uploads a signed `.aab` to `play.track` with release notes per locale and `play.rollout`; refuses debug-signed bundles |
+| `mobile_release_promote` | Moves a Play track to production (staged at `play.rollout`), or submits an iOS build for App Store review without releasing it |
 | `mobile_release_firebase` | Sends an `.ipa`, `.apk` or `.aab` to the environment's Firebase groups |
 
-Credentials come only from the environment: `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_CONTENT` (or
+The `mobile-release` command runs them without a Fastfile: `mobile-release ship --platform all --app example --env production`
+(see `mobile-release --help`).
+
+Credentials come only from the environment (on macOS, missing ones are read from the keychain, service `mobile-release`): `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_CONTENT` (or
 `ASC_KEY_PATH`), `PLAY_JSON_KEY` (or `PLAY_JSON_KEY_PATH`), `FIREBASE_SERVICE_ACCOUNT` (or
 `FIREBASE_SERVICE_ACCOUNT_PATH`).
 
