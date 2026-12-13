@@ -102,7 +102,14 @@ RSpec.describe Fastlane::MobileRelease::CLI do
   end
 
   it "rejects an unknown listing subcommand" do
-    expect { cli("listing", "push", "--app", "example") }.to raise_error(OptionParser::InvalidArgument, /takes check/)
+    expect { cli("listing", "push", "--app", "example") }.to raise_error(OptionParser::InvalidArgument, /check or sync/)
+  end
+
+  it "syncs the listing on both platforms" do
+    cli("listing", "sync", "--app", "example", "--platform", "all", "--version", "1.4.0")
+
+    expect(calls).to eq([["listing", { platform: "ios", app: "example", version: "1.4.0", config_path: flutter }],
+                         ["listing", { platform: "android", app: "example", version: "1.4.0", config_path: flutter }]])
   end
 
   describe "prepare" do

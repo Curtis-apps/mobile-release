@@ -21,6 +21,8 @@ module Fastlane
           promote --platform android --app A [--from TRACK] [--rollout F]
           promote --platform ios --app A --version X.Y.Z --build-number N
           listing check --app A         check store/<app>/ against both stores' limits
+          listing sync --app A --platform P [--version X.Y.Z]
+                 upload store/<app>/ where its texts differ from the store's
           prepare --app A --bump patch|minor|major
                  bump the version on a release/<app>-<version> branch and open a pull request
 
@@ -61,7 +63,7 @@ module Fastlane
         "ship" => [%i[platform app env build_number notes notes_file], %i[platform app env], :ship],
         "promote" => [%i[platform app from rollout version build_number], %i[platform app], :promote],
         "prepare" => [%i[app bump], %i[app bump], :prepare],
-        "listing" => [%i[app], %i[app], :listing]
+        "listing" => [%i[app platform version], %i[app], :listing]
       }.freeze
 
       def run
@@ -169,12 +171,26 @@ module Fastlane
 
       def listing
         subcommand = @argv.shift
-        raise OptionParser::InvalidArgument, "listing takes check (got '#{subcommand}')" unless subcommand == "check"
+        return listing_sync if subcommand == "sync"
+        unless subcommand == "check"
+          raise OptionParser::InvalidArgument,
+                "listing takes check or sync (got '#{subcommand}')"
+        end
 
         found = listing_for(@options[:app]).problems
         raise ListingError, found.join("\n") if found.any?
 
         @out.puts("store/#{@options[:app]}: OK for the App Store and Google Play")
+      end
+
+      def listing_sync
+        raise OptionParser::MissingArgument, "--platform" unless @options[:platform]
+
+        platforms = @options[:platform] == "all" ? %w[ios android] : [@options[:platform]]
+        platforms.each do |platform|
+          @runner.call("listing", platform: platform, app: @options[:app], version: @options[:version],
+                                  config_path: @options[:config])
+        end
       end
 
       def listing_for(app) = Listing.load(File.dirname(File.expand_path(config.path)), app)

@@ -106,7 +106,23 @@ Runners: iOS jobs need macOS (`macos-15` by default, or self-hosted labels throu
 for example `'["self-hosted","macOS"]'`); Android jobs run on Linux. The preflight step fails early
 with what a self-hosted runner is missing.
 
-## 7. Promote
+## 7. Keep the store listing in the repository
+
+Copy [`examples/flutter/store/example`](../examples/flutter/store/example) to `store/<app>/` next to
+`release.yml`: one folder per locale with `name.txt`, `subtitle.txt`, `short_description.txt`,
+`description.txt`, `keywords.txt`, `promotional_text.txt`, `release_notes.txt`, plus `urls.yml`,
+`category.yml` and `review.yml` for the whole app. One tree feeds both stores.
+
+```bash
+bundle exec mobile-release listing check --app example          # every text against both stores' limits
+bundle exec mobile-release listing sync --app example --platform all
+```
+
+`sync` reads what each store shows first and uploads only when a text differs, naming the fields it
+changed. Release notes are not uploaded here: they travel with the binary. The App Store review demo
+password is read from the environment variable named in `review.yml` (`demo_password_env`).
+
+## 8. Promote
 
 ```bash
 bundle exec mobile-release promote --platform android --app example --rollout 0.1
