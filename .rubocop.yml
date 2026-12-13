@@ -46,3 +46,8 @@ Metrics/AbcSize:
 # Keyword arguments name themselves.
 Metrics/ParameterLists:
   CountKeywordArgs: false
+
+# Specs of files rather than classes.
+RSpec/DescribeClass:
+  Exclude:
+    - "spec/skills_spec.rb"
