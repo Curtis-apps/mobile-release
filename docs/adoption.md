@@ -1,0 +1,118 @@
+# Adopting mobile-release
+
+From nothing to a TestFlight and Play build, for a Flutter or a Compose Multiplatform app.
+
+## 1. Add the plugin
+
+`Gemfile` at the root of the app's repository:
+
+```ruby
+source "https://rubygems.org"
+
+gem "fastlane-plugin-mobile_release", git: "https://github.com/Curtis-apps/mobile-release.git", tag: "v1"
+```
+
+Run `bundle install` and commit `Gemfile.lock`. The `mobile-release` command is now available
+with `bundle exec mobile-release --help`. No Fastfile is needed; if the app already has one, its
+lanes can call the actions (`mobile_release_build`, `mobile_release_testflight`, ...) instead.
+
+## 2. Describe the app in `release.yml`
+
+Start from [`examples/flutter/release.yml`](../examples/flutter/release.yml) or
+[`examples/cmp/release.yml`](../examples/cmp/release.yml), then check it:
+
+```bash
+bundle exec mobile-release check
+```
+
+Errors name the field (`release.yml: apps.example.ios.bundle_id is required`).
+
+- **Apps:** one entry per store app. A flavor can carry the environment's name: `brand{Env}` is
+  `brandProduction` in `production`.
+- **Environments:** where each platform goes (`testflight`, `play`, `firebase` or `none`) and the
+  config file the build reads (Flutter: `--dart-define-from-file`; Compose Multiplatform: a
+  `key=value` file passed to Gradle and xcodebuild, see
+  [`examples/cmp/README.md`](../examples/cmp/README.md)).
+
+## 3. Prepare the projects
+
+**iOS.** Nothing to install on the build machine: archives and exports are signed with the App
+Store Connect API key and automatic signing, and Apple manages the certificates. Make sure the
+bundle id exists in the developer account and the app record exists in App Store Connect.
+
+**Android.** Release signing reads the upload keystore from the environment. In
+`android/app/build.gradle(.kts)`:
+
+```kotlin
+signingConfigs {
+    create("release") {
+        storeFile = System.getenv("ANDROID_KEYSTORE_PATH")?.let { file(it) }
+        storePassword = System.getenv("ANDROID_KEYSTORE_PASSWORD")
+        keyAlias = System.getenv("ANDROID_KEY_ALIAS")
+        keyPassword = System.getenv("ANDROID_KEY_PASSWORD")
+    }
+}
+buildTypes { getByName("release") { signingConfig = signingConfigs.getByName("release") } }
+```
+
+Bundles signed with the debug key are refused before upload. Google Play requires the first
+bundle of a new app to be uploaded in Play Console by hand; after that the pipeline uploads.
+
+## 4. Credentials
+
+Never in the repository or in `release.yml`.
+
+| Variable | For | Where to get it |
+|---|---|---|
+| `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_CONTENT` | TestFlight, App Store, signing | App Store Connect → Users and Access → Integrations → API key with App Manager access; content is the `.p8` text |
+| `PLAY_JSON_KEY` | Google Play | Service account JSON with release access to the app in Play Console |
+| `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD` | Android signing (CI) | `base64 -i upload.keystore` |
+| `FIREBASE_SERVICE_ACCOUNT` | Firebase App Distribution | Service account JSON with the App Distribution Admin role |
+| `FIREBASE_APP_ID_IOS`, `FIREBASE_APP_ID_ANDROID` | Firebase App Distribution | Firebase console → Project settings (not secret, per environment) |
+
+In CI, set them as repository or organisation secrets. A key for one App Store Connect team reaches
+every app of that team: a repository in another GitHub organisation should get a narrowly scoped
+key, never a copy of the team key.
+
+On a Mac, keep them in the keychain instead of a shell profile; the CLI reads the missing ones from
+service `mobile-release`:
+
+```bash
+security add-generic-password -s mobile-release -a ASC_KEY_CONTENT -w "$(cat AuthKey_ABC123.p8)"
+```
+
+## 5. Ship from a laptop
+
+```bash
+bundle exec mobile-release ship --platform all --app example --env staging
+bundle exec mobile-release ship --platform ios --app example --env production --notes "Faster sync"
+```
+
+`ship` computes the build number once (latest TestFlight build and highest Play version code, plus
+one), builds, then uploads to the environment's destination: TestFlight (waiting for processing),
+the Play track in `release.yml`, or Firebase.
+
+## 6. Ship from CI
+
+Copy [`examples/workflows/release.yml`](../examples/workflows/release.yml) to
+`.github/workflows/release.yml` and change the app name. It:
+
+- ships a staging build to Firebase on every push to `main`;
+- opens a release pull request on demand (`prepare`), and ships to production when it is merged;
+- promotes to production on demand, behind a GitHub environment named `production` with required
+  reviewers (Settings → Environments).
+
+Runners: iOS jobs need macOS (`macos-15` by default, or self-hosted labels through `ios-runner`,
+for example `'["self-hosted","macOS"]'`); Android jobs run on Linux. The preflight step fails early
+with what a self-hosted runner is missing.
+
+## 7. Promote
+
+```bash
+bundle exec mobile-release promote --platform android --app example --rollout 0.1
+bundle exec mobile-release promote --platform ios --app example --version 1.4.0 --build-number 2052
+```
+
+Android moves the latest release of `play.track` to production (staged when the rollout is below
+1). iOS submits the build for review; releasing it after approval stays a manual step in App Store
+Connect.

@@ -1,0 +1,63 @@
+# .github/workflows/release.yml in the app's repository.
+#
+# - "Prepare release" (manual): opens release/<app>-<version>.
+# - Merging that pull request ships to production (TestFlight + Play track).
+# - Every push to main ships a staging build to Firebase.
+# - "Promote" (manual): behind the "production" environment's reviewers.
+name: Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      action:
+        type: choice
+        options: [prepare, promote-android, promote-ios]
+      bump:
+        type: choice
+        options: [patch, minor, major]
+        default: patch
+      version:
+        description: "promote-ios: App Store version"
+        default: ""
+      build-number:
+        description: "promote-ios: build to submit"
+        default: ""
+
+jobs:
+  prepare:
+    if: github.event_name == 'workflow_dispatch' && inputs.action == 'prepare'
+    uses: Curtis-apps/mobile-release/.github/workflows/prepare.yml@v1
+    with:
+      app: example
+      bump: ${{ inputs.bump }}
+
+  staging:
+    # Any push to main except the merge of a release pull request.
+    if: github.event_name == 'push' && !contains(github.event.head_commit.message, '/release/')
+    uses: Curtis-apps/mobile-release/.github/workflows/ship.yml@v1
+    with:
+      app: example
+      environment: staging
+      notes: ${{ github.event.head_commit.message }}
+    secrets: inherit
+
+  production:
+    # The merge commit of a release/<app>-<version> pull request.
+    if: github.event_name == 'push' && contains(github.event.head_commit.message, '/release/')
+    uses: Curtis-apps/mobile-release/.github/workflows/ship.yml@v1
+    with:
+      app: example
+      environment: production
+    secrets: inherit
+
+  promote:
+    if: github.event_name == 'workflow_dispatch' && startsWith(inputs.action, 'promote-')
+    uses: Curtis-apps/mobile-release/.github/workflows/promote.yml@v1
+    with:
+      app: example
+      platform: ${{ inputs.action == 'promote-ios' && 'ios' || 'android' }}
+      version: ${{ inputs.version }}
+      build-number: ${{ inputs.build-number }}
+    secrets: inherit

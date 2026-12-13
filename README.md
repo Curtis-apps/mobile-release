@@ -4,8 +4,8 @@ One release pipeline for Flutter and Compose Multiplatform apps: from a merged m
 TestFlight, Google Play and Firebase App Distribution, with the store listing, release notes and
 screenshots kept as code and generated.
 
-> Status: early development. Nothing here is usable yet; see [the design](docs/design.md) and the
-> delivery plan in it.
+> Status: build, signing and uploads work; store listing, release notes and screenshots are in
+> progress. Start with the [adoption guide](docs/adoption.md); the [design](docs/design.md) has the plan.
 
 ## What it will do
 
