@@ -2,6 +2,7 @@
 
 require_relative "adapters/base"
 require_relative "adapters/flutter"
+require_relative "adapters/cmp"
 
 module Fastlane
   module MobileRelease
@@ -10,7 +11,8 @@ module Fastlane
       def self.for(config, **)
         case config.framework
         when "flutter" then Flutter.new(config, **)
-        else raise BuildError, "#{config.path}: no build adapter for '#{config.framework}' yet"
+        when "cmp" then Cmp.new(config, **)
+        else raise BuildError, "#{config.path}: no build adapter for '#{config.framework}'"
         end
       end
     end
