@@ -26,8 +26,9 @@ module Fastlane
           listing check --app A         check store/<app>/ against both stores' limits
           listing sync --app A --platform P [--version X.Y.Z]
                  upload store/<app>/ where its texts differ from the store's
-          screenshots capture --app A [--platform P]
-                 raw store screenshots from the app's Maestro flows, per locale
+          screenshots capture|compose|all --app A [--platform P]
+                 capture: raw images from the app's Maestro flows, per locale;
+                 compose: store images with captions from store/<app>/<locale>/screenshots.yml
           notes --app A [--build-number N]
                  tester notes: pull requests merged since the app's last tag, grouped by story
           notes --app A --for store [--write]
@@ -200,7 +201,9 @@ module Fastlane
 
       def screenshots
         step = @argv.shift
-        raise OptionParser::InvalidArgument, "screenshots takes capture (got '#{step}')" unless step == "capture"
+        unless %w[capture compose all].include?(step)
+          raise OptionParser::InvalidArgument, "screenshots takes capture, compose or all (got '#{step}')"
+        end
 
         @runner.call("screenshots", step: step, app: @options[:app], platform: @options[:platform] || "all",
                                     config_path: @options[:config])

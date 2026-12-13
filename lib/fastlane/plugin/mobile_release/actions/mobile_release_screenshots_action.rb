@@ -4,29 +4,66 @@ require "fastlane/action"
 require_relative "../helper/config"
 require_relative "../helper/shell"
 require_relative "../helper/adapters"
+require_relative "../helper/listing"
 require_relative "../helper/screenshot_capture"
+require_relative "../helper/screenshot_composer"
 
 module Fastlane
   module Actions
     # Store screenshots, step by step.
     #
     #   mobile_release_screenshots(step: "capture", app: "example")   # raw images, every locale
+    #   mobile_release_screenshots(step: "compose", app: "example")   # store images from the raw ones
+    #   mobile_release_screenshots(step: "all", app: "example")
     class MobileReleaseScreenshotsAction < Action
-      STEPS = %w[capture].freeze
+      STEPS = %w[capture compose all].freeze
 
-      def self.run(params, capture: nil)
+      def self.run(params, capture: nil, composer: nil)
         config = Fastlane::MobileRelease::Config.load(params[:config_path])
         platforms = params[:platform] == "all" ? platforms_of(config, params[:app]) : [params[:platform]]
-        capture ||= Fastlane::MobileRelease::ScreenshotCapture.new(config, adapter: Fastlane::MobileRelease::Adapters.for(config))
-        shots = capture.capture(app_name: params[:app], platforms: platforms, out: params[:raw_dir])
-        shots.each do |platform, locales|
-          UI.success("#{platform}: #{locales.map do |l, files|
-            "#{l} #{files.size}"
-          end.join(', ')}")
-        end
-        shots
+        raw = if params[:step] == "compose"
+                existing_raw(params[:raw_dir], platforms)
+              else
+                capture_raw(config, params, platforms, capture)
+              end
+        return raw if params[:step] == "capture"
+
+        written = (composer || composer_for(config, params[:app])).compose(raw)
+        UI.success("Composed #{written.size} store images")
+        written
       rescue Fastlane::MobileRelease::ConfigError, Fastlane::MobileRelease::BuildError => e
         UI.user_error!(e.message)
+      end
+
+      def self.capture_raw(config, params, platforms, capture)
+        capture ||= Fastlane::MobileRelease::ScreenshotCapture.new(config,
+                                                                   adapter: Fastlane::MobileRelease::Adapters.for(config))
+        shots = capture.capture(app_name: params[:app], platforms: platforms, out: params[:raw_dir])
+        shots.each do |platform, locales|
+          UI.success("#{platform}: #{locales.map { |locale, files| "#{locale} #{files.size}" }.join(', ')}")
+        end
+        shots
+      end
+
+      # Raw images captured earlier: <raw_dir>/<platform>/<locale>/*.png.
+      def self.existing_raw(raw_dir, platforms)
+        platforms.to_h do |platform|
+          locales = Dir[File.join(raw_dir, platform, "*/")].to_h do |dir|
+            [File.basename(dir), Dir[File.join(dir, "*.png")]]
+          end
+          if locales.empty?
+            UI.user_error!("no raw screenshots in #{File.join(raw_dir,
+                                                              platform)}: run the capture step first")
+          end
+          [platform, locales]
+        end
+      end
+
+      def self.composer_for(config, app_name)
+        Fastlane::MobileRelease::ScreenshotComposer.new(
+          listing_dir: File.join(File.dirname(File.expand_path(config.path)), "store", app_name),
+          accent: config.screenshots&.accent || "#0064F7"
+        )
       end
 
       def self.platforms_of(config, app_name)
@@ -35,16 +72,15 @@ module Fastlane
       end
 
       def self.description
-        "Capture store screenshots with Maestro on a simulator and an emulator, per locale"
+        "Capture store screenshots with Maestro and compose them for both stores"
       end
 
       def self.available_options
         [
-          FastlaneCore::ConfigItem.new(key: :step, default_value: "capture",
+          FastlaneCore::ConfigItem.new(key: :step, default_value: "all", description: "capture, compose or all",
                                        verify_block: proc { |v|
                                          UI.user_error!("step: #{STEPS.join(', ')}") unless STEPS.include?(v)
-                                       },
-                                       description: "capture"),
+                                       }),
           FastlaneCore::ConfigItem.new(key: :app, description: "App name in release.yml"),
           FastlaneCore::ConfigItem.new(key: :platform, default_value: "all", description: "ios, android or all"),
           FastlaneCore::ConfigItem.new(key: :raw_dir, default_value: "build/screenshots/raw",
