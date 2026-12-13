@@ -43,7 +43,10 @@ module Fastlane
                   "-allowProvisioningUpdates",
                   "-authenticationKeyPath", key_file, "-authenticationKeyID", key.key_id,
                   "-authenticationKeyIssuerID", key.issuer_id,
+                  # Overrides a project set up for manual signing (a fixed profile and the
+                  # Apple Distribution identity) so the archive signs automatically.
                   "CODE_SIGN_STYLE=Automatic", "DEVELOPMENT_TEAM=#{team_id}", "PROVISIONING_PROFILE_SPECIFIER=",
+                  "PROVISIONING_PROFILE=", "CODE_SIGN_IDENTITY=Apple Development",
                   *settings], retrying: true)
           end
           unless File.directory?(archive_path)

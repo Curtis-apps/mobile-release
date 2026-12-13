@@ -76,6 +76,25 @@ RSpec.describe Fastlane::MobileRelease::Adapters::Cmp do
     end
   end
 
+  it "builds a module given as a folder as its Gradle project path" do
+    Dir.mktmpdir do |root|
+      in_project(root)
+      data = YAML.safe_load_file(cfg.path)
+      data["apps"]["north"]["android"]["module"] = "apps/android"
+      nested = Fastlane::MobileRelease::Config.new(data)
+      shell, calls = fake_shell(root, artifacts: {
+                                  "bundleNorthRelease" => "apps/android/build/outputs/bundle/northRelease/app.aab"
+                                })
+
+      aab = described_class.new(nested, shell: shell, root: root)
+                           .build_android(app: nested.app("north"), environment: nested.environment("production"),
+                                          build_number: 1, format: :aab)
+
+      expect(calls.first[1]).to eq(":apps:android:bundleNorthRelease")
+      expect(aab).to end_with("apps/android/build/outputs/bundle/northRelease/app.aab")
+    end
+  end
+
   it "needs the Gradle wrapper" do
     Dir.mktmpdir do |root|
       shell, = fake_shell(root)

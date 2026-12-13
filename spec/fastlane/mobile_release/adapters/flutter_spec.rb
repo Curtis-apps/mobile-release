@@ -38,7 +38,8 @@ RSpec.describe Fastlane::MobileRelease::Adapters::Flutter do
       expect(calls[1]).to include("-workspace", "#{root}/ios/Runner.xcworkspace", "-scheme", "Runner",
                                   "-configuration", "Release", "-allowProvisioningUpdates",
                                   "-authenticationKeyID", "KEY1", "CODE_SIGN_STYLE=Automatic",
-                                  "DEVELOPMENT_TEAM=ABCDE12345")
+                                  "DEVELOPMENT_TEAM=ABCDE12345", "CODE_SIGN_IDENTITY=Apple Development",
+                                  "PROVISIONING_PROFILE_SPECIFIER=")
       expect(archive).to eq("#{root}/build/ios/archive/Runner.xcarchive")
     end
   end

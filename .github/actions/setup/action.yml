@@ -57,7 +57,9 @@ runs:
         flutter-version: ${{ steps.flutter-version.outputs.version }}
         cache: true
 
-    - if: inputs.platform == 'android'
+    # Android builds need a JDK; so do Compose Multiplatform iOS builds, whose Xcode build compiles
+    # the Kotlin framework with Gradle.
+    - if: inputs.platform == 'android' || (inputs.platform == 'ios' && steps.framework.outputs.framework == 'cmp')
       uses: actions/setup-java@v4
       with:
         distribution: temurin
