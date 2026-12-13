@@ -37,8 +37,8 @@ RSpec.describe Fastlane::MobileRelease::Hooks do
 
   it "runs a real shell command with the variables set" do
     out = File.join(Dir.mktmpdir, "out.txt")
-    real = Fastlane::MobileRelease::Config.new(base.merge("hooks" => { "before_build" => "echo $APP-$FLAVOR > #{out}" }),
-                                               path: "/tmp/release.yml")
+    hook = { "before_build" => "echo $APP-$FLAVOR > #{out}" }
+    real = Fastlane::MobileRelease::Config.new(base.merge("hooks" => hook), path: "/tmp/release.yml")
     described_class.new(real).before_build(app: real.app("brand"), environment: real.environment("uat"),
                                            platform: "ios")
 
