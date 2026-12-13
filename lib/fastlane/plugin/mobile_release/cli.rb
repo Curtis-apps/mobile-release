@@ -23,6 +23,10 @@ module Fastlane
           listing check --app A         check store/<app>/ against both stores' limits
           listing sync --app A --platform P [--version X.Y.Z]
                  upload store/<app>/ where its texts differ from the store's
+          notes --app A [--build-number N]
+                 tester notes: pull requests merged since the app's last tag, grouped by story
+          tag --app A [--build-number N]
+                 tag <app>-v<version> and publish a GitHub Release with the notes
           prepare --app A --bump patch|minor|major
                  bump the version on a release/<app>-<version> branch and open a pull request
 
@@ -63,7 +67,9 @@ module Fastlane
         "ship" => [%i[platform app env build_number notes notes_file], %i[platform app env], :ship],
         "promote" => [%i[platform app from rollout version build_number], %i[platform app], :promote],
         "prepare" => [%i[app bump], %i[app bump], :prepare],
-        "listing" => [%i[app platform version], %i[app], :listing]
+        "listing" => [%i[app platform version], %i[app], :listing],
+        "notes" => [%i[app build_number], %i[app], :print_notes],
+        "tag" => [%i[app build_number], %i[app], :tag]
       }.freeze
 
       def run
@@ -155,10 +161,47 @@ module Fastlane
                                  config_path: @options[:config])
       end
 
+      # Explicit notes, else the changelog since the last tag, else just the build number (for
+      # example outside a git checkout or without the GitHub CLI).
       def notes
         return File.read(@options[:notes_file]) if @options[:notes_file]
+        return @options[:notes] if @options[:notes]
 
-        @options[:notes] || "Build #{build_number}"
+        @notes ||= begin
+          changelog.tester_notes(build_number: build_number, revision: revision)
+        rescue BuildError, Errno::ENOENT
+          "Build #{build_number}"
+        end
+      end
+
+      def changelog
+        @changelog ||= Changelog.new(app: @options[:app], exclude_types: config.notes_exclude_types,
+                                     source: GitHubSource.new(shell: @shell))
+      end
+
+      def revision
+        branch = @shell.run(%w[git rev-parse --abbrev-ref HEAD]).output.strip
+        sha = @shell.run(%w[git rev-parse --short HEAD]).output.strip
+        "#{branch}@#{sha}"
+      end
+
+      # notes and tag take no environment, so they never ask the stores for a number.
+      def given_build_number = @options[:build_number] || "local"
+
+      def print_notes = @out.puts(changelog.tester_notes(build_number: given_build_number, revision: revision))
+
+      def tag
+        version = VersionFile.new(config).current
+        name = "#{Changelog.tag_prefix(@options[:app])}#{version}"
+        body = changelog.tester_notes(build_number: given_build_number, revision: revision)
+        [["git", "tag", "-a", name, "-m", "#{@options[:app]} #{version} (#{given_build_number})"],
+         ["git", "push", "origin", name],
+         ["gh", "release", "create", name, "--title", "#{@options[:app]} #{version}", "--notes",
+          body]].each do |command|
+          result = @shell.run(command)
+          raise BuildError, "#{command.first(2).join(' ')} failed:\n#{result.output}" unless result.success?
+        end
+        @out.puts("Tagged #{name}")
       end
 
       def play_notes = config.locales.to_h { |locale| [locale, notes] }

@@ -47,9 +47,12 @@ jobs:
     # The merge commit of a release/<app>-<version> pull request.
     if: github.event_name == 'push' && contains(github.event.head_commit.message, '/release/')
     uses: Curtis-apps/mobile-release/.github/workflows/ship.yml@v1
+    permissions:
+      contents: write # the tag and the GitHub Release
     with:
       app: example
       environment: production
+      tag: true
     secrets: inherit
 
   promote:

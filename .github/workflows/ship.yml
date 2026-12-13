@@ -23,9 +23,13 @@ on:
         type: string
         default: ios,android
       notes:
-        description: Notes for testers ("What to test", Play and Firebase notes)
+        description: Notes for testers; empty uses the pull requests merged since the app's last tag
         type: string
         default: ""
+      tag:
+        description: After shipping, tag <app>-v<version> and publish a GitHub Release (needs contents write)
+        type: boolean
+        default: false
       working-directory:
         type: string
         default: "."
@@ -71,6 +75,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
+  GH_TOKEN: ${{ github.token }}
   ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
   ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
   ASC_KEY_CONTENT: ${{ secrets.ASC_KEY_CONTENT }}
@@ -86,6 +91,8 @@ jobs:
         working-directory: ${{ inputs.working-directory }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # tags and history for the release notes
       - uses: Curtis-apps/mobile-release/.github/actions/setup@v1
         with:
           working-directory: ${{ inputs.working-directory }}
@@ -109,6 +116,8 @@ jobs:
       FIREBASE_APP_ID_IOS: ${{ secrets.FIREBASE_APP_ID_IOS }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # tags and history for the release notes
       - uses: Curtis-apps/mobile-release/.github/actions/preflight@v1
         with:
           platform: ios
@@ -142,6 +151,8 @@ jobs:
       FIREBASE_APP_ID_ANDROID: ${{ secrets.FIREBASE_APP_ID_ANDROID }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # tags and history for the release notes
       - uses: Curtis-apps/mobile-release/.github/actions/setup@v1
         with:
           working-directory: ${{ inputs.working-directory }}
@@ -176,3 +187,29 @@ jobs:
       - name: Remove keystore
         if: always()
         run: rm -f "$RUNNER_TEMP/upload.keystore"
+
+  tag:
+    if: inputs.tag && !failure() && !cancelled()
+    needs: [build-number, ios, android]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    defaults:
+      run:
+        working-directory: ${{ inputs.working-directory }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: Curtis-apps/mobile-release/.github/actions/setup@v1
+        with:
+          working-directory: ${{ inputs.working-directory }}
+          ruby-version: ${{ inputs.ruby-version }}
+      - name: Tag and publish the GitHub Release
+        env:
+          APP: ${{ inputs.app }}
+          BUILD_NUMBER: ${{ needs.build-number.outputs.number }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          bundle exec mobile-release tag --app "$APP" --build-number "$BUILD_NUMBER"

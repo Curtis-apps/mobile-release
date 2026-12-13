@@ -36,6 +36,10 @@ screenshots kept as code and generated.
 | `mobile_release_listing` | Syncs `store/<app>/` (texts, URLs, category, review notes) to the App Store or Google Play, only when a text differs from the store's |
 | `mobile_release_firebase` | Sends an `.ipa`, `.apk` or `.aab` to the environment's Firebase groups |
 
+Release notes for testers come from the pull requests merged since the app's last tag
+(`<app>-v<version>`), grouped by the story or issue they close: `mobile-release notes --app example`.
+`mobile-release tag` (or `tag: true` in the ship workflow) creates that tag and a GitHub Release.
+
 The `mobile-release` command runs them without a Fastfile: `mobile-release ship --platform all --app example --env production`
 (see `mobile-release --help`).
 

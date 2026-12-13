@@ -29,7 +29,7 @@ Naming/PredicatePrefix:
     - "lib/fastlane/plugin/mobile_release/actions/*.rb"
 
 RSpec/ExampleLength:
-  Max: 15
+  Max: 20
 
 RSpec/MultipleExpectations:
   Max: 8
