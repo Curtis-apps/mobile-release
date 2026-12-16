@@ -37,7 +37,9 @@ module Fastlane
         def debug_build(platform:, app:, environment:)
           require_platform(app, platform.to_sym)
           flavor = app.flavor_for(environment.name)
-          args = flutter_args(flavor, environment, 1).drop(1) # no --release
+          # No --release and no --build-number: a debug build keeps the pubspec number, which the backend
+          # minimum-version check of a real environment accepts (a fixed 1 is refused as outdated).
+          args = flutter_args(flavor, environment, 1).drop(2)
           if platform.to_s == "ios"
             run!(["flutter", "build", "ios", "--simulator", "--debug", *args])
             newest("build/ios/iphonesimulator/*.app", "simulator app")

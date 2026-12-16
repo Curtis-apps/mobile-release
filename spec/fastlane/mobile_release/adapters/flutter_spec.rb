@@ -98,6 +98,21 @@ RSpec.describe Fastlane::MobileRelease::Adapters::Flutter do
     end
   end
 
+  it "builds a debug APK with the pubspec build number, not a fixed one" do
+    Dir.mktmpdir do |root|
+      shell, calls = fake_shell(
+        root, artifacts: { "apk" => "build/app/outputs/flutter-apk/app-brandproduction-debug.apk" }
+      )
+
+      build(config(flavor: "brand{Env}"), root, shell) do |adapter, app, env|
+        adapter.debug_build(platform: "android", app: app, environment: env)
+      end
+
+      expect(calls[0]).to eq(["flutter", "build", "apk", "--debug", "--flavor=brandProduction",
+                              "--dart-define-from-file=env/production.json"])
+    end
+  end
+
   it "builds a flavored APK and finds it" do
     Dir.mktmpdir do |root|
       shell, = fake_shell(root, artifacts: { "apk" => "build/app/outputs/flutter-apk/app-brandproduction-release.apk" })
