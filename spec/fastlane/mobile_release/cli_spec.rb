@@ -37,6 +37,22 @@ RSpec.describe Fastlane::MobileRelease::CLI do
     expect(calls[3][1]).to include(ipa: "/out/App.ipa", changelog: "Fixes")
   end
 
+  it "runs the signing script for install and cleanup, and refuses anything else" do
+    commands = []
+    shell = Fastlane::MobileRelease::Shell.new(runner: lambda { |command|
+      commands << command
+      Fastlane::MobileRelease::Shell::Result.new(status: command.first == "security" ? 1 : 0, output: "done")
+    })
+    described_class.start(%w[signing install], out: out, env: {}, runner: runner, shell: shell)
+    described_class.start(%w[signing cleanup], out: out, env: {}, runner: runner, shell: shell)
+
+    scripts = commands.select { |c| c.first == "bash" }
+    expect(scripts.map(&:last)).to eq(%w[install cleanup])
+    expect(scripts.first[1]).to end_with("mobile_release/scripts/ios_signing.sh")
+    expect { described_class.start(%w[signing nope], out: out, env: {}, runner: runner, shell: shell) }
+      .to raise_error(OptionParser::InvalidArgument)
+  end
+
   it "ships Android to Play with the notes in every locale" do
     cli("ship", "--platform", "android", "--app", "example", "--env", "production", "--build-number", "3000",
         "--notes", "Fixes")

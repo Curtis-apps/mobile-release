@@ -11,3 +11,4 @@ Gemfile.lock
 *.jks
 *.keystore
 play-key*.json
+/vendor-bundle/

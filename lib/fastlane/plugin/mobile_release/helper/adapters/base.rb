@@ -16,8 +16,9 @@ module Fastlane
 
         # Signed .xcarchive. Signing is automatic with the App Store Connect API key, so the
         # machine needs no certificate or profile; an unsigned archive would lose its
-        # entitlements at export (REL-0 spike).
-        def archive_ios(app:, environment:, build_number:, key:)
+        # entitlements at export (REL-0 spike). With `signing` (a ManualSigning) the
+        # certificate and profile already installed on the machine sign it instead.
+        def archive_ios(app:, environment:, build_number:, key:, signing: nil)
           raise NotImplementedError
         end
 
@@ -36,25 +37,41 @@ module Fastlane
 
         attr_reader :config, :shell, :root
 
-        def xcodebuild_archive(container:, scheme:, configuration:, archive_path:, team_id:, key:, settings: [])
+        def xcodebuild_archive(container:, scheme:, configuration:, archive_path:, team_id:, key:, settings: [],
+                               signing: nil)
+          command = ["xcodebuild", "archive", *container, "-scheme", scheme, "-configuration", configuration,
+                     "-destination", "generic/platform=iOS", "-archivePath", archive_path]
+          if signing
+            # The project already carries the manual settings (ManualSigning#apply): nothing is
+            # overridden on the command line and no Apple account is contacted.
+            run!([*command, *settings])
+          else
+            automatic_archive(command, team_id, key, settings)
+          end
+          unless File.directory?(archive_path)
+            raise BuildError, "xcodebuild reported success but #{archive_path} is missing"
+          end
+
+          verify_signing(signing, archive_path)
+          archive_path
+        end
+
+        def automatic_archive(command, team_id, key, settings)
           key.with_key_file do |key_file|
-            run!(["xcodebuild", "archive", *container, "-scheme", scheme, "-configuration", configuration,
-                  "-destination", "generic/platform=iOS", "-archivePath", archive_path,
-                  "-allowProvisioningUpdates",
+            run!([*command, "-allowProvisioningUpdates",
                   "-authenticationKeyPath", key_file, "-authenticationKeyID", key.key_id,
                   "-authenticationKeyIssuerID", key.issuer_id,
                   # Overrides a project set up for manual signing (a fixed profile and the
                   # Apple Distribution identity) so the archive signs automatically.
                   "CODE_SIGN_STYLE=Automatic", "DEVELOPMENT_TEAM=#{team_id}", "PROVISIONING_PROFILE_SPECIFIER=",
-                  "PROVISIONING_PROFILE=", "CODE_SIGN_IDENTITY=Apple Development",
-                  *settings], retrying: true)
+                  "PROVISIONING_PROFILE=", "CODE_SIGN_IDENTITY=Apple Development", *settings], retrying: true)
           end
-          unless File.directory?(archive_path)
-            raise BuildError,
-                  "xcodebuild reported success but #{archive_path} is missing"
-          end
+        end
 
-          archive_path
+        def verify_signing(signing, archive_path)
+          signing&.verify_archive!(archive_path)
+        rescue SigningError => e
+          raise BuildError, e.message
         end
 
         def run!(command, retrying: false)

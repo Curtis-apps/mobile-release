@@ -5,6 +5,7 @@ require_relative "../helper/config"
 require_relative "../helper/credentials"
 require_relative "../helper/shell"
 require_relative "../helper/ios_export"
+require_relative "../helper/manual_signing"
 
 module Fastlane
   module Actions
@@ -21,15 +22,16 @@ module Fastlane
         ios = config.app(params[:app]).ios
         UI.user_error!("#{config.path}: app '#{params[:app]}' has no ios section") unless ios
 
-        ipa = exporter.export(archive: params[:archive_path], team_id: ios.team_id,
-                              key: Fastlane::MobileRelease::Credentials.app_store_connect(env),
+        signing = Fastlane::MobileRelease::ManualSigning.from_env(env)
+        key = Fastlane::MobileRelease::Credentials.app_store_connect(env) unless signing
+        ipa = exporter.export(archive: params[:archive_path], team_id: ios.team_id, key: key, signing: signing,
                               output_dir: params[:output_dir],
                               method: params[:destination] == "firebase" ? "release-testing" : "app-store-connect")
         Actions.lane_context[SharedValues::MOBILE_RELEASE_IPA_PATH] = ipa
         UI.success("Exported #{ipa}")
         ipa
       rescue Fastlane::MobileRelease::ConfigError, Fastlane::MobileRelease::CredentialsError,
-             Fastlane::MobileRelease::ExportError, ArgumentError => e
+             Fastlane::MobileRelease::ExportError, Fastlane::MobileRelease::SigningError, ArgumentError => e
         UI.user_error!(e.message)
       end
 
