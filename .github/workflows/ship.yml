@@ -41,6 +41,10 @@ on:
         description: JSON runner label(s) for the Android job
         type: string
         default: '"ubuntu-24.04"'
+      utility-runner:
+        description: JSON runner label(s) for the build-number and tag jobs (they need Ruby and Bundler)
+        type: string
+        default: '"ubuntu-24.04"'
       flutter-version:
         description: Empty reads .fvmrc, else the latest stable
         type: string
@@ -85,7 +89,7 @@ env:
 
 jobs:
   build-number:
-    runs-on: ubuntu-24.04
+    runs-on: ${{ fromJSON(inputs.utility-runner) }}
     outputs:
       number: ${{ steps.number.outputs.number }}
     defaults:
@@ -199,7 +203,7 @@ jobs:
   tag:
     if: inputs.tag && !failure() && !cancelled()
     needs: [build-number, ios, android]
-    runs-on: ubuntu-24.04
+    runs-on: ${{ fromJSON(inputs.utility-runner) }}
     permissions:
       contents: write
     defaults:
