@@ -26,11 +26,38 @@ outputs:
 runs:
   using: composite
   steps:
-    - uses: ruby/setup-ruby@v1
+    # ruby/setup-ruby only knows GitHub-hosted images: on a self-hosted macOS runner it writes under
+    # /Users/runner and fails with EACCES, and it has no build for Ubuntu 20.04 arm64. A self-hosted
+    # runner that already has the requested Ruby and Bundler uses them instead.
+    - id: system-ruby
+      if: runner.environment == 'self-hosted'
+      shell: bash
+      env:
+        REQUESTED: ${{ inputs.ruby-version }}
+      run: |
+        if command -v ruby >/dev/null && command -v bundle >/dev/null \
+          && ruby -e 'v = RUBY_VERSION; w = ARGV[0]; exit(v == w || v.start_with?("#{w}.") ? 0 : 1)' "$REQUESTED"; then
+          echo "use=true" >> "$GITHUB_OUTPUT"
+          echo "Using the runner's Ruby $(ruby -e 'print RUBY_VERSION') and Bundler $(bundle -v)"
+        else
+          echo "use=false" >> "$GITHUB_OUTPUT"
+        fi
+
+    - if: steps.system-ruby.outputs.use != 'true'
+      uses: ruby/setup-ruby@v1
       with:
         ruby-version: ${{ inputs.ruby-version }}
         bundler-cache: true
         working-directory: ${{ inputs.working-directory }}
+
+    # Gems go to the job's own temp directory: several runners share one machine, and the system gem
+    # directory is not theirs to write concurrently.
+    - if: steps.system-ruby.outputs.use == 'true'
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      run: |
+        echo "BUNDLE_PATH=$RUNNER_TEMP/bundle" >> "$GITHUB_ENV"
+        BUNDLE_PATH="$RUNNER_TEMP/bundle" bundle install --jobs 4 --retry 3
 
     - id: framework
       shell: bash

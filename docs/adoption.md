@@ -110,8 +110,11 @@ Copy [`examples/workflows/release.yml`](../examples/workflows/release.yml) to
   reviewers (Settings → Environments).
 
 Runners: iOS jobs need macOS (`macos-15` by default, or self-hosted labels through `ios-runner`,
-for example `'["self-hosted","macOS"]'`); Android jobs run on Linux. The preflight step fails early
-with what a self-hosted runner is missing.
+for example `'["self-hosted","macOS"]'`); Android jobs run on Linux (`android-runner`). The
+build-number and tag jobs (and `prepare`/`promote`) take `utility-runner`, `ubuntu-24.04` by default;
+they need Ruby and Bundler. On a self-hosted runner the setup action uses the Ruby already installed
+when it matches `ruby-version`, instead of `ruby/setup-ruby`, which only supports GitHub-hosted
+images. The preflight step fails early with what a self-hosted runner is missing.
 
 ## 7. Keep the store listing in the repository
 

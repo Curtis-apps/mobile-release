@@ -45,6 +45,10 @@ on:
       ruby-version:
         type: string
         default: "3.3"
+      utility-runner:
+        description: JSON runner label(s) for the job (it needs Ruby and Bundler)
+        type: string
+        default: '"ubuntu-24.04"'
     secrets:
       ASC_KEY_ID:
       ASC_ISSUER_ID:
@@ -56,7 +60,7 @@ permissions:
 
 jobs:
   promote:
-    runs-on: ubuntu-24.04
+    runs-on: ${{ fromJSON(inputs.utility-runner) }}
     environment: ${{ inputs.github-environment }}
     defaults:
       run:
