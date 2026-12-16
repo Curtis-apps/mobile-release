@@ -1,0 +1,9 @@
+module Anthropic
+  module Models
+    class BetaManagedAgentsFileNotFoundRunError = Beta::BetaManagedAgentsFileNotFoundRunError
+
+    module Beta
+      class BetaManagedAgentsFileNotFoundRunError = Anthropic::Models::Beta::BetaManagedAgentsFileNotFoundRunErrorObject
+    end
+  end
+end

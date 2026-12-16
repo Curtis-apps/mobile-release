@@ -1,0 +1,82 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        type workspace_update_params =
+          {
+            workspace_id: String,
+            data_residency: Anthropic::Beta::Organization::BetaDataResidencyUpdateConfig?,
+            display_color: String,
+            external_key_id: String,
+            inference_data_privacy: Anthropic::Beta::Organization::BetaInferenceDataPrivacyUpdateParam?,
+            name: String,
+            tags: ::Hash[Symbol, String?]?,
+            user_profile_id: String,
+            betas: ::Array[Anthropic::Models::anthropic_beta]
+          }
+          & Anthropic::Internal::Type::request_parameters
+
+        class WorkspaceUpdateParams < Anthropic::Internal::Type::BaseModel
+          extend Anthropic::Internal::Type::RequestParameters::Converter
+          include Anthropic::Internal::Type::RequestParameters
+
+          attr_accessor workspace_id: String
+
+          attr_accessor data_residency: Anthropic::Beta::Organization::BetaDataResidencyUpdateConfig?
+
+          attr_reader display_color: String?
+
+          def display_color=: (String) -> String
+
+          attr_reader external_key_id: String?
+
+          def external_key_id=: (String) -> String
+
+          attr_accessor inference_data_privacy: Anthropic::Beta::Organization::BetaInferenceDataPrivacyUpdateParam?
+
+          attr_reader name: String?
+
+          def name=: (String) -> String
+
+          attr_accessor tags: ::Hash[Symbol, String?]?
+
+          attr_reader user_profile_id: String?
+
+          def user_profile_id=: (String) -> String
+
+          attr_reader betas: ::Array[Anthropic::Models::anthropic_beta]?
+
+          def betas=: (
+            ::Array[Anthropic::Models::anthropic_beta]
+          ) -> ::Array[Anthropic::Models::anthropic_beta]
+
+          def initialize: (
+            workspace_id: String,
+            ?data_residency: Anthropic::Beta::Organization::BetaDataResidencyUpdateConfig?,
+            ?display_color: String,
+            ?external_key_id: String,
+            ?inference_data_privacy: Anthropic::Beta::Organization::BetaInferenceDataPrivacyUpdateParam?,
+            ?name: String,
+            ?tags: ::Hash[Symbol, String?]?,
+            ?user_profile_id: String,
+            ?betas: ::Array[Anthropic::Models::anthropic_beta],
+            ?request_options: Anthropic::request_opts
+          ) -> void
+
+          def to_hash: -> {
+            workspace_id: String,
+            data_residency: Anthropic::Beta::Organization::BetaDataResidencyUpdateConfig?,
+            display_color: String,
+            external_key_id: String,
+            inference_data_privacy: Anthropic::Beta::Organization::BetaInferenceDataPrivacyUpdateParam?,
+            name: String,
+            tags: ::Hash[Symbol, String?]?,
+            user_profile_id: String,
+            betas: ::Array[Anthropic::Models::anthropic_beta],
+            request_options: Anthropic::RequestOptions
+          }
+        end
+      end
+    end
+  end
+end

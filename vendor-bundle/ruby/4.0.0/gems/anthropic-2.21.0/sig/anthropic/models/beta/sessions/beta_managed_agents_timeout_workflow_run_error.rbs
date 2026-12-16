@@ -1,0 +1,9 @@
+module Anthropic
+  module Models
+    module Beta
+      module Sessions
+        class BetaManagedAgentsTimeoutWorkflowRunError = Anthropic::Models::Beta::Sessions::BetaManagedAgentsTimeoutWorkflowRunErrorObject
+      end
+    end
+  end
+end

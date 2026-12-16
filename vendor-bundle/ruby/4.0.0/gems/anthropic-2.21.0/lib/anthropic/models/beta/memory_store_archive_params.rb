@@ -1,0 +1,52 @@
+# frozen_string_literal: true
+
+module Anthropic
+  module Models
+    module Beta
+      # @see Anthropic::Resources::Beta::MemoryStores#archive
+      class MemoryStoreArchiveParams < Anthropic::Internal::Type::BaseModel
+        extend Anthropic::Internal::Type::RequestParameters::Converter
+        include Anthropic::Internal::Type::RequestParameters
+
+        # @!attribute memory_store_id
+        #   The ID of the memory store to archive (`memstore_...`).
+        #
+        #   Archiving can't be undone. Archiving a store that is already archived returns it
+        #   unchanged.
+        #
+        #   @return [String]
+        required :memory_store_id, String
+
+        # @!attribute betas
+        #   This endpoint is in beta: requests must send `agent-memory-2026-07-22` or
+        #   `managed-agents-2026-04-01` in this header.
+        #
+        #   @return [Array<Symbol, String, Anthropic::Models::AnthropicBeta>, nil]
+        optional :betas, -> { Anthropic::Internal::Type::ArrayOf[union: Anthropic::AnthropicBeta] }
+
+        # @!attribute workspace_id
+        #   Optional header to select the Workspace for this request. The value is a
+        #   Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`).
+        #
+        #   Only needed for credentials that can act on more than one Workspace. A
+        #   credential that belongs to a specific Workspace may omit it; if sent, it must
+        #   match that Workspace.
+        #
+        #   @return [String, nil]
+        optional :workspace_id, String
+
+        # @!method initialize(memory_store_id:, betas: nil, workspace_id: nil, request_options: {})
+        #   Some parameter documentations has been truncated, see
+        #   {Anthropic::Models::Beta::MemoryStoreArchiveParams} for more details.
+        #
+        #   @param memory_store_id [String] The ID of the memory store to archive (`memstore_...`).
+        #
+        #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `agent-memory-2026-07-22` or…
+        #
+        #   @param workspace_id [String] Optional header to select the Workspace for this request.
+        #
+        #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
+      end
+    end
+  end
+end

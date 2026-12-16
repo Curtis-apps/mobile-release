@@ -1,0 +1,92 @@
+module Anthropic
+  module Models
+    module Beta
+      module MemoryStores
+        type beta_managed_agents_memory_version =
+          {
+            id: String,
+            created_at: Time,
+            memory_id: String,
+            memory_store_id: String,
+            operation: Anthropic::Models::Beta::MemoryStores::beta_managed_agents_memory_version_operation,
+            type: :memory_version,
+            content: String?,
+            :content_sha256 => String?,
+            content_size_bytes: Integer?,
+            created_by: Anthropic::Models::Beta::MemoryStores::beta_managed_agents_actor,
+            path: String?,
+            redacted_at: Time?,
+            redacted_by: Anthropic::Models::Beta::MemoryStores::beta_managed_agents_actor
+          }
+
+        class BetaManagedAgentsMemoryVersion < Anthropic::Internal::Type::BaseModel
+          attr_accessor id: String
+
+          attr_accessor created_at: Time
+
+          attr_accessor memory_id: String
+
+          attr_accessor memory_store_id: String
+
+          attr_accessor operation: Anthropic::Models::Beta::MemoryStores::beta_managed_agents_memory_version_operation
+
+          attr_accessor type: :memory_version
+
+          attr_accessor content: String?
+
+          attr_accessor content_sha256: String?
+
+          attr_accessor content_size_bytes: Integer?
+
+          attr_reader created_by: Anthropic::Models::Beta::MemoryStores::beta_managed_agents_actor?
+
+          def created_by=: (
+            Anthropic::Models::Beta::MemoryStores::beta_managed_agents_actor
+          ) -> Anthropic::Models::Beta::MemoryStores::beta_managed_agents_actor
+
+          attr_accessor path: String?
+
+          attr_accessor redacted_at: Time?
+
+          attr_reader redacted_by: Anthropic::Models::Beta::MemoryStores::beta_managed_agents_actor?
+
+          def redacted_by=: (
+            Anthropic::Models::Beta::MemoryStores::beta_managed_agents_actor
+          ) -> Anthropic::Models::Beta::MemoryStores::beta_managed_agents_actor
+
+          def initialize: (
+            id: String,
+            created_at: Time,
+            memory_id: String,
+            memory_store_id: String,
+            operation: Anthropic::Models::Beta::MemoryStores::beta_managed_agents_memory_version_operation,
+            ?content: String?,
+            ?content_sha256: String?,
+            ?content_size_bytes: Integer?,
+            ?created_by: Anthropic::Models::Beta::MemoryStores::beta_managed_agents_actor,
+            ?path: String?,
+            ?redacted_at: Time?,
+            ?redacted_by: Anthropic::Models::Beta::MemoryStores::beta_managed_agents_actor,
+            ?type: :memory_version
+          ) -> void
+
+          def to_hash: -> {
+            id: String,
+            created_at: Time,
+            memory_id: String,
+            memory_store_id: String,
+            operation: Anthropic::Models::Beta::MemoryStores::beta_managed_agents_memory_version_operation,
+            type: :memory_version,
+            content: String?,
+            :content_sha256 => String?,
+            content_size_bytes: Integer?,
+            created_by: Anthropic::Models::Beta::MemoryStores::beta_managed_agents_actor,
+            path: String?,
+            redacted_at: Time?,
+            redacted_by: Anthropic::Models::Beta::MemoryStores::beta_managed_agents_actor
+          }
+        end
+      end
+    end
+  end
+end

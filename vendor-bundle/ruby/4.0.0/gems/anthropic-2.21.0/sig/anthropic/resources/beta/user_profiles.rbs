@@ -1,0 +1,70 @@
+module Anthropic
+  module Resources
+    class Beta
+      class UserProfiles
+        attr_reader action_urls: Anthropic::Resources::Beta::UserProfiles::ActionURLs
+
+        attr_reader eligibility_lists: Anthropic::Resources::Beta::UserProfiles::EligibilityLists
+
+        attr_reader providers: Anthropic::Resources::Beta::UserProfiles::Providers
+
+        def create: (
+          ?access_type: Anthropic::Models::Beta::UserProfileCreateParams::access_type,
+          ?external_user_details: Anthropic::Beta::BetaUserProfileExternalUserDetailsParams,
+          ?metadata: ::Hash[Symbol, String],
+          ?name: String?,
+          ?policy_attestations: ::Hash[Symbol, Anthropic::Models::Beta::beta_user_profile_policy_attestation_params?],
+          ?betas: ::Array[Anthropic::Models::anthropic_beta],
+          ?workspace_id: String,
+          ?request_options: Anthropic::request_opts
+        ) -> Anthropic::Beta::BetaUserProfile
+
+        def retrieve: (
+          String user_profile_id,
+          ?betas: ::Array[Anthropic::Models::anthropic_beta],
+          ?workspace_id: String,
+          ?request_options: Anthropic::request_opts
+        ) -> Anthropic::Beta::BetaUserProfile
+
+        def update: (
+          String user_profile_id,
+          ?access_type: Anthropic::Models::Beta::UserProfileUpdateParams::access_type?,
+          ?external_user_details: Anthropic::Beta::BetaUserProfileExternalUserDetailsParams,
+          ?metadata: ::Hash[Symbol, String],
+          ?name: String?,
+          ?policy_attestations: ::Hash[Symbol, Anthropic::Models::Beta::beta_user_profile_policy_attestation_params?],
+          ?betas: ::Array[Anthropic::Models::anthropic_beta],
+          ?workspace_id: String,
+          ?request_options: Anthropic::request_opts
+        ) -> Anthropic::Beta::BetaUserProfile
+
+        def list: (
+          ?enforcement_status: ::Array[Anthropic::Models::Beta::beta_user_profile_enforcement_status],
+          ?limit: Integer,
+          ?order: Anthropic::Models::Beta::UserProfileListParams::order,
+          ?order_by: Anthropic::Models::Beta::UserProfileListParams::order_by,
+          ?page: String,
+          ?betas: ::Array[Anthropic::Models::anthropic_beta],
+          ?workspace_id: String,
+          ?request_options: Anthropic::request_opts
+        ) -> Anthropic::Internal::PageCursor[Anthropic::Beta::BetaUserProfile]
+
+        def delete: (
+          String user_profile_id,
+          ?betas: ::Array[Anthropic::Models::anthropic_beta],
+          ?workspace_id: String,
+          ?request_options: Anthropic::request_opts
+        ) -> Anthropic::Beta::BetaDeletedUserProfile
+
+        def create_enrollment_url: (
+          String user_profile_id,
+          ?betas: ::Array[Anthropic::Models::anthropic_beta],
+          ?workspace_id: String,
+          ?request_options: Anthropic::request_opts
+        ) -> Anthropic::Beta::BetaUserProfileEnrollmentURL
+
+        def initialize: (client: Anthropic::Client) -> void
+      end
+    end
+  end
+end

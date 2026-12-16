@@ -1,0 +1,9 @@
+module Anthropic
+  module Models
+    class BetaManagedAgentsFileNotFoundDeploymentPausedReasonError = Beta::BetaManagedAgentsFileNotFoundDeploymentPausedReasonError
+
+    module Beta
+      class BetaManagedAgentsFileNotFoundDeploymentPausedReasonError = Anthropic::Models::Beta::BetaManagedAgentsFileNotFoundDeploymentPausedReasonErrorObject
+    end
+  end
+end

@@ -1,0 +1,65 @@
+module Anthropic
+  module Models
+    module Beta
+      module Sessions
+        type beta_managed_agents_user_tool_confirmation_event =
+          {
+            id: String,
+            result: Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserToolConfirmationEvent::result,
+            tool_use_id: String,
+            type: :"user.tool_confirmation",
+            deny_message: String?,
+            processed_at: Time?,
+            session_thread_id: String?
+          }
+
+        class BetaManagedAgentsUserToolConfirmationEvent < Anthropic::Internal::Type::BaseModel
+          attr_accessor id: String
+
+          attr_accessor result: Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserToolConfirmationEvent::result
+
+          attr_accessor tool_use_id: String
+
+          attr_accessor type: :"user.tool_confirmation"
+
+          attr_accessor deny_message: String?
+
+          attr_accessor processed_at: Time?
+
+          attr_accessor session_thread_id: String?
+
+          def initialize: (
+            id: String,
+            result: Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserToolConfirmationEvent::result,
+            tool_use_id: String,
+            ?deny_message: String?,
+            ?processed_at: Time?,
+            ?session_thread_id: String?,
+            ?type: :"user.tool_confirmation"
+          ) -> void
+
+          def to_hash: -> {
+            id: String,
+            result: Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserToolConfirmationEvent::result,
+            tool_use_id: String,
+            type: :"user.tool_confirmation",
+            deny_message: String?,
+            processed_at: Time?,
+            session_thread_id: String?
+          }
+
+          type result = :allow | :deny
+
+          module Result
+            extend Anthropic::Internal::Type::Enum
+
+            ALLOW: :allow
+            DENY: :deny
+
+            def self?.values: -> ::Array[Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserToolConfirmationEvent::result]
+          end
+        end
+      end
+    end
+  end
+end

@@ -1,0 +1,81 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        module Plugins
+          type beta_plugin_version =
+            {
+              id: String,
+              components: ::Array[Anthropic::Beta::Organization::BetaPluginComponent]?,
+              content_scan: Anthropic::Beta::Organization::BetaPluginContentScan?,
+              created_at: Time,
+              created_by: Anthropic::Models::Beta::Organization::beta_plugin_actor?,
+              description: String?,
+              display_name: String?,
+              manifest_version: String?,
+              plugin_id: String,
+              reach: Anthropic::Models::Beta::Organization::beta_plugin_reach?,
+              release_notes: String?,
+              type: :plugin_version
+            }
+
+          class BetaPluginVersion < Anthropic::Internal::Type::BaseModel
+            attr_accessor id: String
+
+            attr_accessor components: ::Array[Anthropic::Beta::Organization::BetaPluginComponent]?
+
+            attr_accessor content_scan: Anthropic::Beta::Organization::BetaPluginContentScan?
+
+            attr_accessor created_at: Time
+
+            attr_accessor created_by: Anthropic::Models::Beta::Organization::beta_plugin_actor?
+
+            attr_accessor description: String?
+
+            attr_accessor display_name: String?
+
+            attr_accessor manifest_version: String?
+
+            attr_accessor plugin_id: String
+
+            attr_accessor reach: Anthropic::Models::Beta::Organization::beta_plugin_reach?
+
+            attr_accessor release_notes: String?
+
+            attr_accessor type: :plugin_version
+
+            def initialize: (
+              id: String,
+              components: ::Array[Anthropic::Beta::Organization::BetaPluginComponent]?,
+              content_scan: Anthropic::Beta::Organization::BetaPluginContentScan?,
+              created_at: Time,
+              created_by: Anthropic::Models::Beta::Organization::beta_plugin_actor?,
+              description: String?,
+              display_name: String?,
+              manifest_version: String?,
+              plugin_id: String,
+              reach: Anthropic::Models::Beta::Organization::beta_plugin_reach?,
+              release_notes: String?,
+              ?type: :plugin_version
+            ) -> void
+
+            def to_hash: -> {
+              id: String,
+              components: ::Array[Anthropic::Beta::Organization::BetaPluginComponent]?,
+              content_scan: Anthropic::Beta::Organization::BetaPluginContentScan?,
+              created_at: Time,
+              created_by: Anthropic::Models::Beta::Organization::beta_plugin_actor?,
+              description: String?,
+              display_name: String?,
+              manifest_version: String?,
+              plugin_id: String,
+              reach: Anthropic::Models::Beta::Organization::beta_plugin_reach?,
+              release_notes: String?,
+              type: :plugin_version
+            }
+          end
+        end
+      end
+    end
+  end
+end

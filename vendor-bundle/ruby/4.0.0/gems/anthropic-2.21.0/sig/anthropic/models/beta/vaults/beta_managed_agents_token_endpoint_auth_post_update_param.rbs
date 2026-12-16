@@ -1,0 +1,23 @@
+module Anthropic
+  module Models
+    module Beta
+      module Vaults
+        type beta_managed_agents_token_endpoint_auth_post_update_param =
+          { type: :client_secret_post, client_secret: String? }
+
+        class BetaManagedAgentsTokenEndpointAuthPostUpdateParam < Anthropic::Internal::Type::BaseModel
+          attr_accessor type: :client_secret_post
+
+          attr_accessor client_secret: String?
+
+          def initialize: (
+            ?client_secret: String?,
+            ?type: :client_secret_post
+          ) -> void
+
+          def to_hash: -> { type: :client_secret_post, client_secret: String? }
+        end
+      end
+    end
+  end
+end

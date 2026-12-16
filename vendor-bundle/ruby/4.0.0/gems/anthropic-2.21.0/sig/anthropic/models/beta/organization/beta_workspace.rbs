@@ -1,0 +1,83 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        type beta_workspace =
+          {
+            id: String,
+            archived_at: Time?,
+            compartment_id: String,
+            created_at: Time,
+            data_residency: Anthropic::Beta::Organization::BetaDataResidency,
+            display_color: String,
+            external_key_id: String?,
+            name: String,
+            tags: ::Hash[Symbol, String],
+            type: :workspace,
+            user_profile_id: String?,
+            inference_data_privacy: Anthropic::Beta::Organization::BetaInferenceDataPrivacy
+          }
+
+        class BetaWorkspace < Anthropic::Internal::Type::BaseModel
+          attr_accessor id: String
+
+          attr_accessor archived_at: Time?
+
+          attr_accessor compartment_id: String
+
+          attr_accessor created_at: Time
+
+          attr_accessor data_residency: Anthropic::Beta::Organization::BetaDataResidency
+
+          attr_accessor display_color: String
+
+          attr_accessor external_key_id: String?
+
+          attr_accessor name: String
+
+          attr_accessor tags: ::Hash[Symbol, String]
+
+          attr_accessor type: :workspace
+
+          attr_accessor user_profile_id: String?
+
+          attr_reader inference_data_privacy: Anthropic::Beta::Organization::BetaInferenceDataPrivacy?
+
+          def inference_data_privacy=: (
+            Anthropic::Beta::Organization::BetaInferenceDataPrivacy
+          ) -> Anthropic::Beta::Organization::BetaInferenceDataPrivacy
+
+          def initialize: (
+            id: String,
+            archived_at: Time?,
+            compartment_id: String,
+            created_at: Time,
+            data_residency: Anthropic::Beta::Organization::BetaDataResidency,
+            display_color: String,
+            external_key_id: String?,
+            name: String,
+            tags: ::Hash[Symbol, String],
+            user_profile_id: String?,
+            ?inference_data_privacy: Anthropic::Beta::Organization::BetaInferenceDataPrivacy,
+            ?type: :workspace
+          ) -> void
+
+          def to_hash: -> {
+            id: String,
+            archived_at: Time?,
+            compartment_id: String,
+            created_at: Time,
+            data_residency: Anthropic::Beta::Organization::BetaDataResidency,
+            display_color: String,
+            external_key_id: String?,
+            name: String,
+            tags: ::Hash[Symbol, String],
+            type: :workspace,
+            user_profile_id: String?,
+            inference_data_privacy: Anthropic::Beta::Organization::BetaInferenceDataPrivacy
+          }
+        end
+      end
+    end
+  end
+end

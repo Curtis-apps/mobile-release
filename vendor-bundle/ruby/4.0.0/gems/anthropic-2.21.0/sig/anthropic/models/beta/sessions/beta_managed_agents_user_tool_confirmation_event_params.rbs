@@ -1,0 +1,50 @@
+module Anthropic
+  module Models
+    module Beta
+      module Sessions
+        type beta_managed_agents_user_tool_confirmation_event_params =
+          {
+            result: Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserToolConfirmationEventParams::result,
+            tool_use_id: String,
+            type: :"user.tool_confirmation",
+            deny_message: String?
+          }
+
+        class BetaManagedAgentsUserToolConfirmationEventParams < Anthropic::Internal::Type::BaseModel
+          attr_accessor result: Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserToolConfirmationEventParams::result
+
+          attr_accessor tool_use_id: String
+
+          attr_accessor type: :"user.tool_confirmation"
+
+          attr_accessor deny_message: String?
+
+          def initialize: (
+            result: Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserToolConfirmationEventParams::result,
+            tool_use_id: String,
+            ?deny_message: String?,
+            ?type: :"user.tool_confirmation"
+          ) -> void
+
+          def to_hash: -> {
+            result: Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserToolConfirmationEventParams::result,
+            tool_use_id: String,
+            type: :"user.tool_confirmation",
+            deny_message: String?
+          }
+
+          type result = :allow | :deny
+
+          module Result
+            extend Anthropic::Internal::Type::Enum
+
+            ALLOW: :allow
+            DENY: :deny
+
+            def self?.values: -> ::Array[Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserToolConfirmationEventParams::result]
+          end
+        end
+      end
+    end
+  end
+end

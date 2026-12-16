@@ -1,0 +1,9 @@
+module Anthropic
+  module Models
+    class BetaTargetStoreHeldError = Beta::BetaTargetStoreHeldError
+
+    module Beta
+      class BetaTargetStoreHeldError = Anthropic::Models::Beta::BetaTargetStoreHeldErrorObject
+    end
+  end
+end

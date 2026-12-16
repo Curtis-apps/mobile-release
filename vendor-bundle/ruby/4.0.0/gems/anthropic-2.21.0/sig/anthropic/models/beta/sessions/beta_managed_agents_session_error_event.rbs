@@ -1,0 +1,280 @@
+module Anthropic
+  module Models
+    module Beta
+      module Sessions
+        type beta_managed_agents_session_error_event =
+          {
+            id: String,
+            error: Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionErrorEvent::error,
+            processed_at: Time,
+            type: :"session.error"
+          }
+
+        class BetaManagedAgentsSessionErrorEvent < Anthropic::Internal::Type::BaseModel
+          attr_accessor id: String
+
+          attr_accessor error: Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionErrorEvent::error
+
+          attr_accessor processed_at: Time
+
+          attr_accessor type: :"session.error"
+
+          def initialize: (
+            id: String,
+            error: Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionErrorEvent::error,
+            processed_at: Time,
+            ?type: :"session.error"
+          ) -> void
+
+          def to_hash: -> {
+            id: String,
+            error: Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionErrorEvent::error,
+            processed_at: Time,
+            type: :"session.error"
+          }
+
+          type error =
+            Anthropic::Beta::Sessions::BetaManagedAgentsUnknownErrorObject
+            | Anthropic::Beta::Sessions::BetaManagedAgentsModelOverloadedErrorObject
+            | Anthropic::Beta::Sessions::BetaManagedAgentsModelRateLimitedErrorObject
+            | Anthropic::Beta::Sessions::BetaManagedAgentsModelRequestFailedErrorObject
+            | Anthropic::Beta::Sessions::BetaManagedAgentsMCPConnectionFailedErrorObject
+            | Anthropic::Beta::Sessions::BetaManagedAgentsMCPAuthenticationFailedErrorObject
+            | Anthropic::Beta::Sessions::BetaManagedAgentsBillingErrorObject
+            | Anthropic::Beta::Sessions::BetaManagedAgentsCredentialHostUnreachableErrorObject
+            | Anthropic::Beta::Sessions::BetaManagedAgentsToolUseLimitReachedErrorObject
+            | Anthropic::Beta::Sessions::BetaManagedAgentsCompactionLimitReachedErrorObject
+            | Anthropic::Beta::Sessions::BetaManagedAgentsRepositoryAuthenticationErrorObject
+            | Anthropic::Beta::Sessions::BetaManagedAgentsRepositoryForbiddenErrorObject
+            | Anthropic::Beta::Sessions::BetaManagedAgentsRepositoryNotFoundErrorObject
+            | Anthropic::Beta::Sessions::BetaManagedAgentsRepositoryCheckoutErrorObject
+            | Anthropic::Beta::Sessions::BetaManagedAgentsRepositoryCloneErrorObject
+            | Anthropic::Beta::Sessions::BetaManagedAgentsMediaDownloadFailedErrorObject
+            | Anthropic::Beta::Sessions::BetaManagedAgentsMediaProcessingFailedErrorObject
+            | Anthropic::Beta::Sessions::BetaManagedAgentsImageDimensionsTooLargeErrorObject
+            | Anthropic::Beta::Sessions::BetaManagedAgentsFileNotFoundErrorObject
+            | Anthropic::Beta::Sessions::BetaManagedAgentsMediaRejectedErrorObject
+
+          module Error
+            extend Anthropic::Internal::Type::Union
+
+            type type_ =
+              :unknown_error
+              | :model_overloaded_error
+              | :model_rate_limited_error
+              | :model_request_failed_error
+              | :mcp_connection_failed_error
+              | :mcp_authentication_failed_error
+              | :billing_error
+              | :credential_host_unreachable_error
+              | :tool_use_limit_reached_error
+              | :compaction_limit_reached_error
+              | :repository_authentication_error
+              | :repository_forbidden_error
+              | :repository_not_found_error
+              | :repository_checkout_error
+              | :repository_clone_error
+              | :media_download_failed_error
+              | :media_processing_failed_error
+              | :image_dimensions_too_large_error
+              | :file_not_found_error
+              | :media_rejected_error
+
+            module Type
+              extend Anthropic::Internal::Type::Enum
+
+              UNKNOWN_ERROR: :unknown_error
+              MODEL_OVERLOADED_ERROR: :model_overloaded_error
+              MODEL_RATE_LIMITED_ERROR: :model_rate_limited_error
+              MODEL_REQUEST_FAILED_ERROR: :model_request_failed_error
+              MCP_CONNECTION_FAILED_ERROR: :mcp_connection_failed_error
+              MCP_AUTHENTICATION_FAILED_ERROR: :mcp_authentication_failed_error
+              BILLING_ERROR: :billing_error
+              CREDENTIAL_HOST_UNREACHABLE_ERROR: :credential_host_unreachable_error
+              TOOL_USE_LIMIT_REACHED_ERROR: :tool_use_limit_reached_error
+              COMPACTION_LIMIT_REACHED_ERROR: :compaction_limit_reached_error
+              REPOSITORY_AUTHENTICATION_ERROR: :repository_authentication_error
+              REPOSITORY_FORBIDDEN_ERROR: :repository_forbidden_error
+              REPOSITORY_NOT_FOUND_ERROR: :repository_not_found_error
+              REPOSITORY_CHECKOUT_ERROR: :repository_checkout_error
+              REPOSITORY_CLONE_ERROR: :repository_clone_error
+              MEDIA_DOWNLOAD_FAILED_ERROR: :media_download_failed_error
+              MEDIA_PROCESSING_FAILED_ERROR: :media_processing_failed_error
+              IMAGE_DIMENSIONS_TOO_LARGE_ERROR: :image_dimensions_too_large_error
+              FILE_NOT_FOUND_ERROR: :file_not_found_error
+              MEDIA_REJECTED_ERROR: :media_rejected_error
+
+              def self?.values: -> ::Array[Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionErrorEvent::Error::type_]
+            end
+
+            def self?.variants: -> ::Array[Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionErrorEvent::error]
+
+            def self.new:
+              (
+                type: :unknown_error | "unknown_error",
+                message: String,
+                retry_status: Anthropic::Models::Beta::Sessions::BetaManagedAgentsUnknownErrorObject::retry_status
+              ) -> Anthropic::Beta::Sessions::BetaManagedAgentsUnknownErrorObject
+              | (
+                type: :model_overloaded_error | "model_overloaded_error",
+                message: String,
+                retry_status: Anthropic::Models::Beta::Sessions::BetaManagedAgentsModelOverloadedErrorObject::retry_status
+              ) -> Anthropic::Beta::Sessions::BetaManagedAgentsModelOverloadedErrorObject
+              | (
+                type: :model_rate_limited_error | "model_rate_limited_error",
+                message: String,
+                retry_status: Anthropic::Models::Beta::Sessions::BetaManagedAgentsModelRateLimitedErrorObject::retry_status
+              ) -> Anthropic::Beta::Sessions::BetaManagedAgentsModelRateLimitedErrorObject
+              | (
+                type: :model_request_failed_error
+                | "model_request_failed_error",
+                message: String,
+                retry_status: Anthropic::Models::Beta::Sessions::BetaManagedAgentsModelRequestFailedErrorObject::retry_status
+              ) -> Anthropic::Beta::Sessions::BetaManagedAgentsModelRequestFailedErrorObject
+              | (
+                type: :mcp_connection_failed_error
+                | "mcp_connection_failed_error",
+                mcp_server_name: String,
+                message: String,
+                retry_status: Anthropic::Models::Beta::Sessions::BetaManagedAgentsMCPConnectionFailedErrorObject::retry_status
+              ) -> Anthropic::Beta::Sessions::BetaManagedAgentsMCPConnectionFailedErrorObject
+              | (
+                type: :mcp_authentication_failed_error
+                | "mcp_authentication_failed_error",
+                mcp_server_name: String,
+                message: String,
+                retry_status: Anthropic::Models::Beta::Sessions::BetaManagedAgentsMCPAuthenticationFailedErrorObject::retry_status
+              ) -> Anthropic::Beta::Sessions::BetaManagedAgentsMCPAuthenticationFailedErrorObject
+              | (
+                type: :billing_error | "billing_error",
+                message: String,
+                retry_status: Anthropic::Models::Beta::Sessions::BetaManagedAgentsBillingErrorObject::retry_status
+              ) -> Anthropic::Beta::Sessions::BetaManagedAgentsBillingErrorObject
+              | (
+                type: :credential_host_unreachable_error
+                | "credential_host_unreachable_error",
+                credential_id: String,
+                message: String,
+                retry_status: Anthropic::Models::Beta::Sessions::BetaManagedAgentsCredentialHostUnreachableErrorObject::retry_status,
+                vault_id: String
+              ) -> Anthropic::Beta::Sessions::BetaManagedAgentsCredentialHostUnreachableErrorObject
+              | (
+                type: :tool_use_limit_reached_error
+                | "tool_use_limit_reached_error",
+                message: String,
+                retry_status: Anthropic::Models::Beta::Sessions::BetaManagedAgentsToolUseLimitReachedErrorObject::retry_status
+              ) -> Anthropic::Beta::Sessions::BetaManagedAgentsToolUseLimitReachedErrorObject
+              | (
+                type: :compaction_limit_reached_error
+                | "compaction_limit_reached_error",
+                message: String,
+                retry_status: Anthropic::Models::Beta::Sessions::BetaManagedAgentsCompactionLimitReachedErrorObject::retry_status
+              ) -> Anthropic::Beta::Sessions::BetaManagedAgentsCompactionLimitReachedErrorObject
+              | (
+                type: :repository_authentication_error
+                | "repository_authentication_error",
+                message: String,
+                repository_url: String?,
+                retry_status: Anthropic::Models::Beta::Sessions::BetaManagedAgentsRepositoryAuthenticationErrorObject::retry_status
+              ) -> Anthropic::Beta::Sessions::BetaManagedAgentsRepositoryAuthenticationErrorObject
+              | (
+                type: :repository_forbidden_error
+                | "repository_forbidden_error",
+                message: String,
+                repository_url: String?,
+                retry_status: Anthropic::Models::Beta::Sessions::BetaManagedAgentsRepositoryForbiddenErrorObject::retry_status
+              ) -> Anthropic::Beta::Sessions::BetaManagedAgentsRepositoryForbiddenErrorObject
+              | (
+                type: :repository_not_found_error
+                | "repository_not_found_error",
+                message: String,
+                repository_url: String?,
+                retry_status: Anthropic::Models::Beta::Sessions::BetaManagedAgentsRepositoryNotFoundErrorObject::retry_status
+              ) -> Anthropic::Beta::Sessions::BetaManagedAgentsRepositoryNotFoundErrorObject
+              | (
+                type: :repository_checkout_error | "repository_checkout_error",
+                message: String,
+                repository_url: String?,
+                retry_status: Anthropic::Models::Beta::Sessions::BetaManagedAgentsRepositoryCheckoutErrorObject::retry_status
+              ) -> Anthropic::Beta::Sessions::BetaManagedAgentsRepositoryCheckoutErrorObject
+              | (
+                type: :repository_clone_error | "repository_clone_error",
+                message: String,
+                repository_url: String?,
+                retry_status: Anthropic::Models::Beta::Sessions::BetaManagedAgentsRepositoryCloneErrorObject::retry_status
+              ) -> Anthropic::Beta::Sessions::BetaManagedAgentsRepositoryCloneErrorObject
+              | (
+                type: :media_download_failed_error
+                | "media_download_failed_error",
+                content_index: Integer?,
+                event_id: String?,
+                message: String,
+                retry_status: Anthropic::Models::Beta::Sessions::BetaManagedAgentsMediaDownloadFailedErrorObject::retry_status
+              ) -> Anthropic::Beta::Sessions::BetaManagedAgentsMediaDownloadFailedErrorObject
+              | (
+                type: :media_processing_failed_error
+                | "media_processing_failed_error",
+                content_index: Integer?,
+                event_id: String?,
+                message: String,
+                retry_status: Anthropic::Models::Beta::Sessions::BetaManagedAgentsMediaProcessingFailedErrorObject::retry_status
+              ) -> Anthropic::Beta::Sessions::BetaManagedAgentsMediaProcessingFailedErrorObject
+              | (
+                type: :image_dimensions_too_large_error
+                | "image_dimensions_too_large_error",
+                content_index: Integer?,
+                event_id: String?,
+                message: String,
+                retry_status: Anthropic::Models::Beta::Sessions::BetaManagedAgentsImageDimensionsTooLargeErrorObject::retry_status
+              ) -> Anthropic::Beta::Sessions::BetaManagedAgentsImageDimensionsTooLargeErrorObject
+              | (
+                type: :file_not_found_error | "file_not_found_error",
+                content_index: Integer?,
+                event_id: String?,
+                message: String,
+                retry_status: Anthropic::Models::Beta::Sessions::BetaManagedAgentsFileNotFoundErrorObject::retry_status
+              ) -> Anthropic::Beta::Sessions::BetaManagedAgentsFileNotFoundErrorObject
+              | (
+                type: :media_rejected_error | "media_rejected_error",
+                content_index: Integer?,
+                event_id: String?,
+                message: String,
+                retry_status: Anthropic::Models::Beta::Sessions::BetaManagedAgentsMediaRejectedErrorObject::retry_status
+              ) -> Anthropic::Beta::Sessions::BetaManagedAgentsMediaRejectedErrorObject
+              | (
+                type: Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionErrorEvent::Error::type_
+                | String,
+                message: String,
+                retry_status: Anthropic::Models::Beta::Sessions::BetaManagedAgentsUnknownErrorObject::retry_status
+                | Anthropic::Models::Beta::Sessions::BetaManagedAgentsModelOverloadedErrorObject::retry_status
+                | Anthropic::Models::Beta::Sessions::BetaManagedAgentsModelRateLimitedErrorObject::retry_status
+                | Anthropic::Models::Beta::Sessions::BetaManagedAgentsModelRequestFailedErrorObject::retry_status
+                | Anthropic::Models::Beta::Sessions::BetaManagedAgentsMCPConnectionFailedErrorObject::retry_status
+                | Anthropic::Models::Beta::Sessions::BetaManagedAgentsMCPAuthenticationFailedErrorObject::retry_status
+                | Anthropic::Models::Beta::Sessions::BetaManagedAgentsBillingErrorObject::retry_status
+                | Anthropic::Models::Beta::Sessions::BetaManagedAgentsCredentialHostUnreachableErrorObject::retry_status
+                | Anthropic::Models::Beta::Sessions::BetaManagedAgentsToolUseLimitReachedErrorObject::retry_status
+                | Anthropic::Models::Beta::Sessions::BetaManagedAgentsCompactionLimitReachedErrorObject::retry_status
+                | Anthropic::Models::Beta::Sessions::BetaManagedAgentsRepositoryAuthenticationErrorObject::retry_status
+                | Anthropic::Models::Beta::Sessions::BetaManagedAgentsRepositoryForbiddenErrorObject::retry_status
+                | Anthropic::Models::Beta::Sessions::BetaManagedAgentsRepositoryNotFoundErrorObject::retry_status
+                | Anthropic::Models::Beta::Sessions::BetaManagedAgentsRepositoryCheckoutErrorObject::retry_status
+                | Anthropic::Models::Beta::Sessions::BetaManagedAgentsRepositoryCloneErrorObject::retry_status
+                | Anthropic::Models::Beta::Sessions::BetaManagedAgentsMediaDownloadFailedErrorObject::retry_status
+                | Anthropic::Models::Beta::Sessions::BetaManagedAgentsMediaProcessingFailedErrorObject::retry_status
+                | Anthropic::Models::Beta::Sessions::BetaManagedAgentsImageDimensionsTooLargeErrorObject::retry_status
+                | Anthropic::Models::Beta::Sessions::BetaManagedAgentsFileNotFoundErrorObject::retry_status
+                | Anthropic::Models::Beta::Sessions::BetaManagedAgentsMediaRejectedErrorObject::retry_status,
+                ?mcp_server_name: String,
+                ?credential_id: String,
+                ?vault_id: String,
+                ?repository_url: String?,
+                ?content_index: Integer?,
+                ?event_id: String?
+              ) -> Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionErrorEvent::error
+          end
+        end
+      end
+    end
+  end
+end

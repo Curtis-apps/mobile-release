@@ -1,0 +1,9 @@
+module Anthropic
+  module Models
+    class BetaManagedAgentsOrganizationDisabledRunError = Beta::BetaManagedAgentsOrganizationDisabledRunError
+
+    module Beta
+      class BetaManagedAgentsOrganizationDisabledRunError = Anthropic::Models::Beta::BetaManagedAgentsOrganizationDisabledRunErrorObject
+    end
+  end
+end

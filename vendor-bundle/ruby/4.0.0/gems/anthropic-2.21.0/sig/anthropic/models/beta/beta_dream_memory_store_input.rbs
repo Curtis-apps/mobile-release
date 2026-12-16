@@ -1,0 +1,20 @@
+module Anthropic
+  module Models
+    class BetaDreamMemoryStoreInput = Beta::BetaDreamMemoryStoreInput
+
+    module Beta
+      type beta_dream_memory_store_input =
+        { memory_store_id: String, type: :memory_store }
+
+      class BetaDreamMemoryStoreInput < Anthropic::Internal::Type::BaseModel
+        attr_accessor memory_store_id: String
+
+        attr_accessor type: :memory_store
+
+        def initialize: (memory_store_id: String, ?type: :memory_store) -> void
+
+        def to_hash: -> { memory_store_id: String, type: :memory_store }
+      end
+    end
+  end
+end

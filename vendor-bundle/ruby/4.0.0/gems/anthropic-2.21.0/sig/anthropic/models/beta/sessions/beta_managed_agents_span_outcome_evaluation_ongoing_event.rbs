@@ -1,0 +1,44 @@
+module Anthropic
+  module Models
+    module Beta
+      module Sessions
+        type beta_managed_agents_span_outcome_evaluation_ongoing_event =
+          {
+            id: String,
+            iteration: Integer,
+            outcome_id: String,
+            processed_at: Time,
+            type: :"span.outcome_evaluation_ongoing"
+          }
+
+        class BetaManagedAgentsSpanOutcomeEvaluationOngoingEvent < Anthropic::Internal::Type::BaseModel
+          attr_accessor id: String
+
+          attr_accessor iteration: Integer
+
+          attr_accessor outcome_id: String
+
+          attr_accessor processed_at: Time
+
+          attr_accessor type: :"span.outcome_evaluation_ongoing"
+
+          def initialize: (
+            id: String,
+            iteration: Integer,
+            outcome_id: String,
+            processed_at: Time,
+            ?type: :"span.outcome_evaluation_ongoing"
+          ) -> void
+
+          def to_hash: -> {
+            id: String,
+            iteration: Integer,
+            outcome_id: String,
+            processed_at: Time,
+            type: :"span.outcome_evaluation_ongoing"
+          }
+        end
+      end
+    end
+  end
+end

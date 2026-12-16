@@ -1,0 +1,105 @@
+# frozen_string_literal: true
+
+module Anthropic
+  module Models
+    module Beta
+      module MemoryStores
+        # @see Anthropic::Resources::Beta::MemoryStores::Memories#update
+        class MemoryUpdateParams < Anthropic::Internal::Type::BaseModel
+          extend Anthropic::Internal::Type::RequestParameters::Converter
+          include Anthropic::Internal::Type::RequestParameters
+
+          # @!attribute memory_store_id
+          #   The ID of the memory store that holds the memory (`memstore_...`).
+          #
+          #   @return [String]
+          required :memory_store_id, String
+
+          # @!attribute memory_id
+          #   The ID of the memory to update (`mem_...`).
+          #
+          #   @return [String]
+          required :memory_id, String
+
+          # @!attribute view
+          #   Whether a `memory` or `memory_version` in the response includes its `content`.
+          #   Defaults to `full` on retrieve operations and to `basic` on list, create, and
+          #   update operations.
+          #
+          #   With `full`, list operations return at most 20 items per page.
+          #
+          #   @return [Symbol, Anthropic::Models::Beta::MemoryStores::BetaManagedAgentsMemoryView, nil]
+          optional :view, enum: -> { Anthropic::Beta::MemoryStores::BetaManagedAgentsMemoryView }
+
+          # @!attribute content
+          #   New UTF-8 text content for the memory. Maximum 100 kB (102,400 bytes). Omit to
+          #   leave the content unchanged (e.g., for a rename-only update).
+          #
+          #   @return [String, nil]
+          optional :content, String, nil?: true
+
+          # @!attribute path
+          #   The new path of the memory, which renames it. Omit it to keep the current path.
+          #
+          #   The memory keeps its `id`. A path starts with `/` and has 1 to 20 segments. A
+          #   segment can't be empty and can't be `.` or `..`. A path can't contain control
+          #   characters, format characters, or the line and paragraph separators U+2028 and
+          #   U+2029. It must be in Unicode Normalization Form C and at most 1,024 bytes long.
+          #   Paths are case-sensitive.
+          #
+          #   @return [String, nil]
+          optional :path, String, nil?: true
+
+          # @!attribute precondition
+          #   The condition that the memory must meet for the update to apply. Omit it to
+          #   update unconditionally.
+          #
+          #   If the condition fails, the request fails with HTTP status 409.
+          #
+          #   @return [Anthropic::Models::Beta::MemoryStores::BetaManagedAgentsPrecondition, nil]
+          optional :precondition, -> { Anthropic::Beta::MemoryStores::BetaManagedAgentsPrecondition }
+
+          # @!attribute betas
+          #   This endpoint is in beta: requests must send `agent-memory-2026-07-22` or
+          #   `managed-agents-2026-04-01` in this header.
+          #
+          #   @return [Array<Symbol, String, Anthropic::Models::AnthropicBeta>, nil]
+          optional :betas, -> { Anthropic::Internal::Type::ArrayOf[union: Anthropic::AnthropicBeta] }
+
+          # @!attribute workspace_id
+          #   Optional header to select the Workspace for this request. The value is a
+          #   Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`).
+          #
+          #   Only needed for credentials that can act on more than one Workspace. A
+          #   credential that belongs to a specific Workspace may omit it; if sent, it must
+          #   match that Workspace.
+          #
+          #   @return [String, nil]
+          optional :workspace_id, String
+
+          # @!method initialize(memory_store_id:, memory_id:, view: nil, content: nil, path: nil, precondition: nil, betas: nil, workspace_id: nil, request_options: {})
+          #   Some parameter documentations has been truncated, see
+          #   {Anthropic::Models::Beta::MemoryStores::MemoryUpdateParams} for more details.
+          #
+          #   @param memory_store_id [String] The ID of the memory store that holds the memory (`memstore_...`).
+          #
+          #   @param memory_id [String] The ID of the memory to update (`mem_...`).
+          #
+          #   @param view [Symbol, Anthropic::Models::Beta::MemoryStores::BetaManagedAgentsMemoryView] Whether a `memory` or `memory_version` in the response includes its `content`.
+          #
+          #   @param content [String, nil] New UTF-8 text content for the memory. Maximum 100 kB (102,400 bytes).
+          #
+          #   @param path [String, nil] The new path of the memory, which renames it. Omit it to keep the current path.
+          #
+          #   @param precondition [Anthropic::Models::Beta::MemoryStores::BetaManagedAgentsPrecondition] The condition that the memory must meet for the update to apply.
+          #
+          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `agent-memory-2026-07-22` or…
+          #
+          #   @param workspace_id [String] Optional header to select the Workspace for this request.
+          #
+          #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
+        end
+      end
+    end
+  end
+end

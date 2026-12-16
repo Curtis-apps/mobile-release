@@ -1,0 +1,17 @@
+module Anthropic
+  module Models
+    class BetaManagedAgentsEffortMax = Beta::BetaManagedAgentsEffortMax
+
+    module Beta
+      type beta_managed_agents_effort_max = { type: :max }
+
+      class BetaManagedAgentsEffortMax < Anthropic::Internal::Type::BaseModel
+        attr_accessor type: :max
+
+        def initialize: (?type: :max) -> void
+
+        def to_hash: -> { type: :max }
+      end
+    end
+  end
+end

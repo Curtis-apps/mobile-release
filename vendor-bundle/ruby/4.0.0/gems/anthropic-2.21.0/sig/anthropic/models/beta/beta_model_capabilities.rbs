@@ -1,0 +1,79 @@
+module Anthropic
+  module Models
+    class BetaModelCapabilities = Beta::BetaModelCapabilities
+
+    module Beta
+      type beta_model_capabilities =
+        {
+          async_tools: Anthropic::Beta::BetaCapabilitySupport,
+          batch: Anthropic::Beta::BetaCapabilitySupport,
+          citations: Anthropic::Beta::BetaCapabilitySupport,
+          code_execution: Anthropic::Beta::BetaCapabilitySupport,
+          compaction: Anthropic::Beta::BetaCompactionCapability?,
+          context_management: Anthropic::Beta::BetaContextManagementCapability,
+          effort: Anthropic::Beta::BetaEffortCapability,
+          image_input: Anthropic::Beta::BetaCapabilitySupport,
+          pdf_input: Anthropic::Beta::BetaCapabilitySupport,
+          server_tools: Anthropic::Beta::BetaServerToolsCapability,
+          structured_outputs: Anthropic::Beta::BetaCapabilitySupport,
+          thinking: Anthropic::Beta::BetaThinkingCapability
+        }
+
+      class BetaModelCapabilities < Anthropic::Internal::Type::BaseModel
+        attr_accessor async_tools: Anthropic::Beta::BetaCapabilitySupport
+
+        attr_accessor batch: Anthropic::Beta::BetaCapabilitySupport
+
+        attr_accessor citations: Anthropic::Beta::BetaCapabilitySupport
+
+        attr_accessor code_execution: Anthropic::Beta::BetaCapabilitySupport
+
+        attr_accessor compaction: Anthropic::Beta::BetaCompactionCapability?
+
+        attr_accessor context_management: Anthropic::Beta::BetaContextManagementCapability
+
+        attr_accessor effort: Anthropic::Beta::BetaEffortCapability
+
+        attr_accessor image_input: Anthropic::Beta::BetaCapabilitySupport
+
+        attr_accessor pdf_input: Anthropic::Beta::BetaCapabilitySupport
+
+        attr_accessor server_tools: Anthropic::Beta::BetaServerToolsCapability
+
+        attr_accessor structured_outputs: Anthropic::Beta::BetaCapabilitySupport
+
+        attr_accessor thinking: Anthropic::Beta::BetaThinkingCapability
+
+        def initialize: (
+          async_tools: Anthropic::Beta::BetaCapabilitySupport,
+          batch: Anthropic::Beta::BetaCapabilitySupport,
+          citations: Anthropic::Beta::BetaCapabilitySupport,
+          code_execution: Anthropic::Beta::BetaCapabilitySupport,
+          compaction: Anthropic::Beta::BetaCompactionCapability?,
+          context_management: Anthropic::Beta::BetaContextManagementCapability,
+          effort: Anthropic::Beta::BetaEffortCapability,
+          image_input: Anthropic::Beta::BetaCapabilitySupport,
+          pdf_input: Anthropic::Beta::BetaCapabilitySupport,
+          server_tools: Anthropic::Beta::BetaServerToolsCapability,
+          structured_outputs: Anthropic::Beta::BetaCapabilitySupport,
+          thinking: Anthropic::Beta::BetaThinkingCapability
+        ) -> void
+
+        def to_hash: -> {
+          async_tools: Anthropic::Beta::BetaCapabilitySupport,
+          batch: Anthropic::Beta::BetaCapabilitySupport,
+          citations: Anthropic::Beta::BetaCapabilitySupport,
+          code_execution: Anthropic::Beta::BetaCapabilitySupport,
+          compaction: Anthropic::Beta::BetaCompactionCapability?,
+          context_management: Anthropic::Beta::BetaContextManagementCapability,
+          effort: Anthropic::Beta::BetaEffortCapability,
+          image_input: Anthropic::Beta::BetaCapabilitySupport,
+          pdf_input: Anthropic::Beta::BetaCapabilitySupport,
+          server_tools: Anthropic::Beta::BetaServerToolsCapability,
+          structured_outputs: Anthropic::Beta::BetaCapabilitySupport,
+          thinking: Anthropic::Beta::BetaThinkingCapability
+        }
+      end
+    end
+  end
+end

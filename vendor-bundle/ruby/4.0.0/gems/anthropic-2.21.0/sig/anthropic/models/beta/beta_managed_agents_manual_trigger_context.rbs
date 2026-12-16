@@ -1,0 +1,17 @@
+module Anthropic
+  module Models
+    class BetaManagedAgentsManualTriggerContext = Beta::BetaManagedAgentsManualTriggerContext
+
+    module Beta
+      type beta_managed_agents_manual_trigger_context = { type: :manual }
+
+      class BetaManagedAgentsManualTriggerContext < Anthropic::Internal::Type::BaseModel
+        attr_accessor type: :manual
+
+        def initialize: (?type: :manual) -> void
+
+        def to_hash: -> { type: :manual }
+      end
+    end
+  end
+end

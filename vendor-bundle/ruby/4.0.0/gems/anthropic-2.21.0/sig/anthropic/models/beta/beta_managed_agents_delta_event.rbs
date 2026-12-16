@@ -1,0 +1,34 @@
+module Anthropic
+  module Models
+    class BetaManagedAgentsDeltaEvent = Beta::BetaManagedAgentsDeltaEvent
+
+    module Beta
+      type beta_managed_agents_delta_event =
+        {
+          delta: Anthropic::Beta::BetaManagedAgentsDeltaContent,
+          event_id: String,
+          type: :event_delta
+        }
+
+      class BetaManagedAgentsDeltaEvent < Anthropic::Internal::Type::BaseModel
+        attr_accessor delta: Anthropic::Beta::BetaManagedAgentsDeltaContent
+
+        attr_accessor event_id: String
+
+        attr_accessor type: :event_delta
+
+        def initialize: (
+          delta: Anthropic::Beta::BetaManagedAgentsDeltaContent,
+          event_id: String,
+          ?type: :event_delta
+        ) -> void
+
+        def to_hash: -> {
+          delta: Anthropic::Beta::BetaManagedAgentsDeltaContent,
+          event_id: String,
+          type: :event_delta
+        }
+      end
+    end
+  end
+end

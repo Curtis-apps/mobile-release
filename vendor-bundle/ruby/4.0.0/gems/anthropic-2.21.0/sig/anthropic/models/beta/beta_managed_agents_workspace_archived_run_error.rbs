@@ -1,0 +1,9 @@
+module Anthropic
+  module Models
+    class BetaManagedAgentsWorkspaceArchivedRunError = Beta::BetaManagedAgentsWorkspaceArchivedRunError
+
+    module Beta
+      class BetaManagedAgentsWorkspaceArchivedRunError = Anthropic::Models::Beta::BetaManagedAgentsWorkspaceArchivedRunErrorObject
+    end
+  end
+end

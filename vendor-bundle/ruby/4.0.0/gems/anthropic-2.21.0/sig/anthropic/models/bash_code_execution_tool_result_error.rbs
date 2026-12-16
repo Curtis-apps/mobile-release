@@ -1,0 +1,5 @@
+module Anthropic
+  module Models
+    class BashCodeExecutionToolResultError = Anthropic::Models::BashCodeExecutionToolResultErrorObject
+  end
+end

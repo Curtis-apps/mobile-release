@@ -1,0 +1,42 @@
+module Anthropic
+  module Internal
+    module Type
+      module BaseStream[in Message, out Elem]
+        include Enumerable[Elem]
+
+        attr_reader status: Integer
+
+        attr_reader headers: ::Hash[String, String]
+
+        def request_id: -> String?
+
+        def workspace_id: -> String?
+
+        def close: -> void
+
+        private def iterator: -> Enumerable[Elem]
+
+        def each: { (Elem arg0) -> void } -> void
+
+        def to_enum: -> Enumerator[Elem]
+
+        alias enum_for to_enum
+
+        def initialize: (
+          model: Class | Internal::Type::Converter,
+          url: URI::Generic,
+          status: Integer,
+          headers: ::Hash[String, String],
+          response: top,
+          unwrap: Symbol
+          | Integer
+          | ::Array[Symbol | Integer]
+          | ^(top arg0) -> top,
+          stream: Enumerable[Message]
+        ) -> void
+
+        def inspect: -> String
+      end
+    end
+  end
+end

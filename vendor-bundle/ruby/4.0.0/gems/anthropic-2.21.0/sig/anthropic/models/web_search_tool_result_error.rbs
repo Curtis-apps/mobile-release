@@ -1,0 +1,5 @@
+module Anthropic
+  module Models
+    class WebSearchToolResultError = Anthropic::Models::WebSearchToolResultErrorObject
+  end
+end

@@ -1,0 +1,9 @@
+module Anthropic
+  module Models
+    module Beta
+      module MemoryStores
+        class BetaManagedAgentsMemoryPathConflictError = Anthropic::Models::Beta::MemoryStores::BetaManagedAgentsMemoryPathConflictErrorObject
+      end
+    end
+  end
+end

@@ -1,0 +1,9 @@
+module Anthropic
+  module Models
+    class BetaManagedAgentsSkillNotFoundRunError = Beta::BetaManagedAgentsSkillNotFoundRunError
+
+    module Beta
+      class BetaManagedAgentsSkillNotFoundRunError = Anthropic::Models::Beta::BetaManagedAgentsSkillNotFoundRunErrorObject
+    end
+  end
+end

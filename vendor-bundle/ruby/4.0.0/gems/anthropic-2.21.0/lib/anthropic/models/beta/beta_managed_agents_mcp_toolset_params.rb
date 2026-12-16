@@ -1,0 +1,54 @@
+# frozen_string_literal: true
+
+module Anthropic
+  module Models
+    module Beta
+      class BetaManagedAgentsMCPToolsetParams < Anthropic::Internal::Type::BaseModel
+        # @!attribute mcp_server_name
+        #   Name of the MCP server. Must match a server name from the mcp_servers array.
+        #   1-255 characters.
+        #
+        #   @return [String]
+        required :mcp_server_name, String
+
+        # @!attribute type
+        #
+        #   @return [Symbol, :mcp_toolset]
+        required :type, const: :mcp_toolset
+
+        # @!attribute configs
+        #   Per-tool configuration overrides.
+        #
+        #   @return [Array<Anthropic::Models::Beta::BetaManagedAgentsMCPToolConfigParams>, nil]
+        optional :configs,
+                 -> {
+                   Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::BetaManagedAgentsMCPToolConfigParams]
+                 }
+
+        # @!attribute default_config
+        #   Default configuration for all tools from this server.
+        #
+        #   @return [Anthropic::Models::Beta::BetaManagedAgentsMCPToolsetDefaultConfigParams, nil]
+        optional :default_config,
+                 -> { Anthropic::Beta::BetaManagedAgentsMCPToolsetDefaultConfigParams },
+                 nil?: true
+
+        # @!method initialize(mcp_server_name:, configs: nil, default_config: nil, type: :mcp_toolset)
+        #   Configuration for tools from an MCP server defined in `mcp_servers`.
+        #
+        #   Some parameter documentations has been truncated, see
+        #   {Anthropic::Models::Beta::BetaManagedAgentsMCPToolsetParams} for more details.
+        #
+        #   @param mcp_server_name [String] Name of the MCP server. Must match a server name from the mcp_servers array.
+        #
+        #   @param configs [Array<Anthropic::Models::Beta::BetaManagedAgentsMCPToolConfigParams>] Per-tool configuration overrides.
+        #
+        #   @param default_config [Anthropic::Models::Beta::BetaManagedAgentsMCPToolsetDefaultConfigParams, nil] Default configuration for all tools from this server.
+        #
+        #   @param type [Symbol, :mcp_toolset]
+      end
+    end
+
+    BetaManagedAgentsMCPToolsetParams = Beta::BetaManagedAgentsMCPToolsetParams
+  end
+end

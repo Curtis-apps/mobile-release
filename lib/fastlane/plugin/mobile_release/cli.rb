@@ -37,6 +37,10 @@ module Fastlane
           notes --app A --for store [--write]
                  store "What's New" per locale (Claude with ANTHROPIC_API_KEY, else a plain list);
                  --write puts it in store/<app>/<locale>/release_notes.txt
+          signing install|cleanup
+                 manual iOS signing on a shared Mac: a per-job keychain with the distribution
+                 certificate and the provisioning profile from IOS_* env (see scripts/ios_signing.sh);
+                 afterwards ship signs with them instead of the App Store Connect API key
           tag --app A [--build-number N]
                  tag <app>-v<version> and publish a GitHub Release with the notes
           prepare --app A --bump patch|minor|major [--screenshots]
@@ -82,7 +86,8 @@ module Fastlane
         "listing" => [%i[app platform version], %i[app], :listing],
         "screenshots" => [%i[app platform version base], %i[app], :screenshots],
         "notes" => [%i[app build_number for write], %i[app], :print_notes],
-        "tag" => [%i[app build_number], %i[app], :tag]
+        "tag" => [%i[app build_number], %i[app], :tag],
+        "signing" => [[], [], :signing]
       }.freeze
 
       FLAGS = %i[write screenshots].freeze
@@ -114,6 +119,17 @@ module Fastlane
       end
 
       def flag(name) = name.to_s.tr("_", "-")
+
+      def signing
+        action = @argv.shift
+        unless %w[install cleanup].include?(action)
+          raise OptionParser::InvalidArgument, "signing takes install or cleanup"
+        end
+
+        result = @shell.run(["bash", File.expand_path("scripts/ios_signing.sh", __dir__), action])
+        @out.puts(result.output)
+        raise BuildError, "signing #{action} failed" unless result.success?
+      end
 
       def print_build_number = @out.puts(build_number)
 

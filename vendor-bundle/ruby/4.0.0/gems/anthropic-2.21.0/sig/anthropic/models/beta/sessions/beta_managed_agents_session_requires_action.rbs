@@ -1,0 +1,23 @@
+module Anthropic
+  module Models
+    module Beta
+      module Sessions
+        type beta_managed_agents_session_requires_action =
+          { event_ids: ::Array[String], type: :requires_action }
+
+        class BetaManagedAgentsSessionRequiresAction < Anthropic::Internal::Type::BaseModel
+          attr_accessor event_ids: ::Array[String]
+
+          attr_accessor type: :requires_action
+
+          def initialize: (
+            event_ids: ::Array[String],
+            ?type: :requires_action
+          ) -> void
+
+          def to_hash: -> { event_ids: ::Array[String], type: :requires_action }
+        end
+      end
+    end
+  end
+end

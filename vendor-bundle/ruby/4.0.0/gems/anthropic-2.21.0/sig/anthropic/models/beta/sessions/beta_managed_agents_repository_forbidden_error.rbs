@@ -1,0 +1,9 @@
+module Anthropic
+  module Models
+    module Beta
+      module Sessions
+        class BetaManagedAgentsRepositoryForbiddenError = Anthropic::Models::Beta::Sessions::BetaManagedAgentsRepositoryForbiddenErrorObject
+      end
+    end
+  end
+end

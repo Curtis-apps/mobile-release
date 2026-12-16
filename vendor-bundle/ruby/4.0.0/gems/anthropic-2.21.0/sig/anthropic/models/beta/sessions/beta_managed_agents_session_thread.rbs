@@ -1,0 +1,148 @@
+module Anthropic
+  module Models
+    module Beta
+      module Sessions
+        type beta_managed_agents_session_thread =
+          {
+            id: String,
+            agent: Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionThread::agent,
+            archived_at: Time?,
+            created_at: Time,
+            parent_thread_id: String?,
+            session_id: String,
+            stats: Anthropic::Beta::Sessions::BetaManagedAgentsSessionThreadStats?,
+            status: Anthropic::Models::Beta::Sessions::beta_managed_agents_session_thread_status,
+            type: :session_thread,
+            updated_at: Time,
+            usage: Anthropic::Beta::Sessions::BetaManagedAgentsSessionThreadUsage?,
+            workflow_run_id: String?
+          }
+
+        class BetaManagedAgentsSessionThread < Anthropic::Internal::Type::BaseModel
+          attr_accessor id: String
+
+          attr_accessor agent: Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionThread::agent
+
+          attr_accessor archived_at: Time?
+
+          attr_accessor created_at: Time
+
+          attr_accessor parent_thread_id: String?
+
+          attr_accessor session_id: String
+
+          attr_accessor stats: Anthropic::Beta::Sessions::BetaManagedAgentsSessionThreadStats?
+
+          attr_accessor status: Anthropic::Models::Beta::Sessions::beta_managed_agents_session_thread_status
+
+          attr_accessor type: :session_thread
+
+          attr_accessor updated_at: Time
+
+          attr_accessor usage: Anthropic::Beta::Sessions::BetaManagedAgentsSessionThreadUsage?
+
+          attr_accessor workflow_run_id: String?
+
+          def initialize: (
+            id: String,
+            agent: Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionThread::agent,
+            archived_at: Time?,
+            created_at: Time,
+            parent_thread_id: String?,
+            session_id: String,
+            stats: Anthropic::Beta::Sessions::BetaManagedAgentsSessionThreadStats?,
+            status: Anthropic::Models::Beta::Sessions::beta_managed_agents_session_thread_status,
+            updated_at: Time,
+            usage: Anthropic::Beta::Sessions::BetaManagedAgentsSessionThreadUsage?,
+            workflow_run_id: String?,
+            ?type: :session_thread
+          ) -> void
+
+          def to_hash: -> {
+            id: String,
+            agent: Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionThread::agent,
+            archived_at: Time?,
+            created_at: Time,
+            parent_thread_id: String?,
+            session_id: String,
+            stats: Anthropic::Beta::Sessions::BetaManagedAgentsSessionThreadStats?,
+            status: Anthropic::Models::Beta::Sessions::beta_managed_agents_session_thread_status,
+            type: :session_thread,
+            updated_at: Time,
+            usage: Anthropic::Beta::Sessions::BetaManagedAgentsSessionThreadUsage?,
+            workflow_run_id: String?
+          }
+
+          type agent =
+            Anthropic::Beta::BetaManagedAgentsSessionThreadAgent
+            | Anthropic::Beta::BetaManagedAgentsAdvisor
+            | Anthropic::Beta::Sessions::BetaManagedAgentsInlineAgent
+
+          module Agent
+            extend Anthropic::Internal::Type::Union
+
+            type type_ = :agent | :advisor | :inline
+
+            module Type
+              extend Anthropic::Internal::Type::Enum
+
+              AGENT: :agent
+              ADVISOR: :advisor
+              INLINE: :inline
+
+              def self?.values: -> ::Array[Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionThread::Agent::type_]
+            end
+
+            def self?.variants: -> ::Array[Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionThread::agent]
+
+            def self.new:
+              (
+                type: :agent | "agent",
+                id: String,
+                description: String?,
+                execution_identity: Anthropic::Models::Beta::beta_managed_agents_execution_identity,
+                mcp_servers: ::Array[Anthropic::Beta::BetaManagedAgentsMCPServerURLDefinition],
+                model: Anthropic::Beta::BetaManagedAgentsModelConfig,
+                name: String,
+                skills: ::Array[Anthropic::Models::Beta::BetaManagedAgentsSessionThreadAgent::skill],
+                system_: String?,
+                tools: ::Array[Anthropic::Models::Beta::BetaManagedAgentsSessionThreadAgent::tool],
+                version: Integer
+              ) -> Anthropic::Beta::BetaManagedAgentsSessionThreadAgent
+              | (
+                type: :advisor | "advisor",
+                model: String
+              ) -> Anthropic::Beta::BetaManagedAgentsAdvisor
+              | (
+                type: :inline | "inline",
+                description: String?,
+                execution_identity: Anthropic::Models::Beta::beta_managed_agents_execution_identity,
+                mcp_servers: ::Array[Anthropic::Beta::BetaManagedAgentsMCPServerURLDefinition],
+                model: Anthropic::Beta::BetaManagedAgentsModelConfig,
+                name: String,
+                skills: ::Array[Anthropic::Models::Beta::Sessions::BetaManagedAgentsInlineAgent::skill],
+                system_: String?,
+                tools: ::Array[Anthropic::Models::Beta::Sessions::BetaManagedAgentsInlineAgent::tool]
+              ) -> Anthropic::Beta::Sessions::BetaManagedAgentsInlineAgent
+              | (
+                type: Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionThread::Agent::type_
+                | String,
+                model: Anthropic::Beta::BetaManagedAgentsModelConfig | String,
+                ?id: String,
+                ?description: String?,
+                ?execution_identity: Anthropic::Models::Beta::beta_managed_agents_execution_identity,
+                ?mcp_servers: ::Array[Anthropic::Beta::BetaManagedAgentsMCPServerURLDefinition],
+                ?name: String,
+                ?skills: ::Array[Anthropic::Models::Beta::BetaManagedAgentsSessionThreadAgent::skill]
+                | ::Array[Anthropic::Models::Beta::Sessions::BetaManagedAgentsInlineAgent::skill],
+                ?system_: String?,
+                ?tools: ::Array[Anthropic::Models::Beta::BetaManagedAgentsSessionThreadAgent::tool]
+                | ::Array[Anthropic::Models::Beta::Sessions::BetaManagedAgentsInlineAgent::tool],
+                ?version: Integer
+              ) -> Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionThread::agent
+          end
+        end
+      end
+    end
+  end
+end

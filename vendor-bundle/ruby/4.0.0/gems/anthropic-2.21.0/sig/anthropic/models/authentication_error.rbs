@@ -1,0 +1,5 @@
+module Anthropic
+  module Models
+    class AuthenticationError = Anthropic::Models::AuthenticationErrorObject
+  end
+end

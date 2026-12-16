@@ -1,0 +1,34 @@
+module Anthropic
+  module Models
+    class BetaManagedAgentsAgentToolset20260401 = Beta::BetaManagedAgentsAgentToolset20260401
+
+    module Beta
+      type beta_managed_agents_agent_toolset20260401 =
+        {
+          configs: ::Array[Anthropic::Models::Beta::beta_managed_agents_agent_tool_config],
+          default_config: Anthropic::Beta::BetaManagedAgentsAgentToolsetDefaultConfig,
+          type: :agent_toolset_20260401
+        }
+
+      class BetaManagedAgentsAgentToolset20260401 < Anthropic::Internal::Type::BaseModel
+        attr_accessor configs: ::Array[Anthropic::Models::Beta::beta_managed_agents_agent_tool_config]
+
+        attr_accessor default_config: Anthropic::Beta::BetaManagedAgentsAgentToolsetDefaultConfig
+
+        attr_accessor type: :agent_toolset_20260401
+
+        def initialize: (
+          configs: ::Array[Anthropic::Models::Beta::beta_managed_agents_agent_tool_config],
+          default_config: Anthropic::Beta::BetaManagedAgentsAgentToolsetDefaultConfig,
+          ?type: :agent_toolset_20260401
+        ) -> void
+
+        def to_hash: -> {
+          configs: ::Array[Anthropic::Models::Beta::beta_managed_agents_agent_tool_config],
+          default_config: Anthropic::Beta::BetaManagedAgentsAgentToolsetDefaultConfig,
+          type: :agent_toolset_20260401
+        }
+      end
+    end
+  end
+end

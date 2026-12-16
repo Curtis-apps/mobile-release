@@ -1,0 +1,19 @@
+current directory: /private/tmp/claude-501/-Users-pablo-Projects-CurtisCore/735f82d7-d711-49c4-b539-dfae9e650602/scratchpad/mr-fix/vendor-bundle/ruby/4.0.0/gems/nkf-0.3.0/ext/nkf
+/opt/homebrew/opt/ruby/bin/ruby extconf.rb
+creating Makefile
+
+current directory: /private/tmp/claude-501/-Users-pablo-Projects-CurtisCore/735f82d7-d711-49c4-b539-dfae9e650602/scratchpad/mr-fix/vendor-bundle/ruby/4.0.0/gems/nkf-0.3.0/ext/nkf
+make DESTDIR\= sitearchdir\=./.gem.20261216-20073-c25p0f sitelibdir\=./.gem.20261216-20073-c25p0f clean
+
+current directory: /private/tmp/claude-501/-Users-pablo-Projects-CurtisCore/735f82d7-d711-49c4-b539-dfae9e650602/scratchpad/mr-fix/vendor-bundle/ruby/4.0.0/gems/nkf-0.3.0/ext/nkf
+make DESTDIR\= sitearchdir\=./.gem.20261216-20073-c25p0f sitelibdir\=./.gem.20261216-20073-c25p0f
+compiling nkf.c
+linking shared-object nkf.bundle
+ld: warning: search path '/opt/homebrew/Cellar/openssl@4/4.0.3/lib' not found
+
+current directory: /private/tmp/claude-501/-Users-pablo-Projects-CurtisCore/735f82d7-d711-49c4-b539-dfae9e650602/scratchpad/mr-fix/vendor-bundle/ruby/4.0.0/gems/nkf-0.3.0/ext/nkf
+make DESTDIR\= sitearchdir\=./.gem.20261216-20073-c25p0f sitelibdir\=./.gem.20261216-20073-c25p0f install
+/usr/bin/install -c -m 0755 nkf.bundle ./.gem.20261216-20073-c25p0f
+
+current directory: /private/tmp/claude-501/-Users-pablo-Projects-CurtisCore/735f82d7-d711-49c4-b539-dfae9e650602/scratchpad/mr-fix/vendor-bundle/ruby/4.0.0/gems/nkf-0.3.0/ext/nkf
+make DESTDIR\= sitearchdir\=./.gem.20261216-20073-c25p0f sitelibdir\=./.gem.20261216-20073-c25p0f clean

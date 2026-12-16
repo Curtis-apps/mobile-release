@@ -1,0 +1,35 @@
+# frozen_string_literal: true
+
+module Anthropic
+  module Models
+    module Beta
+      class BetaManagedAgentsAdvisorParams < Anthropic::Internal::Type::BaseModel
+        # @!attribute model
+        #   A Claude model id. The model must be permitted as an advisor for this agent's
+        #   model.
+        #
+        #   @return [String]
+        required :model, String
+
+        # @!attribute type
+        #
+        #   @return [Symbol, :advisor]
+        required :type, const: :advisor
+
+        # @!method initialize(model:, type: :advisor)
+        #   Platform advisor roster entry: a model the session's primary thread may consult
+        #   mid-turn. At most one per roster; the entry occupies the roster name
+        #   `anthropic.advisor`.
+        #
+        #   Some parameter documentations has been truncated, see
+        #   {Anthropic::Models::Beta::BetaManagedAgentsAdvisorParams} for more details.
+        #
+        #   @param model [String] A Claude model id.
+        #
+        #   @param type [Symbol, :advisor]
+      end
+    end
+
+    BetaManagedAgentsAdvisorParams = Beta::BetaManagedAgentsAdvisorParams
+  end
+end

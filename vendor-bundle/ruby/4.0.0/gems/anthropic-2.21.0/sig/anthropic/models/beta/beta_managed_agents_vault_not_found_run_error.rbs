@@ -1,0 +1,9 @@
+module Anthropic
+  module Models
+    class BetaManagedAgentsVaultNotFoundRunError = Beta::BetaManagedAgentsVaultNotFoundRunError
+
+    module Beta
+      class BetaManagedAgentsVaultNotFoundRunError = Anthropic::Models::Beta::BetaManagedAgentsVaultNotFoundRunErrorObject
+    end
+  end
+end

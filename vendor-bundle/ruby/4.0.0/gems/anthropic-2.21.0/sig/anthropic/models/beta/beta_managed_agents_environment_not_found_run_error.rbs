@@ -1,0 +1,9 @@
+module Anthropic
+  module Models
+    class BetaManagedAgentsEnvironmentNotFoundRunError = Beta::BetaManagedAgentsEnvironmentNotFoundRunError
+
+    module Beta
+      class BetaManagedAgentsEnvironmentNotFoundRunError = Anthropic::Models::Beta::BetaManagedAgentsEnvironmentNotFoundRunErrorObject
+    end
+  end
+end

@@ -1,0 +1,9 @@
+module Anthropic
+  module Models
+    module Beta
+      module Sessions
+        class BetaManagedAgentsBillingError = Anthropic::Models::Beta::Sessions::BetaManagedAgentsBillingErrorObject
+      end
+    end
+  end
+end

@@ -1,0 +1,39 @@
+module Anthropic
+  module Models
+    module Beta
+      module Vaults
+        type beta_managed_agents_mcpo_auth_update_params =
+          {
+            type: :mcp_oauth,
+            access_token: String?,
+            expires_at: Time?,
+            refresh: Anthropic::Beta::Vaults::BetaManagedAgentsMCPOAuthRefreshUpdateParams?
+          }
+
+        class BetaManagedAgentsMCPOAuthUpdateParams < Anthropic::Internal::Type::BaseModel
+          attr_accessor type: :mcp_oauth
+
+          attr_accessor access_token: String?
+
+          attr_accessor expires_at: Time?
+
+          attr_accessor refresh: Anthropic::Beta::Vaults::BetaManagedAgentsMCPOAuthRefreshUpdateParams?
+
+          def initialize: (
+            ?access_token: String?,
+            ?expires_at: Time?,
+            ?refresh: Anthropic::Beta::Vaults::BetaManagedAgentsMCPOAuthRefreshUpdateParams?,
+            ?type: :mcp_oauth
+          ) -> void
+
+          def to_hash: -> {
+            type: :mcp_oauth,
+            access_token: String?,
+            expires_at: Time?,
+            refresh: Anthropic::Beta::Vaults::BetaManagedAgentsMCPOAuthRefreshUpdateParams?
+          }
+        end
+      end
+    end
+  end
+end

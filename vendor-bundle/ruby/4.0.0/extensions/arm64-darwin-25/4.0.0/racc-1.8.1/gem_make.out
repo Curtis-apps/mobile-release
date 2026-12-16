@@ -1,0 +1,19 @@
+current directory: /private/tmp/claude-501/-Users-pablo-Projects-CurtisCore/735f82d7-d711-49c4-b539-dfae9e650602/scratchpad/mr-fix/vendor-bundle/ruby/4.0.0/gems/racc-1.8.1/ext/racc/cparse
+/opt/homebrew/opt/ruby/bin/ruby extconf.rb
+creating Makefile
+
+current directory: /private/tmp/claude-501/-Users-pablo-Projects-CurtisCore/735f82d7-d711-49c4-b539-dfae9e650602/scratchpad/mr-fix/vendor-bundle/ruby/4.0.0/gems/racc-1.8.1/ext/racc/cparse
+make -j3 DESTDIR\= sitearchdir\=./.gem.20261216-20073-lnk4qo sitelibdir\=./.gem.20261216-20073-lnk4qo clean
+
+current directory: /private/tmp/claude-501/-Users-pablo-Projects-CurtisCore/735f82d7-d711-49c4-b539-dfae9e650602/scratchpad/mr-fix/vendor-bundle/ruby/4.0.0/gems/racc-1.8.1/ext/racc/cparse
+make -j3 DESTDIR\= sitearchdir\=./.gem.20261216-20073-lnk4qo sitelibdir\=./.gem.20261216-20073-lnk4qo
+compiling cparse.c
+linking shared-object racc/cparse.bundle
+ld: warning: search path '/opt/homebrew/Cellar/openssl@4/4.0.3/lib' not found
+
+current directory: /private/tmp/claude-501/-Users-pablo-Projects-CurtisCore/735f82d7-d711-49c4-b539-dfae9e650602/scratchpad/mr-fix/vendor-bundle/ruby/4.0.0/gems/racc-1.8.1/ext/racc/cparse
+make -j3 DESTDIR\= sitearchdir\=./.gem.20261216-20073-lnk4qo sitelibdir\=./.gem.20261216-20073-lnk4qo install
+/usr/bin/install -c -m 0755 cparse.bundle ./.gem.20261216-20073-lnk4qo/racc
+
+current directory: /private/tmp/claude-501/-Users-pablo-Projects-CurtisCore/735f82d7-d711-49c4-b539-dfae9e650602/scratchpad/mr-fix/vendor-bundle/ruby/4.0.0/gems/racc-1.8.1/ext/racc/cparse
+make DESTDIR\= sitearchdir\=./.gem.20261216-20073-lnk4qo sitelibdir\=./.gem.20261216-20073-lnk4qo clean

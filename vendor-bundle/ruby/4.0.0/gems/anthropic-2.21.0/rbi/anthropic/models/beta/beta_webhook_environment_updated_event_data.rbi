@@ -1,0 +1,74 @@
+# typed: strong
+
+module Anthropic
+  module Models
+    BetaWebhookEnvironmentUpdatedEventData =
+      Beta::BetaWebhookEnvironmentUpdatedEventData
+
+    module Beta
+      class BetaWebhookEnvironmentUpdatedEventData < Anthropic::Internal::Type::BaseModel
+        OrHash =
+          T.type_alias do
+            T.any(
+              Anthropic::Beta::BetaWebhookEnvironmentUpdatedEventData,
+              Anthropic::Internal::AnyHash
+            )
+          end
+
+        # @deprecated Use the field named for the event's resource instead, such as `session_id` on a
+        # session event.
+        #
+        # ID of the resource named by the prefix of `type`.
+        sig { returns(String) }
+        attr_accessor :id
+
+        # ID of the environment that triggered the event.
+        sig { returns(String) }
+        attr_accessor :environment_id
+
+        sig { returns(String) }
+        attr_accessor :organization_id
+
+        sig { returns(Symbol) }
+        attr_accessor :type
+
+        sig { returns(String) }
+        attr_accessor :workspace_id
+
+        sig do
+          params(
+            id: String,
+            environment_id: String,
+            organization_id: String,
+            workspace_id: String,
+            type: Symbol
+          ).returns(T.attached_class)
+        end
+        def self.new(
+          # ID of the resource named by the prefix of `type`.
+          id:,
+          # ID of the environment that triggered the event.
+          environment_id:,
+          organization_id:,
+          workspace_id:,
+          type: :"environment.updated"
+        )
+        end
+
+        sig do
+          override.returns(
+            {
+              id: String,
+              environment_id: String,
+              organization_id: String,
+              type: Symbol,
+              workspace_id: String
+            }
+          )
+        end
+        def to_hash
+        end
+      end
+    end
+  end
+end

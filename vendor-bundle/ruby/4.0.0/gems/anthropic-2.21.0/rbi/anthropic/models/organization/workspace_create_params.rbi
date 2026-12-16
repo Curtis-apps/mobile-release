@@ -1,0 +1,138 @@
+# typed: strong
+
+module Anthropic
+  module Models
+    module Organization
+      class WorkspaceCreateParams < Anthropic::Internal::Type::BaseModel
+        extend Anthropic::Internal::Type::RequestParameters::Converter
+        include Anthropic::Internal::Type::RequestParameters
+
+        OrHash =
+          T.type_alias do
+            T.any(
+              Anthropic::Organization::WorkspaceCreateParams,
+              Anthropic::Internal::AnyHash
+            )
+          end
+
+        # Name of the Workspace.
+        sig { returns(String) }
+        attr_accessor :name
+
+        # Data residency configuration for the workspace. If omitted, defaults to
+        # `workspace_geo: "us"`, `allowed_inference_geos: "unrestricted"`, and
+        # `default_inference_geo: "global"`.
+        sig do
+          returns(T.nilable(Anthropic::Organization::DataResidencyCreateConfig))
+        end
+        attr_reader :data_residency
+
+        sig do
+          params(
+            data_residency:
+              T.nilable(
+                Anthropic::Organization::DataResidencyCreateConfig::OrHash
+              )
+          ).void
+        end
+        attr_writer :data_residency
+
+        # Hex color code representing the Workspace in the Anthropic Console.
+        sig { returns(T.nilable(String)) }
+        attr_accessor :display_color
+
+        # ID of the customer-managed encryption key (CMEK) configuration to use for this
+        # Workspace. Setting this field requires CMEK to be enabled for your organization.
+        # When set, data stored for this Workspace is encrypted with the referenced key.
+        # Create key configurations with the External Keys API. On Claude Platform on AWS
+        # the value for an AWS KMS key is the key's ARN, and your organization's own key
+        # must be a single-Region key in the same Region as the Workspace. If that key is
+        # outside the Workspace's AWS account, it can be attached only by updating an
+        # active Workspace. On that platform the key is validated against this Workspace
+        # when it is attached, so a key-policy problem is reported as an error on this
+        # request. This field is write-once: once a key is attached to a Workspace it
+        # cannot be detached or replaced. To rotate key material, rotate the underlying
+        # key on your cloud KMS; the `external_key_id` stays the same.
+        sig { returns(T.nilable(String)) }
+        attr_accessor :external_key_id
+
+        # User-defined tags as string key-value pairs. Keys may not begin with
+        # `anthropic`.
+        sig { returns(T.nilable(T::Hash[Symbol, String])) }
+        attr_accessor :tags
+
+        # ID of a user profile to attach to the Workspace. Every inference request through
+        # the Workspace must then name this user profile; the API rejects a request that
+        # names none or a different one. The user profile can't be replaced or removed
+        # later, and it can't be deleted until every Workspace that has it is archived.
+        sig { returns(T.nilable(String)) }
+        attr_accessor :user_profile_id
+
+        sig do
+          params(
+            name: String,
+            data_residency:
+              T.nilable(
+                Anthropic::Organization::DataResidencyCreateConfig::OrHash
+              ),
+            display_color: T.nilable(String),
+            external_key_id: T.nilable(String),
+            tags: T.nilable(T::Hash[Symbol, String]),
+            user_profile_id: T.nilable(String),
+            request_options: Anthropic::RequestOptions::OrHash
+          ).returns(T.attached_class)
+        end
+        def self.new(
+          # Name of the Workspace.
+          name:,
+          # Data residency configuration for the workspace. If omitted, defaults to
+          # `workspace_geo: "us"`, `allowed_inference_geos: "unrestricted"`, and
+          # `default_inference_geo: "global"`.
+          data_residency: nil,
+          # Hex color code representing the Workspace in the Anthropic Console.
+          display_color: nil,
+          # ID of the customer-managed encryption key (CMEK) configuration to use for this
+          # Workspace. Setting this field requires CMEK to be enabled for your organization.
+          # When set, data stored for this Workspace is encrypted with the referenced key.
+          # Create key configurations with the External Keys API. On Claude Platform on AWS
+          # the value for an AWS KMS key is the key's ARN, and your organization's own key
+          # must be a single-Region key in the same Region as the Workspace. If that key is
+          # outside the Workspace's AWS account, it can be attached only by updating an
+          # active Workspace. On that platform the key is validated against this Workspace
+          # when it is attached, so a key-policy problem is reported as an error on this
+          # request. This field is write-once: once a key is attached to a Workspace it
+          # cannot be detached or replaced. To rotate key material, rotate the underlying
+          # key on your cloud KMS; the `external_key_id` stays the same.
+          external_key_id: nil,
+          # User-defined tags as string key-value pairs. Keys may not begin with
+          # `anthropic`.
+          tags: nil,
+          # ID of a user profile to attach to the Workspace. Every inference request through
+          # the Workspace must then name this user profile; the API rejects a request that
+          # names none or a different one. The user profile can't be replaced or removed
+          # later, and it can't be deleted until every Workspace that has it is archived.
+          user_profile_id: nil,
+          request_options: {}
+        )
+        end
+
+        sig do
+          override.returns(
+            {
+              name: String,
+              data_residency:
+                T.nilable(Anthropic::Organization::DataResidencyCreateConfig),
+              display_color: T.nilable(String),
+              external_key_id: T.nilable(String),
+              tags: T.nilable(T::Hash[Symbol, String]),
+              user_profile_id: T.nilable(String),
+              request_options: Anthropic::RequestOptions
+            }
+          )
+        end
+        def to_hash
+        end
+      end
+    end
+  end
+end

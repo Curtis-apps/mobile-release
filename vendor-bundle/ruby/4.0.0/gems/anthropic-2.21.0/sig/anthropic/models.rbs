@@ -1,0 +1,1239 @@
+module Anthropic
+  module AnthropicBeta = Anthropic::Models::AnthropicBeta
+
+  class APIErrorObject = Anthropic::Models::APIErrorObject
+
+  class APIKeyRequesterUnconfirmedError = Anthropic::Models::APIKeyRequesterUnconfirmedError
+
+  class APIKeyRequesterUnconfirmedErrorDetails = Anthropic::Models::APIKeyRequesterUnconfirmedErrorDetails
+
+  class AssistantMessageParam = Anthropic::Models::AssistantMessageParam
+
+  class AuthenticationError = Anthropic::Models::AuthenticationError
+
+  class AuthenticationErrorObject = Anthropic::Models::AuthenticationErrorObject
+
+  class AvailableToolsLimitExceededError = Anthropic::Models::AvailableToolsLimitExceededError
+
+  class AvailableToolsLimitExceededErrorDetails = Anthropic::Models::AvailableToolsLimitExceededErrorDetails
+
+  class Base64ImageSource = Anthropic::Models::Base64ImageSource
+
+  class Base64PDFSource = Anthropic::Models::Base64PDFSource
+
+  class BashCodeExecutionOutputBlock = Anthropic::Models::BashCodeExecutionOutputBlock
+
+  class BashCodeExecutionOutputBlockParam = Anthropic::Models::BashCodeExecutionOutputBlockParam
+
+  class BashCodeExecutionResultBlock = Anthropic::Models::BashCodeExecutionResultBlock
+
+  class BashCodeExecutionResultBlockParam = Anthropic::Models::BashCodeExecutionResultBlockParam
+
+  class BashCodeExecutionToolResultBlock = Anthropic::Models::BashCodeExecutionToolResultBlock
+
+  class BashCodeExecutionToolResultBlockParam = Anthropic::Models::BashCodeExecutionToolResultBlockParam
+
+  class BashCodeExecutionToolResultError = Anthropic::Models::BashCodeExecutionToolResultError
+
+  module BashCodeExecutionToolResultErrorCode = Anthropic::Models::BashCodeExecutionToolResultErrorCode
+
+  class BashCodeExecutionToolResultErrorObject = Anthropic::Models::BashCodeExecutionToolResultErrorObject
+
+  class BashCodeExecutionToolResultErrorParam = Anthropic::Models::BashCodeExecutionToolResultErrorParam
+
+  module Beta = Anthropic::Models::Beta
+
+  class BetaAPIError = Anthropic::Models::BetaAPIError
+
+  class BetaAPIErrorObject = Anthropic::Models::BetaAPIErrorObject
+
+  class BetaAuthenticationError = Anthropic::Models::BetaAuthenticationError
+
+  class BetaAuthenticationErrorObject = Anthropic::Models::BetaAuthenticationErrorObject
+
+  class BetaBillingError = Anthropic::Models::BetaBillingError
+
+  class BetaBillingErrorObject = Anthropic::Models::BetaBillingErrorObject
+
+  class BetaCMEKNotApprovedError = Anthropic::Models::BetaCMEKNotApprovedError
+
+  class BetaCMEKNotApprovedErrorDetails = Anthropic::Models::BetaCMEKNotApprovedErrorDetails
+
+  class BetaCMEKNotRuledOutError = Anthropic::Models::BetaCMEKNotRuledOutError
+
+  class BetaCMEKNotRuledOutErrorDetails = Anthropic::Models::BetaCMEKNotRuledOutErrorDetails
+
+  class BetaCMEKOperationUnsupportedError = Anthropic::Models::BetaCMEKOperationUnsupportedError
+
+  class BetaCMEKOperationUnsupportedErrorDetails = Anthropic::Models::BetaCMEKOperationUnsupportedErrorDetails
+
+  module BetaCurrency = Anthropic::Models::BetaCurrency
+
+  module BetaError = Anthropic::Models::BetaError
+
+  module BetaErrorObject = Anthropic::Models::BetaErrorObject
+
+  class BetaErrorResponse = Anthropic::Models::BetaErrorResponse
+
+  class BetaExternalKeyNotFoundError = Anthropic::Models::BetaExternalKeyNotFoundError
+
+  class BetaExternalKeyNotFoundErrorDetails = Anthropic::Models::BetaExternalKeyNotFoundErrorDetails
+
+  class BetaExternalKeyProviderMismatchError = Anthropic::Models::BetaExternalKeyProviderMismatchError
+
+  class BetaExternalKeyProviderMismatchErrorDetails = Anthropic::Models::BetaExternalKeyProviderMismatchErrorDetails
+
+  class BetaGatewayTimeoutError = Anthropic::Models::BetaGatewayTimeoutError
+
+  class BetaGatewayTimeoutErrorObject = Anthropic::Models::BetaGatewayTimeoutErrorObject
+
+  class BetaGCPProjectControlledByAnotherOrganizationError = Anthropic::Models::BetaGCPProjectControlledByAnotherOrganizationError
+
+  class BetaGCPProjectControlledByAnotherOrganizationErrorDetails = Anthropic::Models::BetaGCPProjectControlledByAnotherOrganizationErrorDetails
+
+  class BetaGCPProjectNotVerifiedError = Anthropic::Models::BetaGCPProjectNotVerifiedError
+
+  class BetaGCPProjectNotVerifiedErrorDetails = Anthropic::Models::BetaGCPProjectNotVerifiedErrorDetails
+
+  class BetaInvalidRequestError = Anthropic::Models::BetaInvalidRequestError
+
+  class BetaInvalidRequestErrorObject = Anthropic::Models::BetaInvalidRequestErrorObject
+
+  class BetaIPNotInAllowedRangeError = Anthropic::Models::BetaIPNotInAllowedRangeError
+
+  class BetaIPNotInAllowedRangeErrorDetails = Anthropic::Models::BetaIPNotInAllowedRangeErrorDetails
+
+  class BetaMCPServerNameInvalidError = Anthropic::Models::BetaMCPServerNameInvalidError
+
+  class BetaMCPServerNameInvalidErrorDetails = Anthropic::Models::BetaMCPServerNameInvalidErrorDetails
+
+  class BetaMonetaryAmount = Anthropic::Models::BetaMonetaryAmount
+
+  class BetaNotFoundError = Anthropic::Models::BetaNotFoundError
+
+  class BetaNotFoundErrorObject = Anthropic::Models::BetaNotFoundErrorObject
+
+  class BetaOrganizationNotEnrolledInBetaError = Anthropic::Models::BetaOrganizationNotEnrolledInBetaError
+
+  class BetaOrganizationNotEnrolledInBetaErrorDetails = Anthropic::Models::BetaOrganizationNotEnrolledInBetaErrorDetails
+
+  class BetaOverloadedError = Anthropic::Models::BetaOverloadedError
+
+  class BetaOverloadedErrorObject = Anthropic::Models::BetaOverloadedErrorObject
+
+  class BetaPermissionError = Anthropic::Models::BetaPermissionError
+
+  class BetaPermissionErrorObject = Anthropic::Models::BetaPermissionErrorObject
+
+  class BetaRateLimitError = Anthropic::Models::BetaRateLimitError
+
+  class BetaRateLimitErrorObject = Anthropic::Models::BetaRateLimitErrorObject
+
+  class BetaRegionNotSupportedError = Anthropic::Models::BetaRegionNotSupportedError
+
+  class BetaRegionNotSupportedErrorDetails = Anthropic::Models::BetaRegionNotSupportedErrorDetails
+
+  class BetaRemoteSessionsNotEnabledError = Anthropic::Models::BetaRemoteSessionsNotEnabledError
+
+  class BetaRemoteSessionsNotEnabledErrorDetails = Anthropic::Models::BetaRemoteSessionsNotEnabledErrorDetails
+
+  class BetaRequestBodyTimeoutError = Anthropic::Models::BetaRequestBodyTimeoutError
+
+  class BetaRequestBodyTimeoutErrorDetails = Anthropic::Models::BetaRequestBodyTimeoutErrorDetails
+
+  class BetaStorageInUseError = Anthropic::Models::BetaStorageInUseError
+
+  class BetaStorageInUseErrorDetails = Anthropic::Models::BetaStorageInUseErrorDetails
+
+  class BetaStorageNotApprovedError = Anthropic::Models::BetaStorageNotApprovedError
+
+  class BetaStorageNotApprovedErrorDetails = Anthropic::Models::BetaStorageNotApprovedErrorDetails
+
+  class BillingError = Anthropic::Models::BillingError
+
+  class BillingErrorObject = Anthropic::Models::BillingErrorObject
+
+  module BrowserClickTarget = Anthropic::Models::BrowserClickTarget
+
+  class BrowserCloseTabConfig = Anthropic::Models::BrowserCloseTabConfig
+
+  class BrowserCloseTabInput = Anthropic::Models::BrowserCloseTabInput
+
+  class BrowserCloseTabToolUseBlock = Anthropic::Models::BrowserCloseTabToolUseBlock
+
+  class BrowserCoordinateTarget = Anthropic::Models::BrowserCoordinateTarget
+
+  class BrowserDoubleClickConfig = Anthropic::Models::BrowserDoubleClickConfig
+
+  class BrowserDoubleClickInput = Anthropic::Models::BrowserDoubleClickInput
+
+  class BrowserDoubleClickToolUseBlock = Anthropic::Models::BrowserDoubleClickToolUseBlock
+
+  class BrowserFileUploadConfig = Anthropic::Models::BrowserFileUploadConfig
+
+  class BrowserFileUploadInput = Anthropic::Models::BrowserFileUploadInput
+
+  class BrowserFileUploadToolUseBlock = Anthropic::Models::BrowserFileUploadToolUseBlock
+
+  class BrowserFindConfig = Anthropic::Models::BrowserFindConfig
+
+  class BrowserFindInput = Anthropic::Models::BrowserFindInput
+
+  class BrowserFindToolUseBlock = Anthropic::Models::BrowserFindToolUseBlock
+
+  class BrowserFormInputConfig = Anthropic::Models::BrowserFormInputConfig
+
+  class BrowserFormInputInput = Anthropic::Models::BrowserFormInputInput
+
+  class BrowserFormInputToolUseBlock = Anthropic::Models::BrowserFormInputToolUseBlock
+
+  module BrowserFormInputValue = Anthropic::Models::BrowserFormInputValue
+
+  class BrowserGetPageTextConfig = Anthropic::Models::BrowserGetPageTextConfig
+
+  class BrowserGetPageTextInput = Anthropic::Models::BrowserGetPageTextInput
+
+  class BrowserGetPageTextToolUseBlock = Anthropic::Models::BrowserGetPageTextToolUseBlock
+
+  class BrowserHoldKeyConfig = Anthropic::Models::BrowserHoldKeyConfig
+
+  class BrowserHoldKeyInput = Anthropic::Models::BrowserHoldKeyInput
+
+  class BrowserHoldKeyToolUseBlock = Anthropic::Models::BrowserHoldKeyToolUseBlock
+
+  class BrowserHoverConfig = Anthropic::Models::BrowserHoverConfig
+
+  class BrowserHoverInput = Anthropic::Models::BrowserHoverInput
+
+  class BrowserHoverToolUseBlock = Anthropic::Models::BrowserHoverToolUseBlock
+
+  class BrowserJavascriptExecConfig = Anthropic::Models::BrowserJavascriptExecConfig
+
+  class BrowserJavascriptExecInput = Anthropic::Models::BrowserJavascriptExecInput
+
+  class BrowserJavascriptExecToolUseBlock = Anthropic::Models::BrowserJavascriptExecToolUseBlock
+
+  class BrowserKeyConfig = Anthropic::Models::BrowserKeyConfig
+
+  class BrowserKeyInput = Anthropic::Models::BrowserKeyInput
+
+  class BrowserKeyToolUseBlock = Anthropic::Models::BrowserKeyToolUseBlock
+
+  class BrowserLeftClickConfig = Anthropic::Models::BrowserLeftClickConfig
+
+  class BrowserLeftClickDragConfig = Anthropic::Models::BrowserLeftClickDragConfig
+
+  class BrowserLeftClickDragInput = Anthropic::Models::BrowserLeftClickDragInput
+
+  class BrowserLeftClickDragToolUseBlock = Anthropic::Models::BrowserLeftClickDragToolUseBlock
+
+  class BrowserLeftClickInput = Anthropic::Models::BrowserLeftClickInput
+
+  class BrowserLeftClickToolUseBlock = Anthropic::Models::BrowserLeftClickToolUseBlock
+
+  class BrowserLeftMouseDownConfig = Anthropic::Models::BrowserLeftMouseDownConfig
+
+  class BrowserLeftMouseDownInput = Anthropic::Models::BrowserLeftMouseDownInput
+
+  class BrowserLeftMouseDownToolUseBlock = Anthropic::Models::BrowserLeftMouseDownToolUseBlock
+
+  class BrowserLeftMouseUpConfig = Anthropic::Models::BrowserLeftMouseUpConfig
+
+  class BrowserLeftMouseUpInput = Anthropic::Models::BrowserLeftMouseUpInput
+
+  class BrowserLeftMouseUpToolUseBlock = Anthropic::Models::BrowserLeftMouseUpToolUseBlock
+
+  class BrowserListTabsConfig = Anthropic::Models::BrowserListTabsConfig
+
+  class BrowserListTabsInput = Anthropic::Models::BrowserListTabsInput
+
+  class BrowserListTabsToolUseBlock = Anthropic::Models::BrowserListTabsToolUseBlock
+
+  class BrowserMiddleClickConfig = Anthropic::Models::BrowserMiddleClickConfig
+
+  class BrowserMiddleClickInput = Anthropic::Models::BrowserMiddleClickInput
+
+  class BrowserMiddleClickToolUseBlock = Anthropic::Models::BrowserMiddleClickToolUseBlock
+
+  class BrowserMouseMoveConfig = Anthropic::Models::BrowserMouseMoveConfig
+
+  class BrowserMouseMoveInput = Anthropic::Models::BrowserMouseMoveInput
+
+  class BrowserMouseMoveToolUseBlock = Anthropic::Models::BrowserMouseMoveToolUseBlock
+
+  class BrowserNavigateConfig = Anthropic::Models::BrowserNavigateConfig
+
+  class BrowserNavigateInput = Anthropic::Models::BrowserNavigateInput
+
+  class BrowserNavigateToolUseBlock = Anthropic::Models::BrowserNavigateToolUseBlock
+
+  class BrowserNewTabConfig = Anthropic::Models::BrowserNewTabConfig
+
+  class BrowserNewTabInput = Anthropic::Models::BrowserNewTabInput
+
+  class BrowserNewTabToolUseBlock = Anthropic::Models::BrowserNewTabToolUseBlock
+
+  class BrowserReadConsoleConfig = Anthropic::Models::BrowserReadConsoleConfig
+
+  class BrowserReadConsoleInput = Anthropic::Models::BrowserReadConsoleInput
+
+  class BrowserReadConsoleToolUseBlock = Anthropic::Models::BrowserReadConsoleToolUseBlock
+
+  class BrowserReadNetworkConfig = Anthropic::Models::BrowserReadNetworkConfig
+
+  class BrowserReadNetworkInput = Anthropic::Models::BrowserReadNetworkInput
+
+  class BrowserReadNetworkToolUseBlock = Anthropic::Models::BrowserReadNetworkToolUseBlock
+
+  class BrowserReadPageConfig = Anthropic::Models::BrowserReadPageConfig
+
+  module BrowserReadPageFilter = Anthropic::Models::BrowserReadPageFilter
+
+  class BrowserReadPageInput = Anthropic::Models::BrowserReadPageInput
+
+  class BrowserReadPageToolUseBlock = Anthropic::Models::BrowserReadPageToolUseBlock
+
+  class BrowserRefTarget = Anthropic::Models::BrowserRefTarget
+
+  class BrowserRightClickConfig = Anthropic::Models::BrowserRightClickConfig
+
+  class BrowserRightClickInput = Anthropic::Models::BrowserRightClickInput
+
+  class BrowserRightClickToolUseBlock = Anthropic::Models::BrowserRightClickToolUseBlock
+
+  class BrowserScreenshotConfig = Anthropic::Models::BrowserScreenshotConfig
+
+  class BrowserScreenshotInput = Anthropic::Models::BrowserScreenshotInput
+
+  class BrowserScreenshotToolUseBlock = Anthropic::Models::BrowserScreenshotToolUseBlock
+
+  class BrowserScrollConfig = Anthropic::Models::BrowserScrollConfig
+
+  module BrowserScrollDirection = Anthropic::Models::BrowserScrollDirection
+
+  class BrowserScrollInput = Anthropic::Models::BrowserScrollInput
+
+  class BrowserScrollToConfig = Anthropic::Models::BrowserScrollToConfig
+
+  class BrowserScrollToInput = Anthropic::Models::BrowserScrollToInput
+
+  class BrowserScrollToolUseBlock = Anthropic::Models::BrowserScrollToolUseBlock
+
+  class BrowserScrollToToolUseBlock = Anthropic::Models::BrowserScrollToToolUseBlock
+
+  class BrowserStateBlockParam = Anthropic::Models::BrowserStateBlockParam
+
+  module BrowserStateChange = Anthropic::Models::BrowserStateChange
+
+  class BrowserStateChangeDownloadCompleted = Anthropic::Models::BrowserStateChangeDownloadCompleted
+
+  class BrowserStateChangeDownloadFailed = Anthropic::Models::BrowserStateChangeDownloadFailed
+
+  class BrowserStateChangeDownloadStarted = Anthropic::Models::BrowserStateChangeDownloadStarted
+
+  class BrowserStateChangeTabOpened = Anthropic::Models::BrowserStateChangeTabOpened
+
+  class BrowserStateTabEntry = Anthropic::Models::BrowserStateTabEntry
+
+  class BrowserSwitchTabConfig = Anthropic::Models::BrowserSwitchTabConfig
+
+  class BrowserSwitchTabInput = Anthropic::Models::BrowserSwitchTabInput
+
+  class BrowserSwitchTabToolUseBlock = Anthropic::Models::BrowserSwitchTabToolUseBlock
+
+  class BrowserToolset20260801 = Anthropic::Models::BrowserToolset20260801
+
+  class BrowserToolsetConfigs = Anthropic::Models::BrowserToolsetConfigs
+
+  module BrowserToolUseBlock = Anthropic::Models::BrowserToolUseBlock
+
+  class BrowserTripleClickConfig = Anthropic::Models::BrowserTripleClickConfig
+
+  class BrowserTripleClickInput = Anthropic::Models::BrowserTripleClickInput
+
+  class BrowserTripleClickToolUseBlock = Anthropic::Models::BrowserTripleClickToolUseBlock
+
+  class BrowserTypeConfig = Anthropic::Models::BrowserTypeConfig
+
+  class BrowserTypeInput = Anthropic::Models::BrowserTypeInput
+
+  class BrowserTypeToolUseBlock = Anthropic::Models::BrowserTypeToolUseBlock
+
+  class BrowserWaitConfig = Anthropic::Models::BrowserWaitConfig
+
+  class BrowserWaitInput = Anthropic::Models::BrowserWaitInput
+
+  class BrowserWaitToolUseBlock = Anthropic::Models::BrowserWaitToolUseBlock
+
+  class BrowserZoomConfig = Anthropic::Models::BrowserZoomConfig
+
+  class BrowserZoomInput = Anthropic::Models::BrowserZoomInput
+
+  class BrowserZoomToolUseBlock = Anthropic::Models::BrowserZoomToolUseBlock
+
+  class CacheControlEphemeral = Anthropic::Models::CacheControlEphemeral
+
+  class CacheCreation = Anthropic::Models::CacheCreation
+
+  class CacheMissMessagesChanged = Anthropic::Models::CacheMissMessagesChanged
+
+  class CacheMissModelChanged = Anthropic::Models::CacheMissModelChanged
+
+  class CacheMissPreviousMessageNotFound = Anthropic::Models::CacheMissPreviousMessageNotFound
+
+  module CacheMissReason = Anthropic::Models::CacheMissReason
+
+  class CacheMissSystemChanged = Anthropic::Models::CacheMissSystemChanged
+
+  class CacheMissToolsChanged = Anthropic::Models::CacheMissToolsChanged
+
+  class CacheMissUnavailable = Anthropic::Models::CacheMissUnavailable
+
+  class CapabilitySupport = Anthropic::Models::CapabilitySupport
+
+  class ChangeOutcomeUnknownError = Anthropic::Models::ChangeOutcomeUnknownError
+
+  class ChangeOutcomeUnknownErrorDetails = Anthropic::Models::ChangeOutcomeUnknownErrorDetails
+
+  class CitationCharLocation = Anthropic::Models::CitationCharLocation
+
+  class CitationCharLocationParam = Anthropic::Models::CitationCharLocationParam
+
+  class CitationContentBlockLocation = Anthropic::Models::CitationContentBlockLocation
+
+  class CitationContentBlockLocationParam = Anthropic::Models::CitationContentBlockLocationParam
+
+  class CitationPageLocation = Anthropic::Models::CitationPageLocation
+
+  class CitationPageLocationParam = Anthropic::Models::CitationPageLocationParam
+
+  class CitationsConfig = Anthropic::Models::CitationsConfig
+
+  class CitationsConfigParam = Anthropic::Models::CitationsConfigParam
+
+  class CitationsDelta = Anthropic::Models::CitationsDelta
+
+  class CitationSearchResultLocationParam = Anthropic::Models::CitationSearchResultLocationParam
+
+  class CitationsSearchResultLocation = Anthropic::Models::CitationsSearchResultLocation
+
+  class CitationsWebSearchResultLocation = Anthropic::Models::CitationsWebSearchResultLocation
+
+  class CitationWebSearchResultLocationParam = Anthropic::Models::CitationWebSearchResultLocationParam
+
+  class ClaudeCodeKeyCreatorNotMemberError = Anthropic::Models::ClaudeCodeKeyCreatorNotMemberError
+
+  class ClaudeCodeKeyCreatorNotMemberErrorDetails = Anthropic::Models::ClaudeCodeKeyCreatorNotMemberErrorDetails
+
+  class ClaudeCodeVersionTooOldError = Anthropic::Models::ClaudeCodeVersionTooOldError
+
+  class ClaudeCodeVersionTooOldErrorDetails = Anthropic::Models::ClaudeCodeVersionTooOldErrorDetails
+
+  class CMEKContextUnavailableError = Anthropic::Models::CMEKContextUnavailableError
+
+  class CMEKContextUnavailableErrorDetails = Anthropic::Models::CMEKContextUnavailableErrorDetails
+
+  class CMEKKeyDisabledError = Anthropic::Models::CMEKKeyDisabledError
+
+  class CMEKKeyDisabledErrorDetails = Anthropic::Models::CMEKKeyDisabledErrorDetails
+
+  class CMEKKeyNetworkBlockedError = Anthropic::Models::CMEKKeyNetworkBlockedError
+
+  class CMEKKeyNetworkBlockedErrorDetails = Anthropic::Models::CMEKKeyNetworkBlockedErrorDetails
+
+  class CMEKKeyUnreachableError = Anthropic::Models::CMEKKeyUnreachableError
+
+  class CMEKKeyUnreachableErrorDetails = Anthropic::Models::CMEKKeyUnreachableErrorDetails
+
+  class CodeExecutionOutputBlock = Anthropic::Models::CodeExecutionOutputBlock
+
+  class CodeExecutionOutputBlockParam = Anthropic::Models::CodeExecutionOutputBlockParam
+
+  class CodeExecutionResultBlock = Anthropic::Models::CodeExecutionResultBlock
+
+  class CodeExecutionResultBlockParam = Anthropic::Models::CodeExecutionResultBlockParam
+
+  class CodeExecutionTool20250522 = Anthropic::Models::CodeExecutionTool20250522
+
+  class CodeExecutionTool20250825 = Anthropic::Models::CodeExecutionTool20250825
+
+  class CodeExecutionTool20260120 = Anthropic::Models::CodeExecutionTool20260120
+
+  class CodeExecutionTool20260521 = Anthropic::Models::CodeExecutionTool20260521
+
+  class CodeExecutionToolResultBlock = Anthropic::Models::CodeExecutionToolResultBlock
+
+  module CodeExecutionToolResultBlockContent = Anthropic::Models::CodeExecutionToolResultBlockContent
+
+  class CodeExecutionToolResultBlockParam = Anthropic::Models::CodeExecutionToolResultBlockParam
+
+  module CodeExecutionToolResultBlockParamContent = Anthropic::Models::CodeExecutionToolResultBlockParamContent
+
+  class CodeExecutionToolResultError = Anthropic::Models::CodeExecutionToolResultError
+
+  module CodeExecutionToolResultErrorCode = Anthropic::Models::CodeExecutionToolResultErrorCode
+
+  class CodeExecutionToolResultErrorObject = Anthropic::Models::CodeExecutionToolResultErrorObject
+
+  class CodeExecutionToolResultErrorParam = Anthropic::Models::CodeExecutionToolResultErrorParam
+
+  class CompactionBlockAmbiguousError = Anthropic::Models::CompactionBlockAmbiguousError
+
+  class CompactionBlockAmbiguousErrorDetails = Anthropic::Models::CompactionBlockAmbiguousErrorDetails
+
+  class CompactionBlockMisplacedError = Anthropic::Models::CompactionBlockMisplacedError
+
+  class CompactionBlockMisplacedErrorDetails = Anthropic::Models::CompactionBlockMisplacedErrorDetails
+
+  class CompactionContentMismatchError = Anthropic::Models::CompactionContentMismatchError
+
+  class CompactionContentMismatchErrorDetails = Anthropic::Models::CompactionContentMismatchErrorDetails
+
+  class CompactionIncompleteTurnError = Anthropic::Models::CompactionIncompleteTurnError
+
+  class CompactionIncompleteTurnErrorDetails = Anthropic::Models::CompactionIncompleteTurnErrorDetails
+
+  class CompactionNothingToSummarizeError = Anthropic::Models::CompactionNothingToSummarizeError
+
+  class CompactionNothingToSummarizeErrorDetails = Anthropic::Models::CompactionNothingToSummarizeErrorDetails
+
+  class CompactionSignatureInvalidError = Anthropic::Models::CompactionSignatureInvalidError
+
+  class CompactionSignatureInvalidErrorDetails = Anthropic::Models::CompactionSignatureInvalidErrorDetails
+
+  class CompactionToolChangesMismatchError = Anthropic::Models::CompactionToolChangesMismatchError
+
+  class CompactionToolChangesMismatchErrorDetails = Anthropic::Models::CompactionToolChangesMismatchErrorDetails
+
+  class CompactionTooManyToolReferencesError = Anthropic::Models::CompactionTooManyToolReferencesError
+
+  class CompactionTooManyToolReferencesErrorDetails = Anthropic::Models::CompactionTooManyToolReferencesErrorDetails
+
+  class CompactionUnavailableError = Anthropic::Models::CompactionUnavailableError
+
+  class CompactionUnavailableErrorDetails = Anthropic::Models::CompactionUnavailableErrorDetails
+
+  class ComputerCursorPositionConfig = Anthropic::Models::ComputerCursorPositionConfig
+
+  class ComputerCursorPositionInput = Anthropic::Models::ComputerCursorPositionInput
+
+  class ComputerCursorPositionToolUseBlock = Anthropic::Models::ComputerCursorPositionToolUseBlock
+
+  class ComputerDoubleClickConfig = Anthropic::Models::ComputerDoubleClickConfig
+
+  class ComputerDoubleClickInput = Anthropic::Models::ComputerDoubleClickInput
+
+  class ComputerDoubleClickToolUseBlock = Anthropic::Models::ComputerDoubleClickToolUseBlock
+
+  class ComputerHoldKeyConfig = Anthropic::Models::ComputerHoldKeyConfig
+
+  class ComputerHoldKeyInput = Anthropic::Models::ComputerHoldKeyInput
+
+  class ComputerHoldKeyToolUseBlock = Anthropic::Models::ComputerHoldKeyToolUseBlock
+
+  class ComputerKeyConfig = Anthropic::Models::ComputerKeyConfig
+
+  class ComputerKeyInput = Anthropic::Models::ComputerKeyInput
+
+  class ComputerKeyToolUseBlock = Anthropic::Models::ComputerKeyToolUseBlock
+
+  class ComputerLeftClickConfig = Anthropic::Models::ComputerLeftClickConfig
+
+  class ComputerLeftClickDragConfig = Anthropic::Models::ComputerLeftClickDragConfig
+
+  class ComputerLeftClickDragInput = Anthropic::Models::ComputerLeftClickDragInput
+
+  class ComputerLeftClickDragToolUseBlock = Anthropic::Models::ComputerLeftClickDragToolUseBlock
+
+  class ComputerLeftClickInput = Anthropic::Models::ComputerLeftClickInput
+
+  class ComputerLeftClickToolUseBlock = Anthropic::Models::ComputerLeftClickToolUseBlock
+
+  class ComputerLeftMouseDownConfig = Anthropic::Models::ComputerLeftMouseDownConfig
+
+  class ComputerLeftMouseDownInput = Anthropic::Models::ComputerLeftMouseDownInput
+
+  class ComputerLeftMouseDownToolUseBlock = Anthropic::Models::ComputerLeftMouseDownToolUseBlock
+
+  class ComputerLeftMouseUpConfig = Anthropic::Models::ComputerLeftMouseUpConfig
+
+  class ComputerLeftMouseUpInput = Anthropic::Models::ComputerLeftMouseUpInput
+
+  class ComputerLeftMouseUpToolUseBlock = Anthropic::Models::ComputerLeftMouseUpToolUseBlock
+
+  class ComputerMiddleClickConfig = Anthropic::Models::ComputerMiddleClickConfig
+
+  class ComputerMiddleClickInput = Anthropic::Models::ComputerMiddleClickInput
+
+  class ComputerMiddleClickToolUseBlock = Anthropic::Models::ComputerMiddleClickToolUseBlock
+
+  class ComputerMouseMoveConfig = Anthropic::Models::ComputerMouseMoveConfig
+
+  class ComputerMouseMoveInput = Anthropic::Models::ComputerMouseMoveInput
+
+  class ComputerMouseMoveToolUseBlock = Anthropic::Models::ComputerMouseMoveToolUseBlock
+
+  class ComputerRightClickConfig = Anthropic::Models::ComputerRightClickConfig
+
+  class ComputerRightClickInput = Anthropic::Models::ComputerRightClickInput
+
+  class ComputerRightClickToolUseBlock = Anthropic::Models::ComputerRightClickToolUseBlock
+
+  class ComputerScreenshotConfig = Anthropic::Models::ComputerScreenshotConfig
+
+  class ComputerScreenshotInput = Anthropic::Models::ComputerScreenshotInput
+
+  class ComputerScreenshotToolUseBlock = Anthropic::Models::ComputerScreenshotToolUseBlock
+
+  class ComputerScrollConfig = Anthropic::Models::ComputerScrollConfig
+
+  module ComputerScrollDirection = Anthropic::Models::ComputerScrollDirection
+
+  class ComputerScrollInput = Anthropic::Models::ComputerScrollInput
+
+  class ComputerScrollToolUseBlock = Anthropic::Models::ComputerScrollToolUseBlock
+
+  class ComputerToolset20260801 = Anthropic::Models::ComputerToolset20260801
+
+  class ComputerToolsetConfigs = Anthropic::Models::ComputerToolsetConfigs
+
+  module ComputerToolUseBlock = Anthropic::Models::ComputerToolUseBlock
+
+  class ComputerTripleClickConfig = Anthropic::Models::ComputerTripleClickConfig
+
+  class ComputerTripleClickInput = Anthropic::Models::ComputerTripleClickInput
+
+  class ComputerTripleClickToolUseBlock = Anthropic::Models::ComputerTripleClickToolUseBlock
+
+  class ComputerTypeConfig = Anthropic::Models::ComputerTypeConfig
+
+  class ComputerTypeInput = Anthropic::Models::ComputerTypeInput
+
+  class ComputerTypeToolUseBlock = Anthropic::Models::ComputerTypeToolUseBlock
+
+  class ComputerWaitConfig = Anthropic::Models::ComputerWaitConfig
+
+  class ComputerWaitInput = Anthropic::Models::ComputerWaitInput
+
+  class ComputerWaitToolUseBlock = Anthropic::Models::ComputerWaitToolUseBlock
+
+  class ComputerZoomConfig = Anthropic::Models::ComputerZoomConfig
+
+  class ComputerZoomInput = Anthropic::Models::ComputerZoomInput
+
+  class ComputerZoomToolUseBlock = Anthropic::Models::ComputerZoomToolUseBlock
+
+  class ConcurrentMembershipChangeError = Anthropic::Models::ConcurrentMembershipChangeError
+
+  class ConcurrentMembershipChangeErrorDetails = Anthropic::Models::ConcurrentMembershipChangeErrorDetails
+
+  class Container = Anthropic::Models::Container
+
+  class ContainerParams = Anthropic::Models::ContainerParams
+
+  class ContainerSkill = Anthropic::Models::ContainerSkill
+
+  class ContainerUploadBlock = Anthropic::Models::ContainerUploadBlock
+
+  class ContainerUploadBlockParam = Anthropic::Models::ContainerUploadBlockParam
+
+  module ContentBlock = Anthropic::Models::ContentBlock
+
+  module ContentBlockParam = Anthropic::Models::ContentBlockParam
+
+  class ContentBlockSource = Anthropic::Models::ContentBlockSource
+
+  module ContentBlockSourceContent = Anthropic::Models::ContentBlockSourceContent
+
+  class ContextManagementCapability = Anthropic::Models::ContextManagementCapability
+
+  class ContractSpendLimitReachedError = Anthropic::Models::ContractSpendLimitReachedError
+
+  class ContractSpendLimitReachedErrorDetails = Anthropic::Models::ContractSpendLimitReachedErrorDetails
+
+  class DeletedFile = Anthropic::Models::DeletedFile
+
+  class DeletedSkill = Anthropic::Models::DeletedSkill
+
+  class DeletedUserProfile = Anthropic::Models::DeletedUserProfile
+
+  class Diagnostics = Anthropic::Models::Diagnostics
+
+  class DiagnosticsParam = Anthropic::Models::DiagnosticsParam
+
+  class DirectCaller = Anthropic::Models::DirectCaller
+
+  class DocumentBlock = Anthropic::Models::DocumentBlock
+
+  class DocumentBlockParam = Anthropic::Models::DocumentBlockParam
+
+  class DocumentTextLimitExceededError = Anthropic::Models::DocumentTextLimitExceededError
+
+  class DocumentTextLimitExceededErrorDetails = Anthropic::Models::DocumentTextLimitExceededErrorDetails
+
+  class EffortCapability = Anthropic::Models::EffortCapability
+
+  class EncryptedCodeExecutionResultBlock = Anthropic::Models::EncryptedCodeExecutionResultBlock
+
+  class EncryptedCodeExecutionResultBlockParam = Anthropic::Models::EncryptedCodeExecutionResultBlockParam
+
+  class EnforcedSpendLimitReachedError = Anthropic::Models::EnforcedSpendLimitReachedError
+
+  class EnforcedSpendLimitReachedErrorDetails = Anthropic::Models::EnforcedSpendLimitReachedErrorDetails
+
+  module ErrorDetails = Anthropic::Models::ErrorDetails
+
+  module ErrorObject = Anthropic::Models::ErrorObject
+
+  class ErrorResponse = Anthropic::Models::ErrorResponse
+
+  module ErrorType = Anthropic::Models::ErrorType
+
+  class FileDeleteParams = Anthropic::Models::FileDeleteParams
+
+  class FileDocumentSource = Anthropic::Models::FileDocumentSource
+
+  class FileDownloadParams = Anthropic::Models::FileDownloadParams
+
+  class FileExpiredError = Anthropic::Models::FileExpiredError
+
+  class FileExpiredErrorDetails = Anthropic::Models::FileExpiredErrorDetails
+
+  class FileImageSource = Anthropic::Models::FileImageSource
+
+  class FileListParams = Anthropic::Models::FileListParams
+
+  class FileMetadata = Anthropic::Models::FileMetadata
+
+  class FileNotDownloadableError = Anthropic::Models::FileNotDownloadableError
+
+  class FileNotDownloadableErrorDetails = Anthropic::Models::FileNotDownloadableErrorDetails
+
+  class FileRetrieveMetadataParams = Anthropic::Models::FileRetrieveMetadataParams
+
+  class FileUploadParams = Anthropic::Models::FileUploadParams
+
+  class GatewayTimeoutError = Anthropic::Models::GatewayTimeoutError
+
+  class GatewayTimeoutErrorObject = Anthropic::Models::GatewayTimeoutErrorObject
+
+  class ImageBlockParam = Anthropic::Models::ImageBlockParam
+
+  class ImageDimensionsTooLargeError = Anthropic::Models::ImageDimensionsTooLargeError
+
+  class ImageDimensionsTooLargeErrorDetails = Anthropic::Models::ImageDimensionsTooLargeErrorDetails
+
+  class ImageTransformationsParam = Anthropic::Models::ImageTransformationsParam
+
+  class InferenceGeoRequiredError = Anthropic::Models::InferenceGeoRequiredError
+
+  class InferenceGeoRequiredErrorDetails = Anthropic::Models::InferenceGeoRequiredErrorDetails
+
+  class InputJSONDelta = Anthropic::Models::InputJSONDelta
+
+  class InvalidRequestError = Anthropic::Models::InvalidRequestError
+
+  class InvalidRequestErrorObject = Anthropic::Models::InvalidRequestErrorObject
+
+  class JSONOutputFormat = Anthropic::Models::JSONOutputFormat
+
+  class LinkedBillingRequiredError = Anthropic::Models::LinkedBillingRequiredError
+
+  class LinkedBillingRequiredErrorDetails = Anthropic::Models::LinkedBillingRequiredErrorDetails
+
+  class LinkedOrganizationBillingUnavailableError = Anthropic::Models::LinkedOrganizationBillingUnavailableError
+
+  class LinkedOrganizationBillingUnavailableErrorDetails = Anthropic::Models::LinkedOrganizationBillingUnavailableErrorDetails
+
+  class LinkedOrganizationSpendLimitReachedError = Anthropic::Models::LinkedOrganizationSpendLimitReachedError
+
+  class LinkedOrganizationSpendLimitReachedErrorDetails = Anthropic::Models::LinkedOrganizationSpendLimitReachedErrorDetails
+
+  class MediaDownloadFailedError = Anthropic::Models::MediaDownloadFailedError
+
+  class MediaDownloadFailedErrorDetails = Anthropic::Models::MediaDownloadFailedErrorDetails
+
+  class MediaProcessingFailedError = Anthropic::Models::MediaProcessingFailedError
+
+  class MediaProcessingFailedErrorDetails = Anthropic::Models::MediaProcessingFailedErrorDetails
+
+  class MemoryTool20250818 = Anthropic::Models::MemoryTool20250818
+
+  class Message = Anthropic::Models::Message
+
+  module MessageContentParam = Anthropic::Models::MessageContentParam
+
+  class MessageCountTokensParams = Anthropic::Models::MessageCountTokensParams
+
+  module MessageCountTokensTool = Anthropic::Models::MessageCountTokensTool
+
+  class MessageCreateParams = Anthropic::Models::MessageCreateParams
+
+  module MessageCreateParamsContainer = Anthropic::Models::MessageCreateParamsContainer
+
+  class MessageDeltaUsage = Anthropic::Models::MessageDeltaUsage
+
+  module MessageParam = Anthropic::Models::MessageParam
+
+  module Messages = Anthropic::Models::Messages
+
+  class MessageTokensCount = Anthropic::Models::MessageTokensCount
+
+  class Metadata = Anthropic::Models::Metadata
+
+  module Model = Anthropic::Models::Model
+
+  class ModelCapabilities = Anthropic::Models::ModelCapabilities
+
+  class ModelInfo = Anthropic::Models::ModelInfo
+
+  module ModelLine = Anthropic::Models::ModelLine
+
+  class ModelListParams = Anthropic::Models::ModelListParams
+
+  class ModelRetrieveParams = Anthropic::Models::ModelRetrieveParams
+
+  class NotFoundError = Anthropic::Models::NotFoundError
+
+  class NotFoundErrorObject = Anthropic::Models::NotFoundErrorObject
+
+  module Organization = Anthropic::Models::Organization
+
+  class OrganizationInfo = Anthropic::Models::OrganizationInfo
+
+  class OrganizationOnHoldError = Anthropic::Models::OrganizationOnHoldError
+
+  class OrganizationOnHoldErrorDetails = Anthropic::Models::OrganizationOnHoldErrorDetails
+
+  class OrganizationRetrieveParams = Anthropic::Models::OrganizationRetrieveParams
+
+  module OrganizationRole = Anthropic::Models::OrganizationRole
+
+  class OrganizationTypeNotSupportedError = Anthropic::Models::OrganizationTypeNotSupportedError
+
+  class OrganizationTypeNotSupportedErrorDetails = Anthropic::Models::OrganizationTypeNotSupportedErrorDetails
+
+  class OrganizationURLFetchDisabledError = Anthropic::Models::OrganizationURLFetchDisabledError
+
+  class OrganizationURLFetchDisabledErrorDetails = Anthropic::Models::OrganizationURLFetchDisabledErrorDetails
+
+  class OrgMemberLimitExceededError = Anthropic::Models::OrgMemberLimitExceededError
+
+  class OrgMemberLimitExceededErrorDetails = Anthropic::Models::OrgMemberLimitExceededErrorDetails
+
+  class OutputConfig = Anthropic::Models::OutputConfig
+
+  class OutputTokensDetails = Anthropic::Models::OutputTokensDetails
+
+  class OverloadedError = Anthropic::Models::OverloadedError
+
+  class OverloadedErrorObject = Anthropic::Models::OverloadedErrorObject
+
+  class ParentOrganizationRequiredError = Anthropic::Models::ParentOrganizationRequiredError
+
+  class ParentOrganizationRequiredErrorDetails = Anthropic::Models::ParentOrganizationRequiredErrorDetails
+
+  class PermissionError = Anthropic::Models::PermissionError
+
+  class PermissionErrorObject = Anthropic::Models::PermissionErrorObject
+
+  class PlainTextSource = Anthropic::Models::PlainTextSource
+
+  class RampLimitExceededError = Anthropic::Models::RampLimitExceededError
+
+  class RampLimitExceededErrorDetails = Anthropic::Models::RampLimitExceededErrorDetails
+
+  class RateLimitError = Anthropic::Models::RateLimitError
+
+  class RateLimitErrorObject = Anthropic::Models::RateLimitErrorObject
+
+  module RawContentBlockDelta = Anthropic::Models::RawContentBlockDelta
+
+  class RawContentBlockDeltaEvent = Anthropic::Models::RawContentBlockDeltaEvent
+
+  class RawContentBlockStartEvent = Anthropic::Models::RawContentBlockStartEvent
+
+  class RawContentBlockStopEvent = Anthropic::Models::RawContentBlockStopEvent
+
+  class RawMessageDeltaEvent = Anthropic::Models::RawMessageDeltaEvent
+
+  class RawMessageStartEvent = Anthropic::Models::RawMessageStartEvent
+
+  class RawMessageStopEvent = Anthropic::Models::RawMessageStopEvent
+
+  module RawMessageStreamEvent = Anthropic::Models::RawMessageStreamEvent
+
+  class RBACRoleNotFoundError = Anthropic::Models::RBACRoleNotFoundError
+
+  class RBACRoleNotFoundErrorDetails = Anthropic::Models::RBACRoleNotFoundErrorDetails
+
+  class RedactedThinkingBlock = Anthropic::Models::RedactedThinkingBlock
+
+  class RedactedThinkingBlockParam = Anthropic::Models::RedactedThinkingBlockParam
+
+  class RefusalStopDetails = Anthropic::Models::RefusalStopDetails
+
+  class RequestBodyEncodingInvalidError = Anthropic::Models::RequestBodyEncodingInvalidError
+
+  class RequestBodyEncodingInvalidErrorDetails = Anthropic::Models::RequestBodyEncodingInvalidErrorDetails
+
+  class RequestBodyEncodingUnsupportedError = Anthropic::Models::RequestBodyEncodingUnsupportedError
+
+  class RequestBodyEncodingUnsupportedErrorDetails = Anthropic::Models::RequestBodyEncodingUnsupportedErrorDetails
+
+  class RequestBodyTooLargeAfterDecodingError = Anthropic::Models::RequestBodyTooLargeAfterDecodingError
+
+  class RequestBodyTooLargeAfterDecodingErrorDetails = Anthropic::Models::RequestBodyTooLargeAfterDecodingErrorDetails
+
+  class RequestJSONValuesLimitExceededError = Anthropic::Models::RequestJSONValuesLimitExceededError
+
+  class RequestJSONValuesLimitExceededErrorDetails = Anthropic::Models::RequestJSONValuesLimitExceededErrorDetails
+
+  class SandboxEgressRestrictedError = Anthropic::Models::SandboxEgressRestrictedError
+
+  class SandboxEgressRestrictedErrorDetails = Anthropic::Models::SandboxEgressRestrictedErrorDetails
+
+  class SearchResultBlockParam = Anthropic::Models::SearchResultBlockParam
+
+  class ServerToolCaller = Anthropic::Models::ServerToolCaller
+
+  class ServerToolCaller20260120 = Anthropic::Models::ServerToolCaller20260120
+
+  class ServerToolsCapability = Anthropic::Models::ServerToolsCapability
+
+  class ServerToolUsage = Anthropic::Models::ServerToolUsage
+
+  class ServerToolUseBlock = Anthropic::Models::ServerToolUseBlock
+
+  class ServerToolUseBlockParam = Anthropic::Models::ServerToolUseBlockParam
+
+  class SignatureDelta = Anthropic::Models::SignatureDelta
+
+  class Skill = Anthropic::Models::Skill
+
+  class SkillCreateParams = Anthropic::Models::SkillCreateParams
+
+  class SkillDeleteParams = Anthropic::Models::SkillDeleteParams
+
+  class SkillListParams = Anthropic::Models::SkillListParams
+
+  class SkillNameTakenError = Anthropic::Models::SkillNameTakenError
+
+  class SkillNameTakenErrorDetails = Anthropic::Models::SkillNameTakenErrorDetails
+
+  class SkillParams = Anthropic::Models::SkillParams
+
+  class SkillReadBlockedUndecryptableError = Anthropic::Models::SkillReadBlockedUndecryptableError
+
+  class SkillReadBlockedUndecryptableErrorDetails = Anthropic::Models::SkillReadBlockedUndecryptableErrorDetails
+
+  class SkillRetrieveParams = Anthropic::Models::SkillRetrieveParams
+
+  module Skills = Anthropic::Models::Skills
+
+  class SkillSource = Anthropic::Models::SkillSource
+
+  module StopReason = Anthropic::Models::StopReason
+
+  class StorageNotReadyError = Anthropic::Models::StorageNotReadyError
+
+  class StorageNotReadyErrorDetails = Anthropic::Models::StorageNotReadyErrorDetails
+
+  class StorageQuotaExceededError = Anthropic::Models::StorageQuotaExceededError
+
+  class StorageQuotaExceededErrorDetails = Anthropic::Models::StorageQuotaExceededErrorDetails
+
+  class SystemMessageParam = Anthropic::Models::SystemMessageParam
+
+  class TextBlock = Anthropic::Models::TextBlock
+
+  class TextBlockParam = Anthropic::Models::TextBlockParam
+
+  module TextCitation = Anthropic::Models::TextCitation
+
+  module TextCitationParam = Anthropic::Models::TextCitationParam
+
+  class TextDelta = Anthropic::Models::TextDelta
+
+  class TextEditorCodeExecutionCreateResultBlock = Anthropic::Models::TextEditorCodeExecutionCreateResultBlock
+
+  class TextEditorCodeExecutionCreateResultBlockParam = Anthropic::Models::TextEditorCodeExecutionCreateResultBlockParam
+
+  class TextEditorCodeExecutionStrReplaceResultBlock = Anthropic::Models::TextEditorCodeExecutionStrReplaceResultBlock
+
+  class TextEditorCodeExecutionStrReplaceResultBlockParam = Anthropic::Models::TextEditorCodeExecutionStrReplaceResultBlockParam
+
+  class TextEditorCodeExecutionToolResultBlock = Anthropic::Models::TextEditorCodeExecutionToolResultBlock
+
+  class TextEditorCodeExecutionToolResultBlockParam = Anthropic::Models::TextEditorCodeExecutionToolResultBlockParam
+
+  class TextEditorCodeExecutionToolResultError = Anthropic::Models::TextEditorCodeExecutionToolResultError
+
+  module TextEditorCodeExecutionToolResultErrorCode = Anthropic::Models::TextEditorCodeExecutionToolResultErrorCode
+
+  class TextEditorCodeExecutionToolResultErrorObject = Anthropic::Models::TextEditorCodeExecutionToolResultErrorObject
+
+  class TextEditorCodeExecutionToolResultErrorParam = Anthropic::Models::TextEditorCodeExecutionToolResultErrorParam
+
+  class TextEditorCodeExecutionViewResultBlock = Anthropic::Models::TextEditorCodeExecutionViewResultBlock
+
+  class TextEditorCodeExecutionViewResultBlockParam = Anthropic::Models::TextEditorCodeExecutionViewResultBlockParam
+
+  class ThinkingBlock = Anthropic::Models::ThinkingBlock
+
+  class ThinkingBlockParam = Anthropic::Models::ThinkingBlockParam
+
+  class ThinkingCapability = Anthropic::Models::ThinkingCapability
+
+  class ThinkingConfigAdaptive = Anthropic::Models::ThinkingConfigAdaptive
+
+  class ThinkingConfigBetweenTools = Anthropic::Models::ThinkingConfigBetweenTools
+
+  class ThinkingConfigDisabled = Anthropic::Models::ThinkingConfigDisabled
+
+  class ThinkingConfigEnabled = Anthropic::Models::ThinkingConfigEnabled
+
+  module ThinkingConfigParam = Anthropic::Models::ThinkingConfigParam
+
+  class ThinkingDelta = Anthropic::Models::ThinkingDelta
+
+  class ThinkingTypes = Anthropic::Models::ThinkingTypes
+
+  class ThreadAlreadyContinuedError = Anthropic::Models::ThreadAlreadyContinuedError
+
+  class ThreadAlreadyContinuedErrorDetails = Anthropic::Models::ThreadAlreadyContinuedErrorDetails
+
+  class ThreadContinueInFlightError = Anthropic::Models::ThreadContinueInFlightError
+
+  class ThreadContinueInFlightErrorDetails = Anthropic::Models::ThreadContinueInFlightErrorDetails
+
+  class ThreadFingerprintMismatchError = Anthropic::Models::ThreadFingerprintMismatchError
+
+  class ThreadFingerprintMismatchErrorDetails = Anthropic::Models::ThreadFingerprintMismatchErrorDetails
+
+  class ThreadNotFoundError = Anthropic::Models::ThreadNotFoundError
+
+  class ThreadNotFoundErrorDetails = Anthropic::Models::ThreadNotFoundErrorDetails
+
+  module ThreadUnsupportedFeatureName = Anthropic::Models::ThreadUnsupportedFeatureName
+
+  class ThreadUnsupportedRequestError = Anthropic::Models::ThreadUnsupportedRequestError
+
+  class ThreadUnsupportedRequestErrorDetails = Anthropic::Models::ThreadUnsupportedRequestErrorDetails
+
+  class Tool = Anthropic::Models::Tool
+
+  class ToolBash20250124 = Anthropic::Models::ToolBash20250124
+
+  module ToolChoice = Anthropic::Models::ToolChoice
+
+  class ToolChoiceAny = Anthropic::Models::ToolChoiceAny
+
+  class ToolChoiceAuto = Anthropic::Models::ToolChoiceAuto
+
+  class ToolChoiceNone = Anthropic::Models::ToolChoiceNone
+
+  class ToolChoiceTool = Anthropic::Models::ToolChoiceTool
+
+  class ToolNameConflictError = Anthropic::Models::ToolNameConflictError
+
+  class ToolNameConflictErrorDetails = Anthropic::Models::ToolNameConflictErrorDetails
+
+  class ToolReferenceBlock = Anthropic::Models::ToolReferenceBlock
+
+  class ToolReferenceBlockParam = Anthropic::Models::ToolReferenceBlockParam
+
+  class ToolReferenceUnresolvedError = Anthropic::Models::ToolReferenceUnresolvedError
+
+  class ToolReferenceUnresolvedErrorDetails = Anthropic::Models::ToolReferenceUnresolvedErrorDetails
+
+  class ToolResultBlockParam = Anthropic::Models::ToolResultBlockParam
+
+  class ToolSearchToolBm25_20251119 = Anthropic::Models::ToolSearchToolBm25_20251119
+
+  class ToolSearchToolRegex20251119 = Anthropic::Models::ToolSearchToolRegex20251119
+
+  class ToolSearchToolResultBlock = Anthropic::Models::ToolSearchToolResultBlock
+
+  class ToolSearchToolResultBlockParam = Anthropic::Models::ToolSearchToolResultBlockParam
+
+  class ToolSearchToolResultError = Anthropic::Models::ToolSearchToolResultError
+
+  module ToolSearchToolResultErrorCode = Anthropic::Models::ToolSearchToolResultErrorCode
+
+  class ToolSearchToolResultErrorObject = Anthropic::Models::ToolSearchToolResultErrorObject
+
+  class ToolSearchToolResultErrorParam = Anthropic::Models::ToolSearchToolResultErrorParam
+
+  class ToolSearchToolSearchResultBlock = Anthropic::Models::ToolSearchToolSearchResultBlock
+
+  class ToolSearchToolSearchResultBlockParam = Anthropic::Models::ToolSearchToolSearchResultBlockParam
+
+  module ToolsetToolUseBlock = Anthropic::Models::ToolsetToolUseBlock
+
+  class ToolTextEditor20250124 = Anthropic::Models::ToolTextEditor20250124
+
+  class ToolTextEditor20250429 = Anthropic::Models::ToolTextEditor20250429
+
+  class ToolTextEditor20250728 = Anthropic::Models::ToolTextEditor20250728
+
+  module ToolUnion = Anthropic::Models::ToolUnion
+
+  class ToolUseBlock = Anthropic::Models::ToolUseBlock
+
+  class ToolUseBlockParam = Anthropic::Models::ToolUseBlockParam
+
+  module ToolUseCaller = Anthropic::Models::ToolUseCaller
+
+  class UnsupportedCharsetError = Anthropic::Models::UnsupportedCharsetError
+
+  class UnsupportedCharsetErrorDetails = Anthropic::Models::UnsupportedCharsetErrorDetails
+
+  class URLImageSource = Anthropic::Models::URLImageSource
+
+  class URLPDFSource = Anthropic::Models::URLPDFSource
+
+  class Usage = Anthropic::Models::Usage
+
+  class UserLocation = Anthropic::Models::UserLocation
+
+  class UserMessageParam = Anthropic::Models::UserMessageParam
+
+  class UserProfile = Anthropic::Models::UserProfile
+
+  module UserProfileAccessType = Anthropic::Models::UserProfileAccessType
+
+  class UserProfileBillingNotAuthorizedError = Anthropic::Models::UserProfileBillingNotAuthorizedError
+
+  class UserProfileBillingNotAuthorizedErrorDetails = Anthropic::Models::UserProfileBillingNotAuthorizedErrorDetails
+
+  class UserProfileCreateParams = Anthropic::Models::UserProfileCreateParams
+
+  class UserProfileCyberProgram = Anthropic::Models::UserProfileCyberProgram
+
+  class UserProfileCyberRequirements = Anthropic::Models::UserProfileCyberRequirements
+
+  class UserProfileCyberTier = Anthropic::Models::UserProfileCyberTier
+
+  class UserProfileDeleteParams = Anthropic::Models::UserProfileDeleteParams
+
+  class UserProfileEfsFeature = Anthropic::Models::UserProfileEfsFeature
+
+  class UserProfileEfsProgram = Anthropic::Models::UserProfileEfsProgram
+
+  module UserProfileEnforcementAction = Anthropic::Models::UserProfileEnforcementAction
+
+  class UserProfileEnforcementActionBan = Anthropic::Models::UserProfileEnforcementActionBan
+
+  module UserProfileEnforcementActionNextStep = Anthropic::Models::UserProfileEnforcementActionNextStep
+
+  module UserProfileEnforcementActionReason = Anthropic::Models::UserProfileEnforcementActionReason
+
+  class UserProfileEnforcementActionRestriction = Anthropic::Models::UserProfileEnforcementActionRestriction
+
+  module UserProfileEnforcementStatus = Anthropic::Models::UserProfileEnforcementStatus
+
+  module UserProfileExternalUserAccountStatus = Anthropic::Models::UserProfileExternalUserAccountStatus
+
+  class UserProfileExternalUserDetails = Anthropic::Models::UserProfileExternalUserDetails
+
+  class UserProfileExternalUserDetailsParams = Anthropic::Models::UserProfileExternalUserDetailsParams
+
+  module UserProfileExternalUserEntityType = Anthropic::Models::UserProfileExternalUserEntityType
+
+  module UserProfileListOrder = Anthropic::Models::UserProfileListOrder
+
+  module UserProfileListOrderBy = Anthropic::Models::UserProfileListOrderBy
+
+  class UserProfileListParams = Anthropic::Models::UserProfileListParams
+
+  class UserProfileNotBillableError = Anthropic::Models::UserProfileNotBillableError
+
+  class UserProfileNotBillableErrorDetails = Anthropic::Models::UserProfileNotBillableErrorDetails
+
+  class UserProfileNotFoundError = Anthropic::Models::UserProfileNotFoundError
+
+  class UserProfileNotFoundErrorDetails = Anthropic::Models::UserProfileNotFoundErrorDetails
+
+  class UserProfilePrograms = Anthropic::Models::UserProfilePrograms
+
+  module UserProfileProgramStatus = Anthropic::Models::UserProfileProgramStatus
+
+  class UserProfileRequiredError = Anthropic::Models::UserProfileRequiredError
+
+  class UserProfileRequiredErrorDetails = Anthropic::Models::UserProfileRequiredErrorDetails
+
+  class UserProfileRetrieveParams = Anthropic::Models::UserProfileRetrieveParams
+
+  module UserProfiles = Anthropic::Models::UserProfiles
+
+  class UserProfileUpdateParams = Anthropic::Models::UserProfileUpdateParams
+
+  class WaitTool20261101 = Anthropic::Models::WaitTool20261101
+
+  class WebFetchBlock = Anthropic::Models::WebFetchBlock
+
+  class WebFetchBlockParam = Anthropic::Models::WebFetchBlockParam
+
+  class WebFetchTool20250910 = Anthropic::Models::WebFetchTool20250910
+
+  class WebFetchTool20260209 = Anthropic::Models::WebFetchTool20260209
+
+  class WebFetchTool20260309 = Anthropic::Models::WebFetchTool20260309
+
+  class WebFetchTool20260318 = Anthropic::Models::WebFetchTool20260318
+
+  class WebFetchToolResultBlock = Anthropic::Models::WebFetchToolResultBlock
+
+  class WebFetchToolResultBlockParam = Anthropic::Models::WebFetchToolResultBlockParam
+
+  class WebFetchToolResultErrorBlock = Anthropic::Models::WebFetchToolResultErrorBlock
+
+  class WebFetchToolResultErrorBlockParam = Anthropic::Models::WebFetchToolResultErrorBlockParam
+
+  module WebFetchToolResultErrorCode = Anthropic::Models::WebFetchToolResultErrorCode
+
+  class WebFetchURLSourceAll = Anthropic::Models::WebFetchURLSourceAll
+
+  class WebFetchURLSourceExcept = Anthropic::Models::WebFetchURLSourceExcept
+
+  class WebFetchURLSourceNone = Anthropic::Models::WebFetchURLSourceNone
+
+  class WebFetchURLSourceOnly = Anthropic::Models::WebFetchURLSourceOnly
+
+  class WebFetchURLSources = Anthropic::Models::WebFetchURLSources
+
+  class WebFetchURLSourceToolReference = Anthropic::Models::WebFetchURLSourceToolReference
+
+  class WebSearchResultBlock = Anthropic::Models::WebSearchResultBlock
+
+  class WebSearchResultBlockParam = Anthropic::Models::WebSearchResultBlockParam
+
+  class WebSearchTool20250305 = Anthropic::Models::WebSearchTool20250305
+
+  class WebSearchTool20260209 = Anthropic::Models::WebSearchTool20260209
+
+  class WebSearchTool20260318 = Anthropic::Models::WebSearchTool20260318
+
+  class WebSearchToolRequestError = Anthropic::Models::WebSearchToolRequestError
+
+  class WebSearchToolRequestErrorObject = Anthropic::Models::WebSearchToolRequestErrorObject
+
+  class WebSearchToolResultBlock = Anthropic::Models::WebSearchToolResultBlock
+
+  module WebSearchToolResultBlockContent = Anthropic::Models::WebSearchToolResultBlockContent
+
+  class WebSearchToolResultBlockParam = Anthropic::Models::WebSearchToolResultBlockParam
+
+  module WebSearchToolResultBlockParamContent = Anthropic::Models::WebSearchToolResultBlockParamContent
+
+  class WebSearchToolResultError = Anthropic::Models::WebSearchToolResultError
+
+  module WebSearchToolResultErrorCode = Anthropic::Models::WebSearchToolResultErrorCode
+
+  class WebSearchToolResultErrorObject = Anthropic::Models::WebSearchToolResultErrorObject
+
+  class WorkspaceHumanReviewDisabledError = Anthropic::Models::WorkspaceHumanReviewDisabledError
+
+  class WorkspaceHumanReviewDisabledErrorDetails = Anthropic::Models::WorkspaceHumanReviewDisabledErrorDetails
+end

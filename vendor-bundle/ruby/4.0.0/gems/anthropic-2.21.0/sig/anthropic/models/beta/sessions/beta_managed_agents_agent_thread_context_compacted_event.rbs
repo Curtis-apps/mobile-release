@@ -1,0 +1,34 @@
+module Anthropic
+  module Models
+    module Beta
+      module Sessions
+        type beta_managed_agents_agent_thread_context_compacted_event =
+          {
+            id: String,
+            processed_at: Time,
+            type: :"agent.thread_context_compacted"
+          }
+
+        class BetaManagedAgentsAgentThreadContextCompactedEvent < Anthropic::Internal::Type::BaseModel
+          attr_accessor id: String
+
+          attr_accessor processed_at: Time
+
+          attr_accessor type: :"agent.thread_context_compacted"
+
+          def initialize: (
+            id: String,
+            processed_at: Time,
+            ?type: :"agent.thread_context_compacted"
+          ) -> void
+
+          def to_hash: -> {
+            id: String,
+            processed_at: Time,
+            type: :"agent.thread_context_compacted"
+          }
+        end
+      end
+    end
+  end
+end

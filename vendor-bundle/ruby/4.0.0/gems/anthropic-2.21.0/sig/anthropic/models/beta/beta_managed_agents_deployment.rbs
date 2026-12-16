@@ -1,0 +1,109 @@
+module Anthropic
+  module Models
+    class BetaManagedAgentsDeployment = Beta::BetaManagedAgentsDeployment
+
+    module Beta
+      type beta_managed_agents_deployment =
+        {
+          id: String,
+          agent: Anthropic::Beta::BetaManagedAgentsAgentReference,
+          archived_at: Time?,
+          async_tools: Anthropic::Models::Beta::beta_managed_agents_session_async_tools,
+          created_at: Time,
+          description: String?,
+          environment_id: String,
+          initial_events: ::Array[Anthropic::Models::Beta::beta_managed_agents_deployment_initial_event],
+          metadata: ::Hash[Symbol, String],
+          name: String,
+          paused_reason: Anthropic::Models::Beta::beta_managed_agents_deployment_paused_reason?,
+          resources: ::Array[Anthropic::Models::Beta::beta_managed_agents_session_resource_config],
+          schedule: Anthropic::Beta::BetaManagedAgentsSchedule?,
+          status: Anthropic::Models::Beta::beta_managed_agents_deployment_status,
+          type: :deployment,
+          updated_at: Time,
+          vault_ids: ::Array[String],
+          budget: Anthropic::Beta::BetaManagedAgentsBudgetLimit?
+        }
+
+      class BetaManagedAgentsDeployment < Anthropic::Internal::Type::BaseModel
+        attr_accessor id: String
+
+        attr_accessor agent: Anthropic::Beta::BetaManagedAgentsAgentReference
+
+        attr_accessor archived_at: Time?
+
+        attr_accessor async_tools: Anthropic::Models::Beta::beta_managed_agents_session_async_tools
+
+        attr_accessor created_at: Time
+
+        attr_accessor description: String?
+
+        attr_accessor environment_id: String
+
+        attr_accessor initial_events: ::Array[Anthropic::Models::Beta::beta_managed_agents_deployment_initial_event]
+
+        attr_accessor metadata: ::Hash[Symbol, String]
+
+        attr_accessor name: String
+
+        attr_accessor paused_reason: Anthropic::Models::Beta::beta_managed_agents_deployment_paused_reason?
+
+        attr_accessor resources: ::Array[Anthropic::Models::Beta::beta_managed_agents_session_resource_config]
+
+        attr_accessor schedule: Anthropic::Beta::BetaManagedAgentsSchedule?
+
+        attr_accessor status: Anthropic::Models::Beta::beta_managed_agents_deployment_status
+
+        attr_accessor type: :deployment
+
+        attr_accessor updated_at: Time
+
+        attr_accessor vault_ids: ::Array[String]
+
+        attr_accessor budget: Anthropic::Beta::BetaManagedAgentsBudgetLimit?
+
+        def initialize: (
+          id: String,
+          agent: Anthropic::Beta::BetaManagedAgentsAgentReference,
+          archived_at: Time?,
+          async_tools: Anthropic::Models::Beta::beta_managed_agents_session_async_tools,
+          created_at: Time,
+          description: String?,
+          environment_id: String,
+          initial_events: ::Array[Anthropic::Models::Beta::beta_managed_agents_deployment_initial_event],
+          metadata: ::Hash[Symbol, String],
+          name: String,
+          paused_reason: Anthropic::Models::Beta::beta_managed_agents_deployment_paused_reason?,
+          resources: ::Array[Anthropic::Models::Beta::beta_managed_agents_session_resource_config],
+          schedule: Anthropic::Beta::BetaManagedAgentsSchedule?,
+          status: Anthropic::Models::Beta::beta_managed_agents_deployment_status,
+          updated_at: Time,
+          vault_ids: ::Array[String],
+          ?budget: Anthropic::Beta::BetaManagedAgentsBudgetLimit?,
+          ?type: :deployment
+        ) -> void
+
+        def to_hash: -> {
+          id: String,
+          agent: Anthropic::Beta::BetaManagedAgentsAgentReference,
+          archived_at: Time?,
+          async_tools: Anthropic::Models::Beta::beta_managed_agents_session_async_tools,
+          created_at: Time,
+          description: String?,
+          environment_id: String,
+          initial_events: ::Array[Anthropic::Models::Beta::beta_managed_agents_deployment_initial_event],
+          metadata: ::Hash[Symbol, String],
+          name: String,
+          paused_reason: Anthropic::Models::Beta::beta_managed_agents_deployment_paused_reason?,
+          resources: ::Array[Anthropic::Models::Beta::beta_managed_agents_session_resource_config],
+          schedule: Anthropic::Beta::BetaManagedAgentsSchedule?,
+          status: Anthropic::Models::Beta::beta_managed_agents_deployment_status,
+          type: :deployment,
+          updated_at: Time,
+          vault_ids: ::Array[String],
+          budget: Anthropic::Beta::BetaManagedAgentsBudgetLimit?
+        }
+      end
+    end
+  end
+end

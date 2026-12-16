@@ -1,0 +1,36 @@
+module Anthropic
+  module Models
+    class BetaManagedAgentsDeltaContent = Beta::BetaManagedAgentsDeltaContent
+
+    module Beta
+      type beta_managed_agents_delta_content =
+        {
+          content: Anthropic::Beta::Sessions::BetaManagedAgentsTextBlock,
+          type: :content_delta,
+          index: Integer
+        }
+
+      class BetaManagedAgentsDeltaContent < Anthropic::Internal::Type::BaseModel
+        attr_accessor content: Anthropic::Beta::Sessions::BetaManagedAgentsTextBlock
+
+        attr_accessor type: :content_delta
+
+        attr_reader index: Integer?
+
+        def index=: (Integer) -> Integer
+
+        def initialize: (
+          content: Anthropic::Beta::Sessions::BetaManagedAgentsTextBlock,
+          ?index: Integer,
+          ?type: :content_delta
+        ) -> void
+
+        def to_hash: -> {
+          content: Anthropic::Beta::Sessions::BetaManagedAgentsTextBlock,
+          type: :content_delta,
+          index: Integer
+        }
+      end
+    end
+  end
+end

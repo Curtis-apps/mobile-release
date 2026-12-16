@@ -35,6 +35,26 @@ RSpec.describe Fastlane::MobileRelease::IosExport do
     end
   end
 
+  it "exports with the installed profile and no Apple account when signing is manual" do
+    Dir.mktmpdir do |dir|
+      archive = File.join(dir, "App.xcarchive")
+      Dir.mkdir(archive)
+      shell, calls = shell_answering(result.new(status: 0, output: "** EXPORT SUCCEEDED **"))
+      signing = instance_double(Fastlane::MobileRelease::ManualSigning,
+                                provisioning_profiles: { "com.example.app" => "Example & Co PROD" })
+
+      ipa = described_class.new(shell: shell).export(archive: archive, team_id: "ABCDE12345", key: nil,
+                                                     signing: signing, output_dir: File.join(dir, "ipa"))
+
+      expect(ipa).to end_with("ipa/App.ipa")
+      expect(calls.first).to start_with("xcodebuild", "-exportArchive")
+      expect(calls.first).not_to include("-allowProvisioningUpdates")
+      plist = described_class.options_plist("ABCDE12345", "app-store-connect", signing)
+      expect(plist).to include("<key>signingStyle</key><string>manual</string>",
+                               "<key>com.example.app</key><string>Example &amp; Co PROD</string>")
+    end
+  end
+
   it "retries when Apple's provisioning service times out" do
     Dir.mktmpdir do |dir|
       archive = File.join(dir, "App.xcarchive")

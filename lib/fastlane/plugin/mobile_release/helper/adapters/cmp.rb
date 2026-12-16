@@ -11,7 +11,9 @@ module Fastlane
       # CURRENT_PROJECT_VERSION/MARKETING_VERSION. The app's Gradle and xcconfig read them
       # (see examples/cmp/README.md).
       class Cmp < Base
-        def archive_ios(app:, environment:, build_number:, key:)
+        def archive_ios(app:, environment:, build_number:, key:, signing: nil)
+          raise BuildError, "manual iOS signing is only supported for the flutter framework" if signing
+
           ios = require_platform(app, :ios)
           spec = path(ios.project, "project.yml")
           run!(["xcodegen", "generate", "--spec", spec]) if File.file?(spec)

@@ -1,0 +1,9 @@
+module Anthropic
+  module Models
+    class BetaAdvisorToolResultError = Beta::BetaAdvisorToolResultError
+
+    module Beta
+      class BetaAdvisorToolResultError = Anthropic::Models::Beta::BetaAdvisorToolResultErrorObject
+    end
+  end
+end

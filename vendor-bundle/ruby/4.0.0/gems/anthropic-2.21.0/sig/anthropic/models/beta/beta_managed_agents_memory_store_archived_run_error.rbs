@@ -1,0 +1,9 @@
+module Anthropic
+  module Models
+    class BetaManagedAgentsMemoryStoreArchivedRunError = Beta::BetaManagedAgentsMemoryStoreArchivedRunError
+
+    module Beta
+      class BetaManagedAgentsMemoryStoreArchivedRunError = Anthropic::Models::Beta::BetaManagedAgentsMemoryStoreArchivedRunErrorObject
+    end
+  end
+end

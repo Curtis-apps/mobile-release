@@ -1,0 +1,9 @@
+module Anthropic
+  module Models
+    class BetaManagedAgentsSessionResourceNotFoundRunError = Beta::BetaManagedAgentsSessionResourceNotFoundRunError
+
+    module Beta
+      class BetaManagedAgentsSessionResourceNotFoundRunError = Anthropic::Models::Beta::BetaManagedAgentsSessionResourceNotFoundRunErrorObject
+    end
+  end
+end

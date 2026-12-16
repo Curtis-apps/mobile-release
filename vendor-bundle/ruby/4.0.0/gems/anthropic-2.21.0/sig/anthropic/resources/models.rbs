@@ -1,0 +1,22 @@
+module Anthropic
+  module Resources
+    class Models
+      def retrieve: (
+        String model_id,
+        ?workspace_id: String,
+        ?request_options: Anthropic::request_opts
+      ) -> Anthropic::ModelInfo
+
+      def list: (
+        ?after_id: String,
+        ?before_id: String,
+        ?lifecycle: ::Array[Anthropic::Models::ModelListParams::lifecycle],
+        ?limit: Integer,
+        ?workspace_id: String,
+        ?request_options: Anthropic::request_opts
+      ) -> Anthropic::Internal::Page[Anthropic::ModelInfo]
+
+      def initialize: (client: Anthropic::Client) -> void
+    end
+  end
+end

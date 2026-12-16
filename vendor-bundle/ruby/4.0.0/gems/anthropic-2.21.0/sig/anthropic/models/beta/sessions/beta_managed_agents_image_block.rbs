@@ -1,0 +1,75 @@
+module Anthropic
+  module Models
+    module Beta
+      module Sessions
+        type beta_managed_agents_image_block =
+          {
+            source: Anthropic::Models::Beta::Sessions::BetaManagedAgentsImageBlock::source,
+            type: :image
+          }
+
+        class BetaManagedAgentsImageBlock < Anthropic::Internal::Type::BaseModel
+          attr_accessor source: Anthropic::Models::Beta::Sessions::BetaManagedAgentsImageBlock::source
+
+          attr_accessor type: :image
+
+          def initialize: (
+            source: Anthropic::Models::Beta::Sessions::BetaManagedAgentsImageBlock::source,
+            ?type: :image
+          ) -> void
+
+          def to_hash: -> {
+            source: Anthropic::Models::Beta::Sessions::BetaManagedAgentsImageBlock::source,
+            type: :image
+          }
+
+          type source =
+            Anthropic::Beta::Sessions::BetaManagedAgentsBase64ImageSource
+            | Anthropic::Beta::Sessions::BetaManagedAgentsURLImageSource
+            | Anthropic::Beta::Sessions::BetaManagedAgentsFileImageSource
+
+          module Source
+            extend Anthropic::Internal::Type::Union
+
+            type type_ = :base64 | :url | :file
+
+            module Type
+              extend Anthropic::Internal::Type::Enum
+
+              BASE64: :base64
+              URL: :url
+              FILE: :file
+
+              def self?.values: -> ::Array[Anthropic::Models::Beta::Sessions::BetaManagedAgentsImageBlock::Source::type_]
+            end
+
+            def self?.variants: -> ::Array[Anthropic::Models::Beta::Sessions::BetaManagedAgentsImageBlock::source]
+
+            def self.new:
+              (
+                type: :base64 | "base64",
+                data: String,
+                media_type: String
+              ) -> Anthropic::Beta::Sessions::BetaManagedAgentsBase64ImageSource
+              | (
+                type: :url | "url",
+                url: String
+              ) -> Anthropic::Beta::Sessions::BetaManagedAgentsURLImageSource
+              | (
+                type: :file | "file",
+                file_id: String
+              ) -> Anthropic::Beta::Sessions::BetaManagedAgentsFileImageSource
+              | (
+                type: Anthropic::Models::Beta::Sessions::BetaManagedAgentsImageBlock::Source::type_
+                | String,
+                ?data: String,
+                ?media_type: String,
+                ?url: String,
+                ?file_id: String
+              ) -> Anthropic::Models::Beta::Sessions::BetaManagedAgentsImageBlock::source
+          end
+        end
+      end
+    end
+  end
+end

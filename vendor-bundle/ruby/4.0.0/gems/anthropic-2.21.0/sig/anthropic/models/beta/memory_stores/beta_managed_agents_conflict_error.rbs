@@ -1,0 +1,9 @@
+module Anthropic
+  module Models
+    module Beta
+      module MemoryStores
+        class BetaManagedAgentsConflictError = Anthropic::Models::Beta::MemoryStores::BetaManagedAgentsConflictErrorObject
+      end
+    end
+  end
+end

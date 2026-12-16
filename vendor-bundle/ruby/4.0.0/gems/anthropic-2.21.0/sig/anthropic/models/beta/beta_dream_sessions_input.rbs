@@ -1,0 +1,20 @@
+module Anthropic
+  module Models
+    class BetaDreamSessionsInput = Beta::BetaDreamSessionsInput
+
+    module Beta
+      type beta_dream_sessions_input =
+        { session_ids: ::Array[String], type: :sessions }
+
+      class BetaDreamSessionsInput < Anthropic::Internal::Type::BaseModel
+        attr_accessor session_ids: ::Array[String]
+
+        attr_accessor type: :sessions
+
+        def initialize: (session_ids: ::Array[String], ?type: :sessions) -> void
+
+        def to_hash: -> { session_ids: ::Array[String], type: :sessions }
+      end
+    end
+  end
+end

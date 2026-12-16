@@ -1,0 +1,19 @@
+module Anthropic
+  module Models
+    module Beta
+      module Sessions
+        type beta_managed_agents_url_image_source = { type: :url, url: String }
+
+        class BetaManagedAgentsURLImageSource < Anthropic::Internal::Type::BaseModel
+          attr_accessor type: :url
+
+          attr_accessor url: String
+
+          def initialize: (url: String, ?type: :url) -> void
+
+          def to_hash: -> { type: :url, url: String }
+        end
+      end
+    end
+  end
+end

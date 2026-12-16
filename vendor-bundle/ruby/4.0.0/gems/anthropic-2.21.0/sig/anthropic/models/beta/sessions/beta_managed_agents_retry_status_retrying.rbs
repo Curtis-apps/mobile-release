@@ -1,0 +1,17 @@
+module Anthropic
+  module Models
+    module Beta
+      module Sessions
+        type beta_managed_agents_retry_status_retrying = { type: :retrying }
+
+        class BetaManagedAgentsRetryStatusRetrying < Anthropic::Internal::Type::BaseModel
+          attr_accessor type: :retrying
+
+          def initialize: (?type: :retrying) -> void
+
+          def to_hash: -> { type: :retrying }
+        end
+      end
+    end
+  end
+end

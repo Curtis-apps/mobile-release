@@ -1,0 +1,9 @@
+module Anthropic
+  module Models
+    class BetaWebSearchToolRequestError = Beta::BetaWebSearchToolRequestError
+
+    module Beta
+      class BetaWebSearchToolRequestError = Anthropic::Models::Beta::BetaWebSearchToolRequestErrorObject
+    end
+  end
+end

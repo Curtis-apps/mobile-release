@@ -1,0 +1,9 @@
+module Anthropic
+  module Models
+    class BetaManagedAgentsSessionRateLimitedRunError = Beta::BetaManagedAgentsSessionRateLimitedRunError
+
+    module Beta
+      class BetaManagedAgentsSessionRateLimitedRunError = Anthropic::Models::Beta::BetaManagedAgentsSessionRateLimitedRunErrorObject
+    end
+  end
+end

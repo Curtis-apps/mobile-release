@@ -1,0 +1,5 @@
+module Anthropic
+  module Models
+    class BetaRateLimitError = Anthropic::Models::BetaRateLimitErrorObject
+  end
+end

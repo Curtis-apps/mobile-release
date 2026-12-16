@@ -1,0 +1,9 @@
+module Anthropic
+  module Models
+    class BetaManagedAgentsMCPEgressBlockedDeploymentPausedReasonError = Beta::BetaManagedAgentsMCPEgressBlockedDeploymentPausedReasonError
+
+    module Beta
+      class BetaManagedAgentsMCPEgressBlockedDeploymentPausedReasonError = Anthropic::Models::Beta::BetaManagedAgentsMCPEgressBlockedDeploymentPausedReasonErrorObject
+    end
+  end
+end

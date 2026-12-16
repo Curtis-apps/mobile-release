@@ -1,0 +1,9 @@
+module Anthropic
+  module Models
+    module Beta
+      module Sessions
+        class BetaManagedAgentsToolUseLimitReachedError = Anthropic::Models::Beta::Sessions::BetaManagedAgentsToolUseLimitReachedErrorObject
+      end
+    end
+  end
+end

@@ -1,0 +1,129 @@
+module Anthropic
+  module Models
+    class BetaManagedAgentsSession = Beta::BetaManagedAgentsSession
+
+    module Beta
+      type beta_managed_agents_session =
+        {
+          id: String,
+          agent: Anthropic::Beta::BetaManagedAgentsSessionAgent,
+          archived_at: Time?,
+          async_tools: Anthropic::Models::Beta::beta_managed_agents_session_async_tools,
+          budget: Anthropic::Beta::BetaManagedAgentsBudgetLimit?,
+          created_at: Time,
+          environment_id: String,
+          metadata: ::Hash[Symbol, String],
+          outcome_evaluations: ::Array[Anthropic::Beta::BetaManagedAgentsOutcomeEvaluationResource],
+          resources: ::Array[Anthropic::Models::Beta::Sessions::beta_managed_agents_session_resource],
+          stats: Anthropic::Beta::BetaManagedAgentsSessionStats,
+          status: Anthropic::Models::Beta::BetaManagedAgentsSession::status,
+          title: String?,
+          type: :session,
+          updated_at: Time,
+          usage: Anthropic::Beta::BetaManagedAgentsSessionUsage,
+          vault_ids: ::Array[String],
+          deployment_id: String?
+        }
+
+      class BetaManagedAgentsSession < Anthropic::Internal::Type::BaseModel
+        attr_accessor id: String
+
+        attr_accessor agent: Anthropic::Beta::BetaManagedAgentsSessionAgent
+
+        attr_accessor archived_at: Time?
+
+        attr_accessor async_tools: Anthropic::Models::Beta::beta_managed_agents_session_async_tools
+
+        attr_accessor budget: Anthropic::Beta::BetaManagedAgentsBudgetLimit?
+
+        attr_accessor created_at: Time
+
+        attr_accessor environment_id: String
+
+        attr_accessor metadata: ::Hash[Symbol, String]
+
+        attr_accessor outcome_evaluations: ::Array[Anthropic::Beta::BetaManagedAgentsOutcomeEvaluationResource]
+
+        attr_accessor resources: ::Array[Anthropic::Models::Beta::Sessions::beta_managed_agents_session_resource]
+
+        attr_accessor stats: Anthropic::Beta::BetaManagedAgentsSessionStats
+
+        attr_accessor status: Anthropic::Models::Beta::BetaManagedAgentsSession::status
+
+        attr_accessor title: String?
+
+        attr_accessor type: :session
+
+        attr_accessor updated_at: Time
+
+        attr_accessor usage: Anthropic::Beta::BetaManagedAgentsSessionUsage
+
+        attr_accessor vault_ids: ::Array[String]
+
+        attr_accessor deployment_id: String?
+
+        def initialize: (
+          id: String,
+          agent: Anthropic::Beta::BetaManagedAgentsSessionAgent,
+          archived_at: Time?,
+          async_tools: Anthropic::Models::Beta::beta_managed_agents_session_async_tools,
+          budget: Anthropic::Beta::BetaManagedAgentsBudgetLimit?,
+          created_at: Time,
+          environment_id: String,
+          metadata: ::Hash[Symbol, String],
+          outcome_evaluations: ::Array[Anthropic::Beta::BetaManagedAgentsOutcomeEvaluationResource],
+          resources: ::Array[Anthropic::Models::Beta::Sessions::beta_managed_agents_session_resource],
+          stats: Anthropic::Beta::BetaManagedAgentsSessionStats,
+          status: Anthropic::Models::Beta::BetaManagedAgentsSession::status,
+          title: String?,
+          updated_at: Time,
+          usage: Anthropic::Beta::BetaManagedAgentsSessionUsage,
+          vault_ids: ::Array[String],
+          ?deployment_id: String?,
+          ?type: :session
+        ) -> void
+
+        def to_hash: -> {
+          id: String,
+          agent: Anthropic::Beta::BetaManagedAgentsSessionAgent,
+          archived_at: Time?,
+          async_tools: Anthropic::Models::Beta::beta_managed_agents_session_async_tools,
+          budget: Anthropic::Beta::BetaManagedAgentsBudgetLimit?,
+          created_at: Time,
+          environment_id: String,
+          metadata: ::Hash[Symbol, String],
+          outcome_evaluations: ::Array[Anthropic::Beta::BetaManagedAgentsOutcomeEvaluationResource],
+          resources: ::Array[Anthropic::Models::Beta::Sessions::beta_managed_agents_session_resource],
+          stats: Anthropic::Beta::BetaManagedAgentsSessionStats,
+          status: Anthropic::Models::Beta::BetaManagedAgentsSession::status,
+          title: String?,
+          type: :session,
+          updated_at: Time,
+          usage: Anthropic::Beta::BetaManagedAgentsSessionUsage,
+          vault_ids: ::Array[String],
+          deployment_id: String?
+        }
+
+        type status = :rescheduling | :running | :idle | :terminated
+
+        module Status
+          extend Anthropic::Internal::Type::Enum
+
+          # Transient error occurred, retrying automatically.
+          RESCHEDULING: :rescheduling
+
+          # Agent is actively executing.
+          RUNNING: :running
+
+          # Agent is waiting for input, including user messages or tool confirmations. Sessions start in idle.
+          IDLE: :idle
+
+          # Session has ended, either due to an error or completion.
+          TERMINATED: :terminated
+
+          def self?.values: -> ::Array[Anthropic::Models::Beta::BetaManagedAgentsSession::status]
+        end
+      end
+    end
+  end
+end

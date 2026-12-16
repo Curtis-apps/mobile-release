@@ -1,0 +1,9 @@
+module Anthropic
+  module Models
+    module Beta
+      module Sessions
+        class BetaManagedAgentsMCPConnectionFailedError = Anthropic::Models::Beta::Sessions::BetaManagedAgentsMCPConnectionFailedErrorObject
+      end
+    end
+  end
+end

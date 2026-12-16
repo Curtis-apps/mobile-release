@@ -1,0 +1,5 @@
+module Anthropic
+  module Models
+    class BetaGatewayTimeoutError = Anthropic::Models::BetaGatewayTimeoutErrorObject
+  end
+end

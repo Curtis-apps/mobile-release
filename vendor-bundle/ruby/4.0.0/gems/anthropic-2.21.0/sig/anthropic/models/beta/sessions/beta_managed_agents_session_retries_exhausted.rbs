@@ -1,0 +1,18 @@
+module Anthropic
+  module Models
+    module Beta
+      module Sessions
+        type beta_managed_agents_session_retries_exhausted =
+          { type: :retries_exhausted }
+
+        class BetaManagedAgentsSessionRetriesExhausted < Anthropic::Internal::Type::BaseModel
+          attr_accessor type: :retries_exhausted
+
+          def initialize: (?type: :retries_exhausted) -> void
+
+          def to_hash: -> { type: :retries_exhausted }
+        end
+      end
+    end
+  end
+end

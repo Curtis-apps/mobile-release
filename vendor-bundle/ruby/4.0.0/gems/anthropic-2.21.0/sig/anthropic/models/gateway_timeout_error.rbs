@@ -1,0 +1,5 @@
+module Anthropic
+  module Models
+    class GatewayTimeoutError = Anthropic::Models::GatewayTimeoutErrorObject
+  end
+end

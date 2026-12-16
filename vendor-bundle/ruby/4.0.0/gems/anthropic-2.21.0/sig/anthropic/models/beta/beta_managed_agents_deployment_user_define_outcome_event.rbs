@@ -1,0 +1,76 @@
+module Anthropic
+  module Models
+    class BetaManagedAgentsDeploymentUserDefineOutcomeEvent = Beta::BetaManagedAgentsDeploymentUserDefineOutcomeEvent
+
+    module Beta
+      type beta_managed_agents_deployment_user_define_outcome_event =
+        {
+          description: String,
+          rubric: Anthropic::Models::Beta::BetaManagedAgentsDeploymentUserDefineOutcomeEvent::rubric,
+          type: :"user.define_outcome",
+          max_iterations: Integer?
+        }
+
+      class BetaManagedAgentsDeploymentUserDefineOutcomeEvent < Anthropic::Internal::Type::BaseModel
+        attr_accessor description: String
+
+        attr_accessor rubric: Anthropic::Models::Beta::BetaManagedAgentsDeploymentUserDefineOutcomeEvent::rubric
+
+        attr_accessor type: :"user.define_outcome"
+
+        attr_accessor max_iterations: Integer?
+
+        def initialize: (
+          description: String,
+          rubric: Anthropic::Models::Beta::BetaManagedAgentsDeploymentUserDefineOutcomeEvent::rubric,
+          ?max_iterations: Integer?,
+          ?type: :"user.define_outcome"
+        ) -> void
+
+        def to_hash: -> {
+          description: String,
+          rubric: Anthropic::Models::Beta::BetaManagedAgentsDeploymentUserDefineOutcomeEvent::rubric,
+          type: :"user.define_outcome",
+          max_iterations: Integer?
+        }
+
+        type rubric =
+          Anthropic::Beta::Sessions::BetaManagedAgentsFileRubric
+          | Anthropic::Beta::Sessions::BetaManagedAgentsTextRubric
+
+        module Rubric
+          extend Anthropic::Internal::Type::Union
+
+          type type_ = :file | :text
+
+          module Type
+            extend Anthropic::Internal::Type::Enum
+
+            FILE: :file
+            TEXT: :text
+
+            def self?.values: -> ::Array[Anthropic::Models::Beta::BetaManagedAgentsDeploymentUserDefineOutcomeEvent::Rubric::type_]
+          end
+
+          def self?.variants: -> ::Array[Anthropic::Models::Beta::BetaManagedAgentsDeploymentUserDefineOutcomeEvent::rubric]
+
+          def self.new:
+            (
+              type: :file | "file",
+              file_id: String
+            ) -> Anthropic::Beta::Sessions::BetaManagedAgentsFileRubric
+            | (
+              type: :text | "text",
+              content: String
+            ) -> Anthropic::Beta::Sessions::BetaManagedAgentsTextRubric
+            | (
+              type: Anthropic::Models::Beta::BetaManagedAgentsDeploymentUserDefineOutcomeEvent::Rubric::type_
+              | String,
+              ?file_id: String,
+              ?content: String
+            ) -> Anthropic::Models::Beta::BetaManagedAgentsDeploymentUserDefineOutcomeEvent::rubric
+        end
+      end
+    end
+  end
+end

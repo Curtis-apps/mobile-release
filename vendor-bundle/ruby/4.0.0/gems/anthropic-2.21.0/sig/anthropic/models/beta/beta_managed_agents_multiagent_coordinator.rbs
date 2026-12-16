@@ -1,0 +1,68 @@
+module Anthropic
+  module Models
+    class BetaManagedAgentsMultiagentCoordinator = Beta::BetaManagedAgentsMultiagentCoordinator
+
+    module Beta
+      type beta_managed_agents_multiagent_coordinator =
+        {
+          agents: ::Array[Anthropic::Models::Beta::BetaManagedAgentsMultiagentCoordinator::agent],
+          type: :coordinator
+        }
+
+      class BetaManagedAgentsMultiagentCoordinator < Anthropic::Internal::Type::BaseModel
+        attr_accessor agents: ::Array[Anthropic::Models::Beta::BetaManagedAgentsMultiagentCoordinator::agent]
+
+        attr_accessor type: :coordinator
+
+        def initialize: (
+          agents: ::Array[Anthropic::Models::Beta::BetaManagedAgentsMultiagentCoordinator::agent],
+          ?type: :coordinator
+        ) -> void
+
+        def to_hash: -> {
+          agents: ::Array[Anthropic::Models::Beta::BetaManagedAgentsMultiagentCoordinator::agent],
+          type: :coordinator
+        }
+
+        type agent =
+          Anthropic::Beta::BetaManagedAgentsAgentReference
+          | Anthropic::Beta::BetaManagedAgentsAdvisor
+
+        module Agent
+          extend Anthropic::Internal::Type::Union
+
+          type type_ = :agent | :advisor
+
+          module Type
+            extend Anthropic::Internal::Type::Enum
+
+            AGENT: :agent
+            ADVISOR: :advisor
+
+            def self?.values: -> ::Array[Anthropic::Models::Beta::BetaManagedAgentsMultiagentCoordinator::Agent::type_]
+          end
+
+          def self?.variants: -> ::Array[Anthropic::Models::Beta::BetaManagedAgentsMultiagentCoordinator::agent]
+
+          def self.new:
+            (
+              type: :agent | "agent",
+              id: String,
+              version: Integer
+            ) -> Anthropic::Beta::BetaManagedAgentsAgentReference
+            | (
+              type: :advisor | "advisor",
+              model: String
+            ) -> Anthropic::Beta::BetaManagedAgentsAdvisor
+            | (
+              type: Anthropic::Models::Beta::BetaManagedAgentsMultiagentCoordinator::Agent::type_
+              | String,
+              ?id: String,
+              ?version: Integer,
+              ?model: String
+            ) -> Anthropic::Models::Beta::BetaManagedAgentsMultiagentCoordinator::agent
+        end
+      end
+    end
+  end
+end

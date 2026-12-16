@@ -1,0 +1,9 @@
+module Anthropic
+  module Models
+    class BetaManagedAgentsSessionResourceNotFoundDeploymentPausedReasonError = Beta::BetaManagedAgentsSessionResourceNotFoundDeploymentPausedReasonError
+
+    module Beta
+      class BetaManagedAgentsSessionResourceNotFoundDeploymentPausedReasonError = Anthropic::Models::Beta::BetaManagedAgentsSessionResourceNotFoundDeploymentPausedReasonErrorObject
+    end
+  end
+end

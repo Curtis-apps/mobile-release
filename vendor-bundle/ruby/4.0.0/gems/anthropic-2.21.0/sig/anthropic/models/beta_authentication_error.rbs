@@ -1,0 +1,5 @@
+module Anthropic
+  module Models
+    class BetaAuthenticationError = Anthropic::Models::BetaAuthenticationErrorObject
+  end
+end

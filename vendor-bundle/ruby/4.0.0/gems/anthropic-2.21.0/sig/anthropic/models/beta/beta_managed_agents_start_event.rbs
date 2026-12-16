@@ -1,0 +1,29 @@
+module Anthropic
+  module Models
+    class BetaManagedAgentsStartEvent = Beta::BetaManagedAgentsStartEvent
+
+    module Beta
+      type beta_managed_agents_start_event =
+        {
+          event: Anthropic::Models::Beta::beta_managed_agents_start_event_preview,
+          type: :event_start
+        }
+
+      class BetaManagedAgentsStartEvent < Anthropic::Internal::Type::BaseModel
+        attr_accessor event: Anthropic::Models::Beta::beta_managed_agents_start_event_preview
+
+        attr_accessor type: :event_start
+
+        def initialize: (
+          event: Anthropic::Models::Beta::beta_managed_agents_start_event_preview,
+          ?type: :event_start
+        ) -> void
+
+        def to_hash: -> {
+          event: Anthropic::Models::Beta::beta_managed_agents_start_event_preview,
+          type: :event_start
+        }
+      end
+    end
+  end
+end

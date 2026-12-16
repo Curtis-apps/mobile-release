@@ -1,0 +1,5 @@
+module Anthropic
+  module Models
+    class ToolSearchToolResultError = Anthropic::Models::ToolSearchToolResultErrorObject
+  end
+end

@@ -1,0 +1,9 @@
+module Anthropic
+  module Models
+    class BetaManagedAgentsSessionCreationRejectedRunError = Beta::BetaManagedAgentsSessionCreationRejectedRunError
+
+    module Beta
+      class BetaManagedAgentsSessionCreationRejectedRunError = Anthropic::Models::Beta::BetaManagedAgentsSessionCreationRejectedRunErrorObject
+    end
+  end
+end

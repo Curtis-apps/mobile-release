@@ -1,0 +1,51 @@
+{
+  $schema: "https://docs.renovatebot.com/renovate-schema.json",
+  extends: [
+    "config:recommended",
+    "helpers:pinGitHubActionDigests",
+    ":dependencyDashboard",
+    ":semanticCommitsDisabled",
+  ],
+  labels: ["dependencies"],
+  timezone: "Asia/Tokyo",
+  schedule: ["after 9am on friday", "before 6pm on friday"],
+  rebaseWhen: "behind-base-branch",
+  lockFileMaintenance: {
+    enabled: false,
+  },
+  vulnerabilityAlerts: {
+    enabled: true,
+    labels: ["dependencies", "security"],
+  },
+  packageRules: [
+    {
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchDepTypes": [
+        "action"
+      ],
+      "matchFileNames": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/publish-gem.yml",
+        ".github/workflows/update-public-suffix-list.yml",
+        ".github/workflows/actions-lock.yml"
+      ],
+      "pinDigests": false
+    },
+    {
+      matchUpdateTypes: ["major"],
+      addLabels: ["dependencies:major"],
+    },
+    {
+      matchManagers: ["github-actions"],
+      groupName: "github actions",
+      minimumReleaseAge: "7 days",
+    },
+    {
+      matchDepTypes: ["devDependencies"],
+      groupName: "development dependencies",
+      minimumReleaseAge: "3 days",
+    },
+  ],
+}

@@ -1,0 +1,22 @@
+module Anthropic
+  module Models
+    class BetaManagedAgentsAgentReference = Beta::BetaManagedAgentsAgentReference
+
+    module Beta
+      type beta_managed_agents_agent_reference =
+        { id: String, type: :agent, version: Integer }
+
+      class BetaManagedAgentsAgentReference < Anthropic::Internal::Type::BaseModel
+        attr_accessor id: String
+
+        attr_accessor type: :agent
+
+        attr_accessor version: Integer
+
+        def initialize: (id: String, version: Integer, ?type: :agent) -> void
+
+        def to_hash: -> { id: String, type: :agent, version: Integer }
+      end
+    end
+  end
+end

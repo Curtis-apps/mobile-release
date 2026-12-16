@@ -1,0 +1,24 @@
+module Anthropic
+  module Models
+    class BetaManagedAgentsAgentParams = Beta::BetaManagedAgentsAgentParams
+
+    module Beta
+      type beta_managed_agents_agent_params =
+        { id: String, type: :agent, version: Integer }
+
+      class BetaManagedAgentsAgentParams < Anthropic::Internal::Type::BaseModel
+        attr_accessor id: String
+
+        attr_accessor type: :agent
+
+        attr_reader version: Integer?
+
+        def version=: (Integer) -> Integer
+
+        def initialize: (id: String, ?version: Integer, ?type: :agent) -> void
+
+        def to_hash: -> { id: String, type: :agent, version: Integer }
+      end
+    end
+  end
+end

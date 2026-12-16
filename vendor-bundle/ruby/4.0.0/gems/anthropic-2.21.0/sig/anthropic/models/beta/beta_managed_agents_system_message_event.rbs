@@ -1,0 +1,39 @@
+module Anthropic
+  module Models
+    class BetaManagedAgentsSystemMessageEvent = Beta::BetaManagedAgentsSystemMessageEvent
+
+    module Beta
+      type beta_managed_agents_system_message_event =
+        {
+          id: String,
+          content: ::Array[Anthropic::Beta::BetaManagedAgentsSystemContentBlock],
+          type: :"system.message",
+          processed_at: Time?
+        }
+
+      class BetaManagedAgentsSystemMessageEvent < Anthropic::Internal::Type::BaseModel
+        attr_accessor id: String
+
+        attr_accessor content: ::Array[Anthropic::Beta::BetaManagedAgentsSystemContentBlock]
+
+        attr_accessor type: :"system.message"
+
+        attr_accessor processed_at: Time?
+
+        def initialize: (
+          id: String,
+          content: ::Array[Anthropic::Beta::BetaManagedAgentsSystemContentBlock],
+          ?processed_at: Time?,
+          ?type: :"system.message"
+        ) -> void
+
+        def to_hash: -> {
+          id: String,
+          content: ::Array[Anthropic::Beta::BetaManagedAgentsSystemContentBlock],
+          type: :"system.message",
+          processed_at: Time?
+        }
+      end
+    end
+  end
+end

@@ -1,0 +1,9 @@
+module Anthropic
+  module Models
+    class BetaManagedAgentsMCPEgressBlockedRunError = Beta::BetaManagedAgentsMCPEgressBlockedRunError
+
+    module Beta
+      class BetaManagedAgentsMCPEgressBlockedRunError = Anthropic::Models::Beta::BetaManagedAgentsMCPEgressBlockedRunErrorObject
+    end
+  end
+end

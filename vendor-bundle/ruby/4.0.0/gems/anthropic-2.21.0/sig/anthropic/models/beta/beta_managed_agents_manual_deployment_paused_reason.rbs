@@ -1,0 +1,18 @@
+module Anthropic
+  module Models
+    class BetaManagedAgentsManualDeploymentPausedReason = Beta::BetaManagedAgentsManualDeploymentPausedReason
+
+    module Beta
+      type beta_managed_agents_manual_deployment_paused_reason =
+        { type: :manual }
+
+      class BetaManagedAgentsManualDeploymentPausedReason < Anthropic::Internal::Type::BaseModel
+        attr_accessor type: :manual
+
+        def initialize: (?type: :manual) -> void
+
+        def to_hash: -> { type: :manual }
+      end
+    end
+  end
+end

@@ -1,0 +1,69 @@
+module Anthropic
+  module Models
+    module Beta
+      module MemoryStores
+        type beta_managed_agents_memory =
+          {
+            id: String,
+            :content_sha256 => String,
+            content_size_bytes: Integer,
+            created_at: Time,
+            memory_store_id: String,
+            memory_version_id: String,
+            path: String,
+            type: :memory,
+            updated_at: Time,
+            content: String?
+          }
+
+        class BetaManagedAgentsMemory < Anthropic::Internal::Type::BaseModel
+          attr_accessor id: String
+
+          attr_accessor content_sha256: String
+
+          attr_accessor content_size_bytes: Integer
+
+          attr_accessor created_at: Time
+
+          attr_accessor memory_store_id: String
+
+          attr_accessor memory_version_id: String
+
+          attr_accessor path: String
+
+          attr_accessor type: :memory
+
+          attr_accessor updated_at: Time
+
+          attr_accessor content: String?
+
+          def initialize: (
+            id: String,
+            content_sha256: String,
+            content_size_bytes: Integer,
+            created_at: Time,
+            memory_store_id: String,
+            memory_version_id: String,
+            path: String,
+            updated_at: Time,
+            ?content: String?,
+            ?type: :memory
+          ) -> void
+
+          def to_hash: -> {
+            id: String,
+            :content_sha256 => String,
+            content_size_bytes: Integer,
+            created_at: Time,
+            memory_store_id: String,
+            memory_version_id: String,
+            path: String,
+            type: :memory,
+            updated_at: Time,
+            content: String?
+          }
+        end
+      end
+    end
+  end
+end

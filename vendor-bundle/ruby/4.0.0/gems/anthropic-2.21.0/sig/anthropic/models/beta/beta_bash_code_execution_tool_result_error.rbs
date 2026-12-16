@@ -1,0 +1,9 @@
+module Anthropic
+  module Models
+    class BetaBashCodeExecutionToolResultError = Beta::BetaBashCodeExecutionToolResultError
+
+    module Beta
+      class BetaBashCodeExecutionToolResultError = Anthropic::Models::Beta::BetaBashCodeExecutionToolResultErrorObject
+    end
+  end
+end

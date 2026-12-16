@@ -1,0 +1,9 @@
+module Anthropic
+  module Models
+    class BetaManagedAgentsSelfHostedResourcesUnsupportedRunError = Beta::BetaManagedAgentsSelfHostedResourcesUnsupportedRunError
+
+    module Beta
+      class BetaManagedAgentsSelfHostedResourcesUnsupportedRunError = Anthropic::Models::Beta::BetaManagedAgentsSelfHostedResourcesUnsupportedRunErrorObject
+    end
+  end
+end

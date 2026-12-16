@@ -1,0 +1,9 @@
+module Anthropic
+  module Models
+    class BetaManagedAgentsSelfHostedResourcesUnsupportedDeploymentPausedReasonError = Beta::BetaManagedAgentsSelfHostedResourcesUnsupportedDeploymentPausedReasonError
+
+    module Beta
+      class BetaManagedAgentsSelfHostedResourcesUnsupportedDeploymentPausedReasonError = Anthropic::Models::Beta::BetaManagedAgentsSelfHostedResourcesUnsupportedDeploymentPausedReasonErrorObject
+    end
+  end
+end

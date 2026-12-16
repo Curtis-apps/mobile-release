@@ -1,0 +1,9 @@
+module Anthropic
+  module Models
+    module Beta
+      module Sessions
+        module BetaManagedAgentsWorkflowRunError = Anthropic::Models::Beta::Sessions::BetaManagedAgentsWorkflowRunErrorObject
+      end
+    end
+  end
+end

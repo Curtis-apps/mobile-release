@@ -1,0 +1,5 @@
+module Anthropic
+  module Models
+    class BetaNotFoundError = Anthropic::Models::BetaNotFoundErrorObject
+  end
+end

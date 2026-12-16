@@ -1,0 +1,17 @@
+module Anthropic
+  module Models
+    class BetaManagedAgentsEffortMedium = Beta::BetaManagedAgentsEffortMedium
+
+    module Beta
+      type beta_managed_agents_effort_medium = { type: :medium }
+
+      class BetaManagedAgentsEffortMedium < Anthropic::Internal::Type::BaseModel
+        attr_accessor type: :medium
+
+        def initialize: (?type: :medium) -> void
+
+        def to_hash: -> { type: :medium }
+      end
+    end
+  end
+end

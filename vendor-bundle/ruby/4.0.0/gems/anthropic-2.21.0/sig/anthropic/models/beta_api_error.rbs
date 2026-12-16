@@ -1,0 +1,5 @@
+module Anthropic
+  module Models
+    class BetaAPIError = Anthropic::Models::BetaAPIErrorObject
+  end
+end

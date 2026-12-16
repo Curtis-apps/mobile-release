@@ -1,0 +1,39 @@
+module Anthropic
+  module Models
+    class BetaManagedAgentsMCPToolset = Beta::BetaManagedAgentsMCPToolset
+
+    module Beta
+      type beta_managed_agents_mcp_toolset =
+        {
+          configs: ::Array[Anthropic::Beta::BetaManagedAgentsMCPToolConfig],
+          default_config: Anthropic::Beta::BetaManagedAgentsMCPToolsetDefaultConfig,
+          mcp_server_name: String,
+          type: :mcp_toolset
+        }
+
+      class BetaManagedAgentsMCPToolset < Anthropic::Internal::Type::BaseModel
+        attr_accessor configs: ::Array[Anthropic::Beta::BetaManagedAgentsMCPToolConfig]
+
+        attr_accessor default_config: Anthropic::Beta::BetaManagedAgentsMCPToolsetDefaultConfig
+
+        attr_accessor mcp_server_name: String
+
+        attr_accessor type: :mcp_toolset
+
+        def initialize: (
+          configs: ::Array[Anthropic::Beta::BetaManagedAgentsMCPToolConfig],
+          default_config: Anthropic::Beta::BetaManagedAgentsMCPToolsetDefaultConfig,
+          mcp_server_name: String,
+          ?type: :mcp_toolset
+        ) -> void
+
+        def to_hash: -> {
+          configs: ::Array[Anthropic::Beta::BetaManagedAgentsMCPToolConfig],
+          default_config: Anthropic::Beta::BetaManagedAgentsMCPToolsetDefaultConfig,
+          mcp_server_name: String,
+          type: :mcp_toolset
+        }
+      end
+    end
+  end
+end

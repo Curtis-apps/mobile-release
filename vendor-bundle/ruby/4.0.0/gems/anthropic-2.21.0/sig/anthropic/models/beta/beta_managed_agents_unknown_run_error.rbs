@@ -1,0 +1,9 @@
+module Anthropic
+  module Models
+    class BetaManagedAgentsUnknownRunError = Beta::BetaManagedAgentsUnknownRunError
+
+    module Beta
+      class BetaManagedAgentsUnknownRunError = Anthropic::Models::Beta::BetaManagedAgentsUnknownRunErrorObject
+    end
+  end
+end

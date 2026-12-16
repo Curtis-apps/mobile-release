@@ -1,0 +1,9 @@
+module Anthropic
+  module Models
+    module Beta
+      module Sessions
+        class BetaManagedAgentsUnknownError = Anthropic::Models::Beta::Sessions::BetaManagedAgentsUnknownErrorObject
+      end
+    end
+  end
+end

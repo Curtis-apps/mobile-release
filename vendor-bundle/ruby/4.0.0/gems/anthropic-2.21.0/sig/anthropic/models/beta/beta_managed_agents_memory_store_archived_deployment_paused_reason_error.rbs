@@ -1,0 +1,9 @@
+module Anthropic
+  module Models
+    class BetaManagedAgentsMemoryStoreArchivedDeploymentPausedReasonError = Beta::BetaManagedAgentsMemoryStoreArchivedDeploymentPausedReasonError
+
+    module Beta
+      class BetaManagedAgentsMemoryStoreArchivedDeploymentPausedReasonError = Anthropic::Models::Beta::BetaManagedAgentsMemoryStoreArchivedDeploymentPausedReasonErrorObject
+    end
+  end
+end

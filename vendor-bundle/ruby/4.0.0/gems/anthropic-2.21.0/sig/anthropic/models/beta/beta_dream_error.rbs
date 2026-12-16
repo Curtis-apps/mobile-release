@@ -1,0 +1,9 @@
+module Anthropic
+  module Models
+    class BetaDreamError = Beta::BetaDreamError
+
+    module Beta
+      class BetaDreamError = Anthropic::Models::Beta::BetaDreamErrorObject
+    end
+  end
+end

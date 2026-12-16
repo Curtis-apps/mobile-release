@@ -1,0 +1,173 @@
+module Anthropic
+  module Models
+    module Beta
+      type agent_update_params =
+        {
+          agent_id: String,
+          description: String?,
+          execution_identity: Anthropic::Models::Beta::beta_managed_agents_execution_identity_params?,
+          mcp_servers: ::Array[Anthropic::Beta::BetaManagedAgentsURLMCPServerParams]?,
+          metadata: ::Hash[Symbol, String?]?,
+          model: Anthropic::Models::Beta::AgentUpdateParams::model,
+          multiagent: Anthropic::Models::Beta::beta_managed_agents_multiagent_params?,
+          name: String,
+          skills: ::Array[Anthropic::Models::Beta::beta_managed_agents_skill_params]?,
+          system_: String?,
+          tools: ::Array[Anthropic::Models::Beta::AgentUpdateParams::tool]?,
+          version: Integer,
+          betas: ::Array[Anthropic::Models::anthropic_beta],
+          workspace_id: String
+        }
+        & Anthropic::Internal::Type::request_parameters
+
+      class AgentUpdateParams < Anthropic::Internal::Type::BaseModel
+        extend Anthropic::Internal::Type::RequestParameters::Converter
+        include Anthropic::Internal::Type::RequestParameters
+
+        attr_accessor agent_id: String
+
+        attr_accessor description: String?
+
+        attr_accessor execution_identity: Anthropic::Models::Beta::beta_managed_agents_execution_identity_params?
+
+        attr_accessor mcp_servers: ::Array[Anthropic::Beta::BetaManagedAgentsURLMCPServerParams]?
+
+        attr_accessor metadata: ::Hash[Symbol, String?]?
+
+        attr_reader model: Anthropic::Models::Beta::AgentUpdateParams::model?
+
+        def model=: (
+          Anthropic::Models::Beta::AgentUpdateParams::model
+        ) -> Anthropic::Models::Beta::AgentUpdateParams::model
+
+        attr_accessor multiagent: Anthropic::Models::Beta::beta_managed_agents_multiagent_params?
+
+        attr_reader name: String?
+
+        def name=: (String) -> String
+
+        attr_accessor skills: ::Array[Anthropic::Models::Beta::beta_managed_agents_skill_params]?
+
+        attr_accessor system_: String?
+
+        attr_accessor tools: ::Array[Anthropic::Models::Beta::AgentUpdateParams::tool]?
+
+        attr_reader version: Integer?
+
+        def version=: (Integer) -> Integer
+
+        attr_reader betas: ::Array[Anthropic::Models::anthropic_beta]?
+
+        def betas=: (
+          ::Array[Anthropic::Models::anthropic_beta]
+        ) -> ::Array[Anthropic::Models::anthropic_beta]
+
+        attr_reader workspace_id: String?
+
+        def workspace_id=: (String) -> String
+
+        def initialize: (
+          agent_id: String,
+          ?description: String?,
+          ?execution_identity: Anthropic::Models::Beta::beta_managed_agents_execution_identity_params?,
+          ?mcp_servers: ::Array[Anthropic::Beta::BetaManagedAgentsURLMCPServerParams]?,
+          ?metadata: ::Hash[Symbol, String?]?,
+          ?model: Anthropic::Models::Beta::AgentUpdateParams::model,
+          ?multiagent: Anthropic::Models::Beta::beta_managed_agents_multiagent_params?,
+          ?name: String,
+          ?skills: ::Array[Anthropic::Models::Beta::beta_managed_agents_skill_params]?,
+          ?system_: String?,
+          ?tools: ::Array[Anthropic::Models::Beta::AgentUpdateParams::tool]?,
+          ?version: Integer,
+          ?betas: ::Array[Anthropic::Models::anthropic_beta],
+          ?workspace_id: String,
+          ?request_options: Anthropic::request_opts
+        ) -> void
+
+        def to_hash: -> {
+          agent_id: String,
+          description: String?,
+          execution_identity: Anthropic::Models::Beta::beta_managed_agents_execution_identity_params?,
+          mcp_servers: ::Array[Anthropic::Beta::BetaManagedAgentsURLMCPServerParams]?,
+          metadata: ::Hash[Symbol, String?]?,
+          model: Anthropic::Models::Beta::AgentUpdateParams::model,
+          multiagent: Anthropic::Models::Beta::beta_managed_agents_multiagent_params?,
+          name: String,
+          skills: ::Array[Anthropic::Models::Beta::beta_managed_agents_skill_params]?,
+          system_: String?,
+          tools: ::Array[Anthropic::Models::Beta::AgentUpdateParams::tool]?,
+          version: Integer,
+          betas: ::Array[Anthropic::Models::anthropic_beta],
+          workspace_id: String,
+          request_options: Anthropic::RequestOptions
+        }
+
+        type model =
+          Anthropic::Beta::BetaManagedAgentsModelConfigParams
+          | Anthropic::Models::Beta::beta_managed_agents_model
+
+        module Model
+          extend Anthropic::Internal::Type::Union
+
+          def self?.variants: -> ::Array[Anthropic::Models::Beta::AgentUpdateParams::model]
+        end
+
+        type tool =
+          Anthropic::Beta::BetaManagedAgentsAgentToolset20260401Params
+          | Anthropic::Beta::BetaManagedAgentsMCPToolsetParams
+          | Anthropic::Beta::BetaManagedAgentsCustomToolParams
+
+        module Tool
+          extend Anthropic::Internal::Type::Union
+
+          type type_ = :agent_toolset_20260401 | :mcp_toolset | :custom
+
+          module Type
+            extend Anthropic::Internal::Type::Enum
+
+            AGENT_TOOLSET_20260401: :agent_toolset_20260401
+            MCP_TOOLSET: :mcp_toolset
+            CUSTOM: :custom
+
+            def self?.values: -> ::Array[Anthropic::Models::Beta::AgentUpdateParams::Tool::type_]
+          end
+
+          def self?.variants: -> ::Array[Anthropic::Models::Beta::AgentUpdateParams::tool]
+
+          def self.new:
+            (
+              type: :agent_toolset_20260401 | "agent_toolset_20260401",
+              ?configs: ::Array[Anthropic::Models::Beta::beta_managed_agents_agent_tool_config_params],
+              ?default_config: Anthropic::Beta::BetaManagedAgentsAgentToolsetDefaultConfigParams?
+            ) -> Anthropic::Beta::BetaManagedAgentsAgentToolset20260401Params
+            | (
+              type: :mcp_toolset | "mcp_toolset",
+              mcp_server_name: String,
+              ?configs: ::Array[Anthropic::Beta::BetaManagedAgentsMCPToolConfigParams],
+              ?default_config: Anthropic::Beta::BetaManagedAgentsMCPToolsetDefaultConfigParams?
+            ) -> Anthropic::Beta::BetaManagedAgentsMCPToolsetParams
+            | (
+              type: :custom | "custom",
+              description: String,
+              input_schema: Anthropic::Beta::BetaManagedAgentsCustomToolInputSchema,
+              name: String,
+              ?permission_policy: Anthropic::Models::Beta::BetaManagedAgentsCustomToolParams::permission_policy?
+            ) -> Anthropic::Beta::BetaManagedAgentsCustomToolParams
+            | (
+              type: Anthropic::Models::Beta::AgentUpdateParams::Tool::type_
+              | String,
+              ?configs: ::Array[Anthropic::Models::Beta::beta_managed_agents_agent_tool_config_params]
+              | ::Array[Anthropic::Beta::BetaManagedAgentsMCPToolConfigParams],
+              ?default_config: Anthropic::Beta::BetaManagedAgentsAgentToolsetDefaultConfigParams?
+              | Anthropic::Beta::BetaManagedAgentsMCPToolsetDefaultConfigParams?,
+              ?mcp_server_name: String,
+              ?description: String,
+              ?input_schema: Anthropic::Beta::BetaManagedAgentsCustomToolInputSchema,
+              ?name: String,
+              ?permission_policy: Anthropic::Models::Beta::BetaManagedAgentsCustomToolParams::permission_policy?
+            ) -> Anthropic::Models::Beta::AgentUpdateParams::tool
+        end
+      end
+    end
+  end
+end

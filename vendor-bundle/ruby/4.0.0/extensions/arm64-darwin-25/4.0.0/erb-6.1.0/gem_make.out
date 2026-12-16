@@ -1,0 +1,21 @@
+current directory: /private/tmp/claude-501/-Users-pablo-Projects-CurtisCore/735f82d7-d711-49c4-b539-dfae9e650602/scratchpad/mr-fix/vendor-bundle/ruby/4.0.0/gems/erb-6.1.0/ext/erb/escape
+/opt/homebrew/opt/ruby/bin/ruby extconf.rb
+checking for rb_ext_ractor_safe() in ruby.h... yes
+checking for arm_neon.h... yes
+creating Makefile
+
+current directory: /private/tmp/claude-501/-Users-pablo-Projects-CurtisCore/735f82d7-d711-49c4-b539-dfae9e650602/scratchpad/mr-fix/vendor-bundle/ruby/4.0.0/gems/erb-6.1.0/ext/erb/escape
+make -j3 DESTDIR\= sitearchdir\=./.gem.20261216-20073-25jzz3 sitelibdir\=./.gem.20261216-20073-25jzz3 clean
+
+current directory: /private/tmp/claude-501/-Users-pablo-Projects-CurtisCore/735f82d7-d711-49c4-b539-dfae9e650602/scratchpad/mr-fix/vendor-bundle/ruby/4.0.0/gems/erb-6.1.0/ext/erb/escape
+make -j3 DESTDIR\= sitearchdir\=./.gem.20261216-20073-25jzz3 sitelibdir\=./.gem.20261216-20073-25jzz3
+compiling escape.c
+linking shared-object erb/escape.bundle
+ld: warning: search path '/opt/homebrew/Cellar/openssl@4/4.0.3/lib' not found
+
+current directory: /private/tmp/claude-501/-Users-pablo-Projects-CurtisCore/735f82d7-d711-49c4-b539-dfae9e650602/scratchpad/mr-fix/vendor-bundle/ruby/4.0.0/gems/erb-6.1.0/ext/erb/escape
+make -j3 DESTDIR\= sitearchdir\=./.gem.20261216-20073-25jzz3 sitelibdir\=./.gem.20261216-20073-25jzz3 install
+/usr/bin/install -c -m 0755 escape.bundle ./.gem.20261216-20073-25jzz3/erb
+
+current directory: /private/tmp/claude-501/-Users-pablo-Projects-CurtisCore/735f82d7-d711-49c4-b539-dfae9e650602/scratchpad/mr-fix/vendor-bundle/ruby/4.0.0/gems/erb-6.1.0/ext/erb/escape
+make DESTDIR\= sitearchdir\=./.gem.20261216-20073-25jzz3 sitelibdir\=./.gem.20261216-20073-25jzz3 clean

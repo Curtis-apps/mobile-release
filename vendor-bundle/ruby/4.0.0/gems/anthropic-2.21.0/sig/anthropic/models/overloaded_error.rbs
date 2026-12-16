@@ -1,0 +1,5 @@
+module Anthropic
+  module Models
+    class OverloadedError = Anthropic::Models::OverloadedErrorObject
+  end
+end

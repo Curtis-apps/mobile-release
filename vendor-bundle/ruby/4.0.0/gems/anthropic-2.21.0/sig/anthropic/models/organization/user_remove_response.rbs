@@ -1,0 +1,24 @@
+module Anthropic
+  module Models
+    module Organization
+      type user_remove_response =
+        { id: String, type: :user_deleted, user_id: String }
+
+      class UserRemoveResponse < Anthropic::Internal::Type::BaseModel
+        attr_accessor id: String
+
+        attr_accessor type: :user_deleted
+
+        attr_accessor user_id: String
+
+        def initialize: (
+          id: String,
+          user_id: String,
+          ?type: :user_deleted
+        ) -> void
+
+        def to_hash: -> { id: String, type: :user_deleted, user_id: String }
+      end
+    end
+  end
+end

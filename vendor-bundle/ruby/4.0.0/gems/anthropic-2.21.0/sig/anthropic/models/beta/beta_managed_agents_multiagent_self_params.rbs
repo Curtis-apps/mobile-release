@@ -1,0 +1,17 @@
+module Anthropic
+  module Models
+    class BetaManagedAgentsMultiagentSelfParams = Beta::BetaManagedAgentsMultiagentSelfParams
+
+    module Beta
+      type beta_managed_agents_multiagent_self_params = { type: :self }
+
+      class BetaManagedAgentsMultiagentSelfParams < Anthropic::Internal::Type::BaseModel
+        attr_accessor type: :self
+
+        def initialize: (?type: :self) -> void
+
+        def to_hash: -> { type: :self }
+      end
+    end
+  end
+end

@@ -1,0 +1,5 @@
+module Anthropic
+  module Models
+    class PermissionError = Anthropic::Models::PermissionErrorObject
+  end
+end

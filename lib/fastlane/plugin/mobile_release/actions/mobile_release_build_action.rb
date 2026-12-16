@@ -4,6 +4,7 @@ require "fastlane/action"
 require_relative "../helper/config"
 require_relative "../helper/credentials"
 require_relative "../helper/shell"
+require_relative "../helper/manual_signing"
 require_relative "../helper/adapters"
 require_relative "../helper/hooks"
 require_relative "mobile_release_build_number_action"
@@ -38,13 +39,15 @@ module Fastlane
           android(adapter, app, environment, number, params)
         end
       rescue Fastlane::MobileRelease::ConfigError, Fastlane::MobileRelease::CredentialsError,
-             Fastlane::MobileRelease::BuildError => e
+             Fastlane::MobileRelease::BuildError, Fastlane::MobileRelease::SigningError => e
         UI.user_error!(e.message)
       end
 
       def self.ios(adapter, app, environment, number, env)
+        signing = Fastlane::MobileRelease::ManualSigning.from_env(env)
         archive = adapter.archive_ios(app: app, environment: environment, build_number: number,
-                                      key: Fastlane::MobileRelease::Credentials.app_store_connect(env))
+                                      key: signing ? nil : Fastlane::MobileRelease::Credentials.app_store_connect(env),
+                                      signing: signing)
         Actions.lane_context[SharedValues::MOBILE_RELEASE_ARCHIVE_PATH] = archive
         UI.success("Archived #{archive}")
         archive

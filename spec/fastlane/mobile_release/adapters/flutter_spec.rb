@@ -44,6 +44,26 @@ RSpec.describe Fastlane::MobileRelease::Adapters::Flutter do
     end
   end
 
+  it "archives with the installed profile: project switched to manual, nothing overridden, no API key" do
+    Dir.mktmpdir do |root|
+      FileUtils.mkdir_p(File.join(root, "ios/Runner.xcworkspace"))
+      shell, calls = fake_shell(root)
+      signing = instance_double(Fastlane::MobileRelease::ManualSigning, verify_archive!: nil)
+      allow(signing).to receive(:apply)
+
+      build(config(flavor: "brand", configuration: "Release-brandUat"), root, shell) do |adapter, app, env|
+        adapter.archive_ios(app: app, environment: env, build_number: 7, key: nil, signing: signing)
+      end
+
+      expect(signing).to have_received(:apply).with(project: "#{root}/ios/Runner.xcodeproj",
+                                                    configuration: "Release-brandUat", team_id: "ABCDE12345")
+      expect(calls[1]).to include("-configuration", "Release-brandUat")
+      expect(calls[1]).not_to include("-allowProvisioningUpdates", "CODE_SIGN_STYLE=Automatic")
+      expect(calls[1].grep(/\A(CODE_SIGN|PROVISIONING|DEVELOPMENT_TEAM)/)).to be_empty
+      expect(signing).to have_received(:verify_archive!).with("#{root}/build/ios/archive/brand.xcarchive")
+    end
+  end
+
   it "uses the environment's flavor for the scheme and configuration" do
     Dir.mktmpdir do |root|
       shell, calls = fake_shell(root)

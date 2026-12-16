@@ -1,0 +1,9 @@
+module Anthropic
+  module Models
+    module Beta
+      module Sessions
+        class BetaManagedAgentsModelOverloadedError = Anthropic::Models::Beta::Sessions::BetaManagedAgentsModelOverloadedErrorObject
+      end
+    end
+  end
+end
