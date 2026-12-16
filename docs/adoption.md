@@ -88,6 +88,17 @@ service `mobile-release`:
 security add-generic-password -s mobile-release -a ASC_KEY_CONTENT -w "$(cat AuthKey_ABC123.p8)"
 ```
 
+### Manual iOS signing on a shared Mac
+
+Automatic signing with the API key needs Apple to hand this machine a development certificate,
+which fails on a shared self-hosted Mac whose private key lives elsewhere. `ship.yml` can sign with a
+distribution certificate and provisioning profile you already have instead: pass
+`IOS_DISTRIBUTION_CERT_BASE64` (a `.p12`), `IOS_P12_PASSWORD` and `IOS_PROVISIONING_PROFILE_BASE64`
+(the profile of this app and environment). The iOS job then runs `mobile-release signing install`
+(host lock, per-job keychain, profile installed), archives with only the app target switched to
+manual signing, exports with that profile, and always runs `signing cleanup` (keychain, profile and
+lock removed). Without the certificate secret, signing stays automatic.
+
 ## 5. Ship from a laptop
 
 ```bash
@@ -100,6 +111,9 @@ one), builds, then uploads to the environment's destination: TestFlight (waiting
 the Play track in `release.yml`, or Firebase.
 
 ## 6. Ship from CI
+
+`ship.yml` also takes `build-number` (use this number instead of the computed one; the caller keeps it
+monotonic) and `gradle-opts` (GRADLE_OPTS for the Android job).
 
 Copy [`examples/workflows/release.yml`](../examples/workflows/release.yml) to
 `.github/workflows/release.yml` and change the app name. It:

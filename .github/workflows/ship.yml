@@ -55,6 +55,22 @@ on:
       ruby-version:
         type: string
         default: "3.3"
+      build-number:
+        description: >-
+          Use this build number for every platform instead of the computed one (the next store
+          number, or minutes since the epoch for Firebase-only environments). The caller owns
+          monotonicity: it must exceed the last store build, and a re-run of the same workflow
+          run reuses the same number.
+        type: string
+        default: ""
+      gradle-opts:
+        description: GRADLE_OPTS for the Android job (memory caps on a shared host)
+        type: string
+        default: ""
+      ios-signing-lock:
+        description: Lock directory, relative to $HOME, held while the iOS job holds the signing certificate
+        type: string
+        default: ".cache/curtis-ci/ios-signing.lock"
     secrets:
       ASC_KEY_ID:
       ASC_ISSUER_ID:
@@ -64,6 +80,13 @@ on:
       ANDROID_KEYSTORE_PASSWORD:
       ANDROID_KEY_ALIAS:
       ANDROID_KEY_PASSWORD:
+      IOS_DISTRIBUTION_CERT_BASE64:
+        description: >-
+          Optional manual iOS signing (with IOS_P12_PASSWORD and the provisioning profile of this app
+          and environment in IOS_PROVISIONING_PROFILE_BASE64): a per-job keychain holds the
+          certificate. Without it, signing is automatic with the App Store Connect key.
+      IOS_P12_PASSWORD:
+      IOS_PROVISIONING_PROFILE_BASE64:
       FIREBASE_SERVICE_ACCOUNT:
       FIREBASE_APP_ID_IOS:
       FIREBASE_APP_ID_ANDROID:
@@ -96,10 +119,12 @@ jobs:
       run:
         working-directory: ${{ inputs.working-directory }}
     steps:
-      - uses: actions/checkout@v4
+      - if: inputs.build-number == ''
+        uses: actions/checkout@v4
         with:
           fetch-depth: 0 # tags and history for the release notes
-      - uses: Curtis-apps/mobile-release/.github/actions/setup@v1
+      - if: inputs.build-number == ''
+        uses: Curtis-apps/mobile-release/.github/actions/setup@v1
         with:
           working-directory: ${{ inputs.working-directory }}
           ruby-version: ${{ inputs.ruby-version }}
@@ -107,7 +132,13 @@ jobs:
         env:
           APP: ${{ inputs.app }}
           ENVIRONMENT: ${{ inputs.environment }}
+          GIVEN: ${{ inputs.build-number }}
         run: |
+          if [ -n "$GIVEN" ]; then
+            [[ "$GIVEN" =~ ^[1-9][0-9]*$ ]] || { echo "::error::build-number '$GIVEN' is not a positive integer"; exit 1; }
+            echo "number=$GIVEN" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           # fastlane prints "[time]: Build number: N" on stdout before the number: keep the last line only.
           number=$(bundle exec mobile-release build-number --app "$APP" --env "$ENVIRONMENT" | tail -n 1)
           [[ "$number" =~ ^[1-9][0-9]*$ ]] || { echo "::error::build-number printed '$number'"; exit 1; }
@@ -125,6 +156,8 @@ jobs:
       FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
       FIREBASE_APP_ID_IOS: ${{ secrets.FIREBASE_APP_ID_IOS }}
       BUILD_SECRETS: ${{ secrets.BUILD_SECRETS }}
+      MANUAL_SIGNING: ${{ secrets.IOS_DISTRIBUTION_CERT_BASE64 != '' }}
+      IOS_SIGNING_LOCK: ${{ inputs.ios-signing-lock }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -138,6 +171,13 @@ jobs:
           platform: ios
           ruby-version: ${{ inputs.ruby-version }}
           flutter-version: ${{ inputs.flutter-version }}
+      - name: Install signing
+        if: env.MANUAL_SIGNING == 'true'
+        env:
+          IOS_DISTRIBUTION_CERT_BASE64: ${{ secrets.IOS_DISTRIBUTION_CERT_BASE64 }}
+          IOS_P12_PASSWORD: ${{ secrets.IOS_P12_PASSWORD }}
+          IOS_PROVISIONING_PROFILE_BASE64: ${{ secrets.IOS_PROVISIONING_PROFILE_BASE64 }}
+        run: bundle exec mobile-release signing install
       - name: Ship iOS
         env:
           APP: ${{ inputs.app }}
@@ -148,6 +188,16 @@ jobs:
           args=(ship --platform ios --app "$APP" --env "$ENVIRONMENT" --build-number "$BUILD_NUMBER")
           [ -n "$NOTES" ] && args+=(--notes "$NOTES")
           bundle exec mobile-release "${args[@]}"
+      - name: Remove signing
+        if: always() && env.MANUAL_SIGNING == 'true'
+        run: bundle exec mobile-release signing cleanup
+      - name: Clean the workspace
+        if: always()
+        working-directory: ${{ github.workspace }}
+        run: |
+          # Self-hosted workspaces persist: drop what before_build wrote and the build changed.
+          git clean -ffdxq
+          git checkout -q -- .
 
   android:
     if: contains(inputs.platforms, 'android')
@@ -161,6 +211,7 @@ jobs:
       FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
       FIREBASE_APP_ID_ANDROID: ${{ secrets.FIREBASE_APP_ID_ANDROID }}
       BUILD_SECRETS: ${{ secrets.BUILD_SECRETS }}
+      GRADLE_OPTS: ${{ inputs.gradle-opts }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -199,6 +250,13 @@ jobs:
       - name: Remove keystore
         if: always()
         run: rm -f "$RUNNER_TEMP/upload.keystore"
+      - name: Clean the workspace
+        if: always()
+        working-directory: ${{ github.workspace }}
+        run: |
+          # Self-hosted workspaces persist: drop what before_build wrote and the build changed.
+          git clean -ffdxq
+          git checkout -q -- .
 
   tag:
     if: inputs.tag && !failure() && !cancelled()

@@ -11,15 +11,16 @@ module Fastlane
       # iOS goes through `flutter build ios --config-only` and then `xcodebuild archive` with the
       # API key, because `flutter build xcarchive` cannot pass the key.
       class Flutter < Base
-        def archive_ios(app:, environment:, build_number:, key:)
+        def archive_ios(app:, environment:, build_number:, key:, signing: nil)
           ios = require_platform(app, :ios)
           flavor = app.flavor_for(environment.name)
           run!(["flutter", "build", "ios", "--config-only", *flutter_args(flavor, environment, build_number)])
           scheme = ios.scheme || flavor || "Runner"
-          xcodebuild_archive(container: container(ios.project), scheme: scheme,
-                             configuration: ios.configuration || (flavor ? "Release-#{flavor}" : "Release"),
+          configuration = ios.configuration || (flavor ? "Release-#{flavor}" : "Release")
+          apply_signing(signing, ios, configuration)
+          xcodebuild_archive(container: container(ios.project), scheme: scheme, configuration: configuration,
                              archive_path: path("build", "ios", "archive", "#{scheme}.xcarchive"),
-                             team_id: ios.team_id, key: key)
+                             team_id: ios.team_id, key: key, signing: signing)
         end
 
         def build_android(app:, environment:, build_number:, format:)
@@ -57,6 +58,13 @@ module Fastlane
           args << "--target=#{environment.target}" if environment.target
           args << "--dart-define-from-file=#{environment.config}" if environment.config
           args
+        end
+
+        def apply_signing(signing, ios, configuration)
+          signing&.apply(project: path(ios.project, "Runner.xcodeproj"), configuration: configuration,
+                         team_id: ios.team_id)
+        rescue SigningError => e
+          raise BuildError, e.message
         end
 
         def container(project)
