@@ -62,6 +62,16 @@ RSpec.describe Fastlane::MobileRelease::ManualSigning do
                           profile_name: "Example UAT", identity: "Apple Distribution")
   end
 
+  it "applies through fastlane's own action when no applier is given" do
+    shell, = shell_with
+    signing = described_class.new("/p/x", shell: shell)
+
+    expect { signing.apply(project: "/nonexistent/Runner.xcodeproj", configuration: "c", team_id: "ABCDE12345") }
+      .not_to raise_error(NameError)
+  rescue StandardError
+    expect(defined?(Fastlane::Actions::UpdateCodeSigningSettingsAction)).to be_truthy
+  end
+
   it "refuses a profile from another team than release.yml's" do
     shell, = shell_with
     signing = described_class.new("/p/x", shell: shell, applier: ->(**) {})

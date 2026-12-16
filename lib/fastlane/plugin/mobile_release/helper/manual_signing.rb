@@ -71,6 +71,7 @@ module Fastlane
       private
 
       def apply_with_fastlane(project:, configuration:, team_id:, profile_name:, identity:)
+        require "fastlane/actions/update_code_signing_settings"
         klass = Fastlane::Actions::UpdateCodeSigningSettingsAction
         options = { use_automatic_signing: false, path: project, team_id: team_id,
                     build_configurations: [configuration], profile_name: profile_name,
