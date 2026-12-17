@@ -35,13 +35,15 @@ module Fastlane
         private
 
         def fetch_testflight(bundle_id, api_key)
-          Fastlane::Actions::LatestTestflightBuildNumberAction.run(
+          FastlaneRun.call(
+            Fastlane::Actions::LatestTestflightBuildNumberAction,
             app_identifier: bundle_id, api_key: api_key, initial_build_number: 0
           ).to_i
         end
 
         def fetch_play(package, track, json_key)
-          Fastlane::Actions::GooglePlayTrackVersionCodesAction.run(
+          FastlaneRun.call(
+            Fastlane::Actions::GooglePlayTrackVersionCodesAction,
             package_name: package, track: track, json_key_data: json_key
           )
         rescue StandardError => e

@@ -77,7 +77,8 @@ module Fastlane
 
       def self.default_uploader
         lambda do |platform, options|
-          platform == "ios" ? DeliverAction.run(options) : UploadToPlayStoreAction.run(options)
+          Fastlane::MobileRelease::FastlaneRun.call(platform == "ios" ? DeliverAction : UploadToPlayStoreAction,
+                                                    options)
         end
       end
 

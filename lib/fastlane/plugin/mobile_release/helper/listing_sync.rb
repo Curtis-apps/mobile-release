@@ -23,8 +23,8 @@ module Fastlane
       BLOCKING_STATES = %w[WAITING_FOR_REVIEW IN_REVIEW PENDING_DEVELOPER_RELEASE PROCESSING_FOR_APP_STORE].freeze
 
       def initialize(app_store: AppStoreConnect.new, play: GooglePlay.new,
-                     deliver: ->(o) { Fastlane::Actions::DeliverAction.run(o) },
-                     supply: ->(o) { Fastlane::Actions::UploadToPlayStoreAction.run(o) })
+                     deliver: ->(o) { FastlaneRun.call(Fastlane::Actions::DeliverAction, o) },
+                     supply: ->(o) { FastlaneRun.call(Fastlane::Actions::UploadToPlayStoreAction, o) })
         @app_store = app_store
         @play = play
         @deliver = deliver
