@@ -20,7 +20,8 @@ module Fastlane
         ios = (params[:environment] ? config.app_in(params[:app], params[:environment]) : config.app(params[:app])).ios
         UI.user_error!("#{config.path}: app '#{params[:app]}' has no ios section") unless ios
 
-        UploadToTestflightAction.run(
+        Fastlane::MobileRelease::FastlaneRun.call(
+          UploadToTestflightAction,
           upload_options(params, ios, config.testflight_groups,
                          Fastlane::MobileRelease::Credentials.app_store_connect(env))
         )

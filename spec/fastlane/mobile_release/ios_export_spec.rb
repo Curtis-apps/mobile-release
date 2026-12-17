@@ -94,17 +94,23 @@ RSpec.describe Fastlane::MobileRelease::IosExport do
     let(:env) { { "ASC_KEY_ID" => "KEY1", "ASC_ISSUER_ID" => "ISS", "ASC_KEY_CONTENT" => "pem" } }
 
     it "waits for processing and distributes to the configured groups" do
-      allow(Fastlane::Actions::UploadToTestflightAction).to receive(:run)
+      received = nil
+      allow(Fastlane::Actions::UploadToTestflightAction).to receive(:run) { |params| received = params }
 
-      Fastlane::Actions::MobileReleaseTestflightAction.run(
-        { app: "example", ipa: "App.ipa", changelog: "Fixes", processing_timeout: 3600, config_path: config_path },
-        env: env
-      )
+      Dir.mktmpdir do |dir|
+        ipa = File.join(dir, "App.ipa")
+        File.write(ipa, "")
+        Fastlane::Actions::MobileReleaseTestflightAction.run(
+          { app: "example", ipa: ipa, changelog: "Fixes", processing_timeout: 3600, config_path: config_path },
+          env: env
+        )
 
-      expect(Fastlane::Actions::UploadToTestflightAction).to have_received(:run).with(
-        hash_including(app_identifier: "com.example.app", ipa: "App.ipa", changelog: "Fixes",
-                       skip_waiting_for_build_processing: false, distribute_external: true, groups: ["Internal"])
-      )
+        expect(received).to be_a(FastlaneCore::Configuration)
+        expect(received.values(ask: false)).to include(
+          app_identifier: "com.example.app", ipa: ipa, changelog: "Fixes",
+          skip_waiting_for_build_processing: false, distribute_external: true, groups: ["Internal"]
+        )
+      end
     end
 
     it "only uploads when no group is configured" do

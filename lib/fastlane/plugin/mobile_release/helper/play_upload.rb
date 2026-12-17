@@ -12,7 +12,7 @@ module Fastlane
       NOTES_LIMIT = 500
 
       def initialize(shell: Shell.new, uploader: lambda { |options|
-        Fastlane::Actions::UploadToPlayStoreAction.run(options)
+        FastlaneRun.call(Fastlane::Actions::UploadToPlayStoreAction, options)
       })
         @shell = shell
         @uploader = uploader
