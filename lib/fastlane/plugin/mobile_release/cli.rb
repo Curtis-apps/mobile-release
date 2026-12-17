@@ -5,6 +5,10 @@ require "fastlane"
 require "fastlane/plugin/mobile_release"
 require_relative "cli/release_commands"
 
+# Without a Fastfile nothing loads fastlane's built-in actions (upload_to_play_store,
+# upload_to_testflight, deliver...), which the plugin calls by constant.
+Fastlane.load_actions
+
 module Fastlane
   module MobileRelease
     # `mobile-release`: the same entry point on a laptop and in CI. Every command calls the
